@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ElephAInt in the Room</title>
+<meta name="claude:search" content="A doctoral comprehensive exam portfolio styled like a late-1990s home video game console, where four game cartridges labeled A to D each open a strand of the roadmap to candidacy. Visitors pick a cartridge to read a full essay laid out like a game instruction booklet, with an AI-use statement and references. Retro game, cartridge select screen, pixel elephant sprite, comps or strands portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful late-90s game night, but every essay stays easy to read.
+   IDEA: an original home game console on bedroom carpet; each strand is a cartridge, each strand page its instruction booklet.
+   PICTURE: a CRT screen with a walking pixel elephant beside a chunky console, four cartridges lined up below.
+   COLOUR and TYPE: speckled oxblood carpet, charcoal plastic, cartridge greys, four button colours; Press Start 2P labels, VT323 screen, Atkinson Hyperlegible text.
+   LAYOUT: top bar, hero of screen plus console with the cartridge row, player card, how-it-works, footer; strand pages are a paper booklet on the carpet. */
+:root{color-scheme:dark;--rug:#3b1e1c;--rug2:#4a2724;--plas:#2b2b2e;--plas2:#3c3c41;--grey:#9a9ca3;--paper:#f6f3ea;--ink:#1b1b1b;--txt:#f3ede4;--mut:#cdbfb2;--a:#e5432f;--b:#f2c12e;--c:#3b7be6;--d:#34a853;--scr:#0f1a14;--glow:#9cf5b5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--txt);font:18px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;background:var(--rug) radial-gradient(circle at 20% 30%,var(--rug2) 1px,transparent 1.6px) 0 0/11px 11px}
+a{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.px{font-family:"Press Start 2P",monospace;font-size:13px;line-height:1.5}
+h1,h2,h3{text-wrap:balance;line-height:1.1;margin:0}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--plas);border-bottom:4px solid #111}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-top:12px;padding-bottom:12px}
+.logo{text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.logo .px{font-size:15px;color:var(--txt)}.logo span:last-child{font-size:14px;color:var(--mut)}
+nav.scroll{display:flex;gap:6px}
+nav a{flex:none;text-decoration:none;font:13px/1 "Press Start 2P",monospace;padding:14px 12px;border-radius:6px;background:var(--plas2);color:var(--txt);border-bottom:3px solid #111}
+nav a[aria-current=page]{background:var(--txt);color:var(--ink)}
+#bar{position:fixed;top:0;left:0;height:5px;width:0;background:var(--b);z-index:9}
+</style>
+<div id="bar"></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><span class="px">The ElephAInt in the Room</span><span>Comps portfolio · David M. Stevens · UNL EdD (CPED)</span></a>
+  <nav class="scroll" aria-label="Pages"><a href="#home">Home</a><a href="#strand-a">A</a><a href="#strand-b">B</a><a href="#strand-c">C</a><a href="#strand-d">D</a></nav>
+</div></header>
+
+<main id="home" class="view">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:end;padding:clamp(24px,4vw,48px) 0 0}
+.tv{background:#1a1a1c;border-radius:22px;padding:clamp(14px,2vw,22px);box-shadow:0 14px 0 #0d0d0e,0 22px 30px rgba(0,0,0,.45)}
+.screen{position:relative;background:var(--scr);border-radius:28px/22px;aspect-ratio:4/3;overflow:hidden;padding:clamp(16px,3vw,30px);display:flex;flex-direction:column;gap:8px;font:clamp(20px,2.6vw,28px)/1.15 VT323,monospace;color:var(--glow);text-shadow:0 0 6px rgba(156,245,181,.55)}
+.screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.screen .big{font-size:clamp(28px,4.2vw,48px);line-height:1;color:#eafff0}
+.screen .dim{opacity:.8}
+.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.screen.flick{animation:flick .45s steps(3)}@keyframes flick{0%{filter:brightness(3)}50%{filter:brightness(.2)}100%{filter:none}}
+#ele{position:absolute;bottom:10%;left:0;width:72px;height:54px;animation:stroll 14s linear infinite}
+#ele svg{width:100%;height:100%}
+@keyframes stroll{from{transform:translateX(-80px)}to{transform:translateX(calc(100cqw + 80px))}}
+.screen{container-type:inline-size}
+.legs{animation:step .4s steps(1) infinite}@keyframes step{50%{transform:translateY(-1px)}}
+.con{position:relative}
+.con svg{width:100%;height:auto;display:block}
+.con .slot{transition:fill .2s}.con.hot .slot{fill:var(--glow)}
+.carts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,26px);padding:clamp(26px,4vw,44px) 0 clamp(32px,5vw,60px)}
+.cart{--k:var(--a);position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:linear-gradient(#a9abb2,#8e9098);border-radius:12px 12px 6px 6px;padding:0 10px 14px;box-shadow:inset 0 -6px 0 #6f7178,0 8px 0 #1c1c1e;transition:transform .2s}
+.cart::before{content:"";height:26px;margin:0 -10px 10px;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#8a8c93 0 6px,#b4b6bd 6px 10px)}
+.cart:hover,.cart:focus-visible{transform:translateY(-8px)}
+.cart.go{transform:translateY(-60px);opacity:0;transition:transform .45s,opacity .45s}
+.lab{background:var(--paper);border-radius:4px;overflow:hidden;flex:1;display:flex;flex-direction:column}
+.lab .band{background:var(--k);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 10px}
+.lab .band b{font:22px "Press Start 2P",monospace;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.lab .band span{font:13px "Press Start 2P",monospace}
+.lab h2{font-size:16px;padding:10px 10px 4px;line-height:1.25}
+.lab p{margin:0;padding:0 10px 10px;font-size:14px;color:#4a4744}
+.sticker{position:absolute;top:30px;right:-8px;transform:rotate(8deg);background:var(--b);color:var(--ink);font:13px "Press Start 2P",monospace;padding:8px;border-radius:4px;box-shadow:2px 3px 0 rgba(0,0,0,.4)}
+.hint{text-align:center;color:var(--mut);margin:-20px 0 0;padding-bottom:30px;font-size:15px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.con{max-width:420px;margin:0 auto}.carts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="wrap">
+  <section class="hero" aria-label="Cartridge select">
+    <div class="tv"><div class="screen" id="screen">
+      <span class="dim">THE ELEPHAINT IN THE ROOM</span>
+      <span class="big" id="s1">Four strands. One problem of practice.</span>
+      <span id="s2">AI policy and practice in scholastic journalism, from room B129 to candidacy.</span>
+      <span id="s3" style="margin-top:auto">SELECT A STRAND <span class="blink">▸</span></span>
+      <div id="ele" aria-hidden="true"></div>
+    </div></div>
+    <div class="con" id="con" aria-hidden="true">
+      <svg viewBox="0 0 420 250">
+        <ellipse cx="210" cy="238" rx="190" ry="10" fill="#000" opacity=".35"/>
+        <path d="M30 120 Q30 70 80 66 H340 Q390 70 390 120 V200 Q390 228 360 228 H60 Q30 228 30 200Z" fill="var(--plas)"/>
+        <path d="M30 120 Q30 70 80 66 H340 Q390 70 390 120 V132 H30Z" fill="var(--plas2)"/>
+        <rect x="120" y="58" width="180" height="34" rx="8" fill="#19191b"/>
+        <rect class="slot" x="134" y="70" width="152" height="10" rx="3" fill="#050505"/>
+        <rect x="62" y="98" width="34" height="18" rx="5" fill="#19191b"/><rect x="66" y="101" width="14" height="12" rx="3" fill="var(--grey)"/>
+        <rect x="324" y="98" width="34" height="18" rx="5" fill="#19191b"/><rect x="340" y="101" width="14" height="12" rx="3" fill="var(--grey)"/>
+        <circle cx="210" cy="112" r="5" fill="var(--a)"/>
+        <g fill="#19191b"><rect x="78" y="170" width="46" height="30" rx="6"/><rect x="146" y="170" width="46" height="30" rx="6"/><rect x="228" y="170" width="46" height="30" rx="6"/><rect x="296" y="170" width="46" height="30" rx="6"/></g>
+        <g fill="var(--plas2)"><rect x="90" y="182" width="22" height="6" rx="2"/><rect x="158" y="182" width="22" height="6" rx="2"/><rect x="240" y="182" width="22" height="6" rx="2"/><rect x="308" y="182" width="22" height="6" rx="2"/></g>
+        <path d="M60 228 H360" stroke="#111" stroke-width="3"/>
+      </svg>
+    </div>
+  </section>
+  <section class="carts" id="carts" aria-label="Strand cartridges"></section>
+  <p class="hint">Pick a cartridge to read that strand.</p>
+</div>
+
+<style>
+.band2{background:var(--plas);border-top:4px solid #111;border-bottom:4px solid #111}
+.p1{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);padding:clamp(30px,4vw,56px) 0}
+.p1 h2{font-size:clamp(28px,3.4vw,40px);margin-top:10px}
+.kick{color:var(--b);margin:0}
+.stats{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.stats li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:16px}
+.stats .m{grid-column:1/-1;height:16px;background:#151517;border:2px solid #111;border-radius:3px;overflow:hidden}
+.stats .m i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--d) 0 10px,transparent 10px 12px)}
+.stats b{font:13px "Press Start 2P",monospace}
+.p1 p{margin:0 0 14px;max-width:66ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{background:var(--plas2);border-radius:4px;padding:6px 10px;font-size:15px}
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0 0 clamp(30px,4vw,56px)}
+.howto div{background:var(--plas2);border-radius:8px;padding:16px;border-top:6px solid var(--k);font-size:16px}
+.howto b{display:block;font:13px "Press Start 2P",monospace;margin-bottom:8px}
+@media(max-width:860px){.p1{grid-template-columns:minmax(0,1fr)}.howto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.howto{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band2"><div class="wrap">
+  <section class="p1">
+    <div>
+      <p class="kick px">Player 1</p>
+      <h2>David M. Stevens</h2>
+      <ul class="stats">
+        <li><span>Years teaching high school</span><b>14</b><span class="m"><i style="width:100%"></i></span></li>
+        <li><span>Years at Fremont High School</span><b>6</b><span class="m"><i style="width:43%"></i></span></li>
+        <li><span>Years advising student journalism</span><b>14</b><span class="m"><i style="width:100%"></i></span></li>
+        <li><span>Strands complete</span><b>3/4</b><span class="m"><i style="width:75%"></i></span></li>
+      </ul>
+    </div>
+    <div>
+      <p>I teach journalism, and only journalism, at Fremont High School. My advanced students run <a href="https://tigerseyenews.org" target="_blank" rel="noopener">Tiger’s Eye News</a> out of room B129, a student-led newsroom where they pitch, report, edit and publish their own work.</p>
+      <p>I came to this doctorate with an MJE from Kent State, where a last-minute switch to an AI capstone started the thread that runs through all four strands. I served on my district’s 2023 AI committee, often as the voice arguing that students deserve to be taught how to use AI well rather than simply forbidden from using it.</p>
+      <div class="chips"><span>EdD, University of Nebraska–Lincoln</span><span>CPED program</span><span>NHSPA board</span><span>JEA member</span></div>
+    </div>
+  </section>
+  <section aria-label="How the four strands work">
+    <p class="kick px" style="margin-bottom:14px">How to play</p>
+    <div class="howto">
+      <div style="--k:var(--a)"><b>A</b>Pedagogical and educative perspectives on practice: the problem.</div>
+      <div style="--k:var(--b)"><b>B</b>Theoretical and empirical perspectives: the research.</div>
+      <div style="--k:var(--c)"><b>C</b>Inquiry strategy: how I’ll study it.</div>
+      <div style="--k:var(--d)"><b>D</b>Meaningful solutions: what I’ll build.</div>
+    </div>
+  </section>
+</div></div>
+</main>
+
+<main id="strand" class="view" hidden>
+<style>
+.ts{padding:clamp(26px,4vw,50px) 0 0}
+.ts .px{color:var(--k)}
+.ts h1{font-size:clamp(32px,4.6vw,50px);margin:12px 0 0;max-width:20ch}
+.ts .sub{font-size:21px;color:var(--mut);margin:12px 0 0;max-width:46ch;font-style:italic}
+.by{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;font-size:15px;color:var(--mut)}
+.beta{display:inline-block;background:var(--b);color:var(--ink);padding:6px 9px;border-radius:4px;margin-top:16px}
+.menu{display:flex;gap:8px;padding:20px 0}
+.menu button{flex:none;font:600 15px "Atkinson Hyperlegible",sans-serif;background:var(--plas2);color:var(--txt);border:0;border-bottom:3px solid #111;border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer}
+.menu button.start{background:var(--k);color:#fff;font:13px "Press Start 2P",monospace}
+.menu button:hover{filter:brightness(1.2)}
+.book{background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(22px,5vw,60px);max-width:860px;margin:0 auto 40px;box-shadow:0 10px 0 #cfc8b8,0 18px 30px rgba(0,0,0,.4)}
+.book a{color:#1d4fa8}
+details.note{border:2px dashed #b9b0a0;border-radius:6px;padding:0 16px;margin-bottom:14px}
+details.note summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:700}
+details.note div{font-size:16px}
+.body{margin-top:24px}
+.body>p:first-of-type::first-letter{float:left;font:44px/1 "Press Start 2P",monospace;color:var(--k);margin:4px 12px 0 0}
+.body p{margin:0 0 1.05em;max-width:68ch}
+.body h3{font-size:26px;margin:1.6em 0 .5em;padding-top:16px;border-top:3px solid var(--ink)}
+.body h3#refs::after{content:"SAVE POINT";font:13px "Press Start 2P",monospace;color:var(--k);margin-left:12px;vertical-align:middle}
+.refs p{font-size:15px;line-height:1.5;padding-left:2em;text-indent:-2em;margin:0 0 .7em;overflow-wrap:anywhere;max-width:none}
+.cont{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:36px;border-top:3px solid var(--ink);padding-top:18px}
+.cont a{text-decoration:none;color:var(--ink)}.cont a:last-child{text-align:right}
+.cont small{display:block;font:13px "Press Start 2P",monospace;color:#6b655c;margin-bottom:6px}.cont span{font-size:19px;font-weight:700}
+.load{font-style:italic;color:#6b655c}
+</style>
+<div class="wrap"><div id="art"></div></div>
+</main>
+
+<style>
+footer{background:#111;color:var(--mut);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-top:18px;padding-bottom:26px}
+</style>
+<footer><div class="wrap"><span>The ElephAInt in the Room · comps portfolio of David M. Stevens</span><span>Original art and console design. Every strand includes its own AI-use statement.</span></div></footer>
+
+<script>
+{
+const S=[
+ {k:'a',col:'var(--a)',short:'Problem',cat:'Pedagogical and educative perspectives',title:'R2 Says the Chances for this Strand A Getting Flagged for AI Are 3,720 to 1',sub:'Addressing the Need for AI Policy in My District',course:'TEAC 949: Seminar in Education',prof:'Dr. Reeves',date:'September 23, 2026',dek:'My district has no coherent AI policy, and students and teachers are left guessing.'},
+ {k:'b',col:'var(--b)',short:'Research',cat:'Theoretical and empirical perspectives',title:'The ElephAInt in the Room',sub:'Ethical AI Integration, Instructional Design, and the Case for Working Smarter, Not Harder in Scholastic Journalism Education',course:'TEAC 953: Literature Review',prof:'Dr. Husbye',date:'May 17, 2026',dek:'What the research says about AI in classrooms, and the gap it leaves for journalism.'},
+ {k:'c',col:'var(--c)',short:'Inquiry',cat:'Inquiry strategy',title:'Bad Motivators, Flying Cars, and a Field Trip Down the AI Rabbit Hole',sub:'An Autoethnographic and Case Study Inquiry Strategy for Studying AI Policy and Practice in Scholastic Journalism',course:'TEAC 949: Seminar in Education',prof:'Dr. Reeves',date:'November 29, 2026',dek:'Autoethnography and case study, guided by rhizomatic learning and andragogy.'},
+ {k:'d',col:'var(--d)',short:'Solution',cat:'Meaningful solutions',title:'Your Move, ElephAInt',sub:'Developing an AI Field Guide for Students, Educators, and Stakeholders',course:'TEAC 949: Seminar in Education',prof:'Dr. Reeves',date:'December 9, 2026',draft:1,dek:'The ElephAInt Field Guide: a policy, flow charts and prompts built with students.'}
+];
+const $=s=>document.querySelector(s),U=k=>k.toUpperCase();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// pixel elephant sprite
+const E=["....EEEE........","..EEEEEEXXXX....","..EEEEEEXXXXXX..",".XEEEEEEXXXXXXX.","XXEEEEEEXXXXXOXX","XXXEEEEXXXXXXXXX","XXXXXXXXXXXXX.XX",".XXXXXXXXXXX..XX",".XXXXXXXXXXX..X.",".XX.XX..XX.XX.X.",".XX.XX..XX.XX...",".XX.XX..XX.XX..."];
+const fill={X:'#b9c4bd',E:'#8a978f',O:'#0f1a14'};
+let body='',legs='';
+E.forEach((r,y)=>[...r].forEach((c,x)=>{if(fill[c]){const t=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${fill[c]}"/>`;y>8?legs+=t:body+=t}}));
+$('#ele').innerHTML=`<svg viewBox="0 0 16 12" shape-rendering="crispEdges">${body}<g class="legs">${legs}</g></svg>`;
+// cartridges
+$('#carts').innerHTML=S.map(s=>`<a class="cart" href="#strand-${s.k}" data-k="${s.k}" style="--k:${s.col}" aria-label="Strand ${U(s.k)}: ${s.title}">${s.draft?'<span class="sticker">BETA</span>':''}<span class="lab"><span class="band"><b>${U(s.k)}</b><span>${s.short}</span></span><h2>${s.title}</h2><p>${s.dek}</p></span></a>`).join('');
+const scr=$('#screen'),con=$('#con'),def=[$('#s1').textContent,$('#s2').textContent,$('#s3').innerHTML];
+function preview(k){
+  const s=S.find(x=>x.k===k);con.classList.toggle('hot',!!s);
+  $('#s1').textContent=s?`STRAND ${U(k)}: ${s.short.toUpperCase()}`:def[0];
+  $('#s2').textContent=s?s.title+(s.draft?' (beta build)':''):def[1];
+  $('#s3').innerHTML=s?'PRESS START <span class="blink">▸</span>':def[2];
+}
+$('#carts').addEventListener('pointerover',e=>{const c=e.target.closest('.cart');if(c)preview(c.dataset.k)});
+$('#carts').addEventListener('pointerleave',()=>preview());
+$('#carts').addEventListener('focusin',e=>{const c=e.target.closest('.cart');if(c)preview(c.dataset.k)});
+$('#carts').addEventListener('click',e=>{
+  const c=e.target.closest('.cart');if(!c||calm)return;
+  e.preventDefault();preview(c.dataset.k);c.classList.add('go');scr.classList.remove('flick');void scr.offsetWidth;scr.classList.add('flick');
+  setTimeout(()=>{location.hash='strand-'+c.dataset.k;c.classList.remove('go')},480);
+});
+// strands
+let data=null;
+const getData=()=>data?Promise.resolve(data):fetch('strands.json').then(r=>r.json()).then(j=>data=j);
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function strand(k){
+  const i=S.findIndex(s=>s.k===k),s=S[i],art=$('#art');
+  art.style.setProperty('--k',s.col);
+  art.innerHTML=`<section class="ts"><p class="px">Strand ${U(k)} · ${s.cat}</p><h1>${s.title}</h1><p class="sub">${s.sub}</p><div class="by"><span>David M. Stevens</span><span>${s.course}</span><span>${s.prof}</span><span>${s.date}</span></div>${s.draft?'<span class="beta px">Beta build: still in progress</span>':''}<div class="menu scroll" id="menu"></div></section><article class="book" id="txt"><p class="load">Loading cartridge…</p></article>`;
+  getData().then(d=>{
+    const x=d[k],nx=S[i+1],pv=S[i-1];
+    $('#txt').innerHTML=`<details class="note"><summary>AI-use statement</summary><div>${x.stmt}</div></details>${x.ded?`<details class="note"><summary>DediCATion</summary><div>${x.ded}</div></details>`:''}<div class="body">${x.body}</div><nav class="cont" aria-label="More strands">${pv?`<a href="#strand-${pv.k}"><small>◂ Strand ${U(pv.k)}</small><span>${pv.short}</span></a>`:'<a href="#home"><small>◂ Title screen</small><span>All strands</span></a>'}${nx?`<a href="#strand-${nx.k}"><small>Continue? ▸</small><span>Strand ${U(nx.k)}: ${nx.short}</span></a>`:'<a href="#home"><small>Game over? ▸</small><span>Back to the title screen</span></a>'}</nav>`;
+    const hs=[...document.querySelectorAll('#txt .body h3')];
+    hs.forEach(h=>{if(h.id!=='refs')h.id=k+'-'+slug(h.textContent)});
+    $('#menu').innerHTML=`<button type="button" class="start" data-t="txt">Press Start</button>`+hs.map(h=>`<button type="button" data-t="${h.id}">${h.textContent.replace(/:.*/,'')}</button>`).join('');
+  }).catch(()=>{$('#txt').innerHTML='<p class="load">This cartridge didn’t load. Refresh the page to try again.</p>'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#menu button');if(b)document.getElementById(b.dataset.t)?.scrollIntoView({behavior:calm?'auto':'smooth'})});
+function route(){
+  const h=location.hash.slice(1),m=h.match(/^strand-([abcd])$/);
+  $('#home').hidden=!!m;$('#strand').hidden=!m;
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(m?h:'home')));
+  if(m){strand(m[1]);document.title='Strand '+U(m[1])+' · The ElephAInt in the Room'}else{document.title='The ElephAInt in the Room';preview()}
+  window.scrollTo(0,0);
+}
+const bar=$('#bar');
+addEventListener('scroll',()=>{const t=document.documentElement,p=$('#strand').hidden?0:t.scrollTop/Math.max(1,t.scrollHeight-t.clientHeight);bar.style.width=(p*100)+'%';bar.style.background=$('#art').style.getPropertyValue('--k')||'var(--b)'},{passive:true});
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
