@@ -1,0 +1,20 @@
+:root{--rug:#3b1e1c;--rug2:#4a2724;--plas:#2b2b2e;--plas2:#3c3c41;--paper:#f6f3ea;--ink:#1b1b1b;--txt:#f3ede4;--mut:#cdbfb2;--a:#e5432f;--b:#f2c12e;--c:#3b7be6;--d:#34a853;--glow:#9cf5b5;--scr:#0f1a14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--txt);font:18px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;background:var(--rug) radial-gradient(circle at 20% 30%,var(--rug2) 1px,transparent 1.6px) 0 0/11px 11px;min-height:100vh}
+.px{font-family:"Press Start 2P",monospace;font-size:13px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(16px,4vw,36px) max(4vw,16px) 40px}
+h1{font:clamp(22px,4vw,34px)/1.25 "Press Start 2P",monospace;margin:0;text-shadow:3px 3px 0 #000}
+.screen{position:relative;background:var(--scr);border:6px solid #111;border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 10px 0 #0b0b0c;color:var(--glow);font:clamp(22px,2.8vw,28px)/1.2 VT323,monospace;text-shadow:0 0 6px rgba(156,245,181,.45)}
+.screen::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 2px,transparent 2px 4px)}
+.card{background:var(--paper);color:var(--ink);border:3px solid #111;border-radius:8px;box-shadow:0 6px 0 #111;padding:clamp(16px,3vw,24px)}
+.btn{font:13px/1.5 "Press Start 2P",monospace;border:3px solid #111;border-radius:6px;padding:14px 16px;min-height:48px;cursor:pointer;box-shadow:0 5px 0 #111;color:var(--ink);background:var(--b);text-align:left}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #111}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.me{image-rendering:pixelated;display:block;height:auto}
+.hud{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:18px 0 12px}
+.bar{height:16px;flex:1;background:#151517;border:2px solid #111;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--d) 0 10px,transparent 10px 12px);transition:width .3s}
+.src{display:inline-block;margin-top:12px;font:13px/1.5 "Press Start 2P",monospace;color:#1d4fa8}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

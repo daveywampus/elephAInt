@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll for Integrity</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="retro.css">
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:18px}
+.top img{width:clamp(90px,15vw,130px)}
+.scene{font-size:clamp(22px,2.8vw,27px)}
+.scene .tag{display:inline-block;font:13px "Press Start 2P",monospace;color:var(--b);margin-bottom:10px}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opts .btn{background:var(--paper);font-family:"Atkinson Hyperlegible",sans-serif;font-size:17px;font-weight:700;line-height:1.35;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.opts .btn b{font:13px/1.6 "Press Start 2P",monospace;color:#7a2e1e}
+.opts .btn:hover:not([disabled]){background:#fff}
+.opts .btn.pick{outline:4px solid var(--b)}
+.result{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.d20{width:96px;height:96px;display:grid;place-items:center;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:#7c4fc4;color:#fff;font:34px/1 VT323,monospace;text-shadow:2px 2px 0 #000}
+.d20.roll{animation:roll .6s steps(6)}@keyframes roll{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.crit .d20{background:var(--d)}.pass .d20{background:#d9a21b}.fail .d20{background:var(--a)}
+.result h2{font:15px/1.5 "Press Start 2P",monospace;margin:0 0 8px}
+.crit h2{color:#1f7a37}.pass h2{color:#9a6a00}.fail h2{color:#b3321f}
+.result p{margin:0 0 8px}
+.principle{display:inline-block;font:13px/1.5 "Press Start 2P",monospace;background:#e9e1cf;border:2px solid #111;border-radius:4px;padding:4px 8px}
+.next{margin-top:12px;background:var(--glow)}
+.end{text-align:center}.end img{margin:0 auto 12px;width:clamp(120px,22vw,180px)}
+.big{font:clamp(48px,8vw,72px)/1 VT323,monospace}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0;font-size:15px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;border:2px solid #111;vertical-align:-1px}
+.lc::before{background:var(--d)}.lp::before{background:#d9a21b}.lf::before{background:var(--a)}
+[hidden]{display:none!important}
+@media(max-width:520px){.result{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+  <div class="top"><div><p class="px" style="color:var(--b);margin:0 0 10px">AI ethics for student journalists</p><h1>Roll for Integrity</h1><p style="margin:10px 0 0;color:var(--mut)">Nine newsroom encounters. Choose what you'd do, then roll to see how your choice holds up.</p><div class="legend"><span class="lc">Natural 20: strong choice</span><span class="lp">Saving throw: okay, with a catch</span><span class="lf">Critical fail</span></div></div><img class="me" id="face" src="../img/d2-dice.png" alt="Pixel Mr. Stevens rolling dice"></div>
+
+  <section id="play">
+    <div class="hud"><span class="px" id="qn">Encounter 1 of 9</span><div class="bar"><i id="prog" style="width:0"></i></div><span class="px" id="sc">Integrity 0</span></div>
+    <div class="screen scene"><span class="tag" id="tag"></span><div id="sit"></div></div>
+    <div class="opts" id="opts"></div>
+    <div class="card result" id="res" hidden><div class="d20" id="die">?</div><div><h2 id="rh"></h2><p id="rt"></p><span class="principle" id="rp"></span><div><button class="btn next" id="next">Next encounter ▸</button></div></div></div>
+  </section>
+
+  <section id="end" class="card end" hidden>
+    <img class="me" id="eimg" src="" alt="">
+    <p class="px" style="margin:0">Integrity points</p>
+    <p class="big" id="final"></p>
+    <p id="rank" style="font-weight:700"></p>
+    <p>There isn't one perfect AI policy, and your newsroom's rules come first. When you're unsure, ask your editor or adviser, and be transparent with readers about how you used AI.</p>
+    <button class="btn next" id="again">Play again ▸</button>
+  </section>
+</div>
+<script>
+{
+// r: 2 = natural 20, 1 = saving throw, 0 = critical fail
+const S=[
+ {tag:"Deadline panic",q:"It's 11 p.m. and your feature lede just isn't working. The story is due at 8 a.m.",o:[
+  ["Ask AI to write the whole story. You'll fix it up in the morning.",0,"Your byline says you wrote it. Major newsrooms like the AP don't let AI create publishable content, and AI can slip in errors you won't catch.","Be accountable and transparent"],
+  ["Ask AI for five different ways to open, then write your own lede.",2,"Using AI to brainstorm, then doing the writing yourself, keeps the story yours. Note it in your AI-use disclosure if your newsroom asks.","Act independently"],
+  ["Paste in the AI's lede and change a couple of words.",0,"Lightly edited AI writing is still AI writing. Presenting it as your own misleads readers and your editor.","Be accountable and transparent"],
+  ["Text your editor that you're stuck and ask for a quick read.",1,"Totally solid. Editors exist for this. You just might be waiting until morning for an answer.","Seek truth and report it"]]},
+ {tag:"The interview",q:"You recorded a 40-minute interview with the principal. An AI tool can transcribe it in seconds.",o:[
+  ["Use the AI transcript and copy the quotes straight into your story.",0,"Transcription tools mishear names, numbers and words. A misquote is your error, not the tool's.","Seek truth and report it"],
+  ["Use the AI transcript, then check every quote against the recording.",2,"Smart use of AI: it saves time, and you still verify. Quotes must be exactly what the source said.","Seek truth and report it"],
+  ["Upload the recording to a random free website without telling the principal.",1,"The transcript might be fine, but you just handed someone's voice and words to an unknown company. Check the tool, and be upfront with sources about how you handle recordings.","Minimize harm"]]},
+ {tag:"Missing art",q:"Your story on cafeteria food is ready, but nobody took photos.",o:[
+  ["Generate a realistic AI photo of the cafeteria line.",0,"Readers will think it's real. The AP doesn't use generative AI to create or alter news photos, because a fake photo is a fake fact.","Seek truth and report it"],
+  ["Make an AI illustration and clearly label it as an AI illustration.",1,"Some newsrooms allow clearly labeled illustrations, but many don't. Check your publication's policy, and never make it look like a real photo.","Be accountable and transparent"],
+  ["Grab a camera at lunch tomorrow, or use a credited photo from your staff archive.",2,"Real photos of real people and places are what news is for. Worth the extra day.","Seek truth and report it"]]},
+ {tag:"Messy quote",q:"Your source rambled: \"Like, the budget thing, um, it's honestly kind of a mess, you know?\"",o:[
+  ["Have AI \"clean up\" the quote so it sounds more polished, and keep it in quotation marks.",0,"Anything inside quotation marks has to be what the person actually said. Rewriting it, even to help them, puts words in their mouth.","Seek truth and report it"],
+  ["Paraphrase it without quotation marks and attribute it: She called the budget situation a mess.",2,"Paraphrasing a rambling quote is a classic, honest fix. The meaning stays theirs.","Seek truth and report it"],
+  ["Trim it to a partial quote: She said the budget was \"kind of a mess.\"",2,"Also a strong move, as long as the trimmed words keep the original meaning.","Seek truth and report it"]]},
+ {tag:"The summary",q:"An AI summary of the 60-page school board budget says activities funding was cut 12%.",o:[
+  ["Put the 12% in your headline. The AI read the whole thing.",0,"AI summaries can confidently state numbers that aren't in the document. A wrong number in a headline is a correction waiting to happen.","Seek truth and report it"],
+  ["Ask the AI, \"Are you sure?\"",1,"Better than nothing, but chatbots often just agree with themselves. Asking the AI isn't the same as checking the source.","Seek truth and report it"],
+  ["Find the actual line in the budget document, then confirm it with the district.",2,"That's reporting. Use the AI to point you toward the right pages, then verify with the real document and a real person.","Seek truth and report it"]]},
+ {tag:"Disclosure",q:"You used AI to brainstorm interview questions and to check grammar on your final draft.",o:[
+  ["Write a short AI-use note, following your newsroom's disclosure policy.",2,"Transparency builds trust. Tools like the AI Ledger Gem can help you write an honest disclosure.","Be accountable and transparent"],
+  ["Skip it. Brainstorming and grammar checks are too minor to mention.",1,"Some newsrooms agree, and some don't. Follow your policy, and when in doubt, disclose.","Be accountable and transparent"],
+  ["Tell your editor you didn't use AI at all.",0,"Lying about your process breaks trust with your editor, even when the AI use itself was fine.","Be accountable and transparent"]]},
+ {tag:"The accusation",q:"An editor runs a classmate's story through an AI detector. It says \"80% AI.\" Your classmate says they wrote every word.",o:[
+  ["Pull the story and report the classmate for cheating.",0,"AI detectors are unreliable. Even OpenAI shut down its own detector for low accuracy, and studies show detectors wrongly flag non-native English writers. A score isn't proof.","Minimize harm"],
+  ["Look at their drafts and version history, and talk with them about their process.",2,"Process is real evidence. Drafts, notes and a conversation tell you far more than a percentage.","Minimize harm"],
+  ["Ignore it completely and never bring it up.",1,"Not jumping to conclusions is good, but a quick, respectful look at the drafts protects your classmate and the paper.","Be accountable and transparent"]]},
+ {tag:"A hard story",q:"You're writing about a classmate going through a family crisis. They trusted you with private details.",o:[
+  ["Paste their private details into a chatbot to help organize the story.",0,"Those details now live on a company's servers. Your source trusted you, not an AI tool.","Minimize harm"],
+  ["Remove names and identifying details first, then ask AI for help with structure.",1,"Much better, but think hard about whether AI belongs in a sensitive story at all. Talk it through with your adviser.","Minimize harm"],
+  ["Outline it yourself and talk it through with your adviser before writing.",2,"With sensitive stories, people come before tools. Your adviser can help you protect your source.","Minimize harm"]]},
+ {tag:"Translation",q:"You interviewed a parent who speaks Spanish. You don't, but an AI tool can translate the recording.",o:[
+  ["Publish the AI translation as direct quotes without checking.",0,"Machine translation can miss tone, slang and meaning. Wrong words in quotation marks misrepresent your source.","Seek truth and report it"],
+  ["Use the AI translation as a draft, have a fluent speaker check it, and note that quotes were translated.",2,"That's how you include more voices and still get it right. Readers deserve to know a quote was translated.","Seek truth and report it"],
+  ["Skip that interview and only quote English speakers.",0,"That leaves out a whole community's voice. Fair coverage means finding a way to include them.","Minimize harm"]]}
+];
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=0,pts=0,max=S.length*2;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function start(){i=0;pts=0;$('#end').hidden=true;$('#play').hidden=false;show()}
+function show(){
+  const s=S[i];
+  $('#qn').textContent=`Encounter ${i+1} of ${S.length}`;$('#sc').textContent=`Integrity ${pts}`;$('#prog').style.width=(i/S.length*100)+'%';
+  $('#tag').textContent=s.tag;$('#sit').textContent=s.q;$('#res').hidden=true;
+  $('#opts').innerHTML=s.o.map((o,k)=>`<button class="btn" data-k="${k}"><b>${'ABCD'[k]}</b><span>${esc(o[0])}</span></button>`).join('');
+  $('#face').src='../img/d2-dice.png';
+}
+$('#opts').addEventListener('click',e=>{
+  const b=e.target.closest('.btn');if(!b||b.disabled)return;
+  const o=S[i].o[+b.dataset.k],r=o[1];pts+=r;
+  document.querySelectorAll('#opts .btn').forEach(x=>x.disabled=true);b.classList.add('pick');
+  const res=$('#res');res.className='card result '+['fail','pass','crit'][r];res.hidden=false;
+  const die=$('#die');die.textContent=[1,Math.floor(Math.random()*8)+10,20][r];
+  if(!calm){die.classList.remove('roll');void die.offsetWidth;die.classList.add('roll')}
+  $('#rh').textContent=['Critical fail!','Saving throw. You survive.','Natural 20!'][r];
+  $('#rt').textContent=o[2];$('#rp').textContent='Principle: '+o[3];
+  $('#face').src='../img/'+['d2-worried','d2-thinking','d2-happy'][r]+'.png';
+  $('#sc').textContent=`Integrity ${pts}`;
+  $('#next').textContent=i===S.length-1?'See my rank ▸':'Next encounter ▸';
+  res.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'});
+});
+$('#next').addEventListener('click',()=>{i++;if(i<S.length)show();else finish()});
+function finish(){
+  $('#play').hidden=true;$('#end').hidden=false;
+  $('#final').textContent=`${pts} / ${max}`;
+  const r=pts>=16?['Paladin of the Press','d2-love']:pts>=12?['Ethical Editor-in-Chief','d2-happy']:pts>=8?['Apprentice Reporter','d2-thinking']:['Needs a Saving Throw (and an editor)','d2-worried'];
+  $('#rank').textContent=r[0];$('#eimg').src='../img/'+r[1]+'.png';$('#eimg').alt='Pixel Mr. Stevens reacting to your rank';
+}
+$('#again').addEventListener('click',start);
+start();
+}
+</script></body></html>

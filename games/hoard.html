@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Watts’ Hoard · ElephAInt Game Den</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="retro.css"><link rel="stylesheet" href="den.css"></head><body><div class="wrap">
+<div class="top"><img class="me" src="../img/wx-fish.png" alt="Watts holding a fish"><div><p class="px" style="color:var(--b);margin:0">Game 1 · Watts the Wizard</p><h1>Watts’ Hoard</h1></div></div>
+<p class="how">Treasure is raining from the dungeon ceiling. Catch fish (+1) and gold (+3). Watts hates cucumbers: three of those and the nap is over. Move with the arrow keys or the buttons.</p>
+<div class="cab"><canvas id="c" width="320" height="200" aria-label="Watts' Hoard game screen"></canvas></div>
+<div class="pad"><button data-k="L" aria-label="Move left">◂</button><button class="a" data-k="A" aria-label="Start">A</button><button data-k="R" aria-label="Move right">▸</button></div>
+</div><script src="den.js"></script><script>
+const {x,text}=D,W=D.img('../img/wx-walking.png');
+let st='title',px=150,face=1,items=[],t=0,score=0,lives=3,best=D.best('den-hoard',0);
+const reset=()=>{px=150;items=[];t=0;score=0;lives=3;st='play'};
+const drawItem=i=>{
+  if(i.k==='fish'){x.fillStyle='#6fb4f0';x.fillRect(i.x-7,i.y-3,12,6);x.fillRect(i.x+5,i.y-5,4,10);x.fillStyle='#1b1b1b';x.fillRect(i.x-5,i.y-1,2,2)}
+  else if(i.k==='gold'){x.fillStyle='#f2c12e';x.fillRect(i.x-5,i.y-5,10,10);x.fillStyle='#fff2b0';x.fillRect(i.x-3,i.y-3,3,3)}
+  else{x.fillStyle='#2e7a32';x.fillRect(i.x-4,i.y-8,8,16);x.fillStyle='#7cd070';x.fillRect(i.x-2,i.y-6,2,2);x.fillRect(i.x,i.y,2,2)}};
+D.loop(()=>{
+  x.fillStyle='#1d1416';x.fillRect(0,0,320,200);
+  for(let y=0;y<180;y+=16)for(let i=(y/16)%2*16;i<320;i+=32){x.fillStyle='#2a1e20';x.fillRect(i,y,30,14)}
+  x.fillStyle='#4a2c1a';x.fillRect(0,180,320,20);
+  if(st!=='play'){x.drawImage(W,138,128,44,44);
+    text(st==='title'?'WATTS’ HOARD':'NAP INTERRUPTED',160,60,12,'#f2c12e','center');
+    if(st==='over')text('SCORE '+score+'   BEST '+best,160,85,8,'#9cf5b5','center');
+    text('PRESS A TO START',160,110,8,'#ffffff','center');if(D.pressed('A'))reset();return}
+  t++;const sp=2.2+Math.min(score,80)/25;
+  if(D.held.L){px-=3.4;face=-1}if(D.held.R){px+=3.4;face=1}px=Math.max(18,Math.min(302,px));
+  if(t%Math.max(14,40-Math.floor(score/4))===0){const r=Math.random();items.push({x:12+Math.random()*296,y:-10,k:r<.5?'fish':r<.72?'gold':'cuke'})}
+  items.forEach(i=>i.y+=sp);
+  items=items.filter(i=>{if(i.y>150&&i.y<178&&Math.abs(i.x-px)<20){if(i.k==='fish')score+=1;else if(i.k==='gold')score+=3;else lives--;return false}return i.y<205});
+  if(lives<=0){st='over';best=D.best('den-hoard',score)}
+  items.forEach(drawItem);
+  x.save();x.translate(px,157);x.scale(face,1);x.drawImage(W,-22,-22,44,44);x.restore();
+  text('SCORE '+score,8,14);for(let i=0;i<lives;i++){x.fillStyle='#e5432f';x.fillRect(296-i*14,6,10,8)}
+});
+</script></body></html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ice Ice Maybe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="scene" id="scene" data-mood="calm">
+    <svg viewBox="0 0 600 250" role="img" aria-labelledby="sceneTitle" preserveAspectRatio="xMidYMax slice">
+      <title id="sceneTitle">A polar bear cub on one iceberg labeled AI use, and Mr. Stevens with his cats on another iceberg labeled everything else</title>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bfe4ee"/><stop offset="1" stop-color="#eef8f8"/>
+        </linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5fb3c9"/><stop offset="1" stop-color="#245f80"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="250" fill="url(#sky)"/>
+      <circle cx="505" cy="52" r="26" fill="#fff4d6" opacity=".9"/>
+      <g class="clouds" fill="#ffffff" opacity=".85">
+        <ellipse cx="110" cy="50" rx="38" ry="12"/><ellipse cx="135" cy="42" rx="22" ry="12"/>
+        <ellipse cx="420" cy="80" rx="30" ry="9"/><ellipse cx="440" cy="74" rx="17" ry="9"/>
+      </g>
+      <g class="snow" fill="#ffffff">
+        <circle cx="60" cy="0" r="2.5"/><circle cx="170" cy="0" r="2"/><circle cx="250" cy="0" r="3"/>
+        <circle cx="380" cy="0" r="2"/><circle cx="470" cy="0" r="2.5"/><circle cx="560" cy="0" r="2"/>
+      </g>
+      <rect y="178" width="600" height="72" fill="url(#sea)"/>
+      <g id="glacierA"><g transform="translate(-130 0)">
+        <path d="M215 182 L388 182 L360 228 L242 230 Z" fill="#a9dbe8" opacity=".55"/>
+        <path d="M180 180 L206 140 L236 128 L364 128 L393 139 L420 180 Z" fill="#ffffff" stroke="#b5dcea" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M332 128 L364 128 L393 139 L420 180 L352 180 Z" fill="#d4ecf5"/>
+        <path d="M180 180 L206 140 L228 150 L214 180 Z" fill="#e6f4fa"/>
+        <path d="M250 150 L262 166 M300 146 L294 170 M340 152 L350 168" stroke="#c4e2ee" stroke-width="3" stroke-linecap="round"/>
+            </g></g>
+      <g id="glacierB"><g transform="translate(130 0)">
+        <path d="M215 182 L388 182 L360 228 L242 230 Z" fill="#a9dbe8" opacity=".55"/>
+        <path d="M180 180 L206 140 L236 128 L364 128 L393 139 L420 180 Z" fill="#ffffff" stroke="#b5dcea" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M332 128 L364 128 L393 139 L420 180 L352 180 Z" fill="#d4ecf5"/>
+        <path d="M180 180 L206 140 L228 150 L214 180 Z" fill="#e6f4fa"/>
+        <path d="M250 150 L262 166 M300 146 L294 170 M340 152 L350 168" stroke="#c4e2ee" stroke-width="3" stroke-linecap="round"/>
+            </g></g>
+      <g class="waves">
+        <path d="M-40 184 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V250 H-40 Z" fill="#4fa5bf" opacity=".55"/>
+        <path class="w2" d="M-40 196 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V250 H-40 Z" fill="#3b8aa9" opacity=".6"/>
+      </g>
+    </svg>
+    <div class="crew a"><img src="bear.png" alt="" class="cubimg"><img src="drop.png" alt="" class="drop d1"><img src="drop.png" alt="" class="drop d2"></div>
+    <div class="crew b"><img src="../img/d2-front-idle.png" alt="" id="davidImg" class="dave"><img src="../img/wx-idle.png" alt="" class="kitty"><img src="../img/mx-idle.png" alt="" class="kitty"></div>
+    <span class="berg-label la">AI use</span><span class="berg-label lb">Everything else</span>
+    <p class="mood-caption" id="moodCaption">Chillin'. (He's always a little worried.)</p>
+  </div>
+
+  <div class="hero-text">
+    <p class="kicker">Mr. Stevens' Official</p>
+    <h1>Ice Ice Maybe</h1>
+    <p class="tagline">Is your AI use putting the polar bears on thin ice? Log it and find out.</p>
+    <p class="why">The running joke in my class: every time Mr. Stevens uses AI, a polar bear cub suffers. This tracker checks the math by putting your AI use next to the screen time nobody worries about.</p>
+  </div>
+</header>
+
+<main>
+  <section class="how" aria-label="How it works">
+    <div><b>1</b><span><strong>Log your AI use.</strong> Tap a quick button or fill in the form for each time you used AI.</span></div>
+    <div><b>2</b><span><strong>Read your report.</strong> How worried should the bear be?</span></div>
+    <div><b>3</b><span><strong>Compare.</strong> Add music, streaming or gaming and see what actually uses more energy.</span></div>
+  </section>
+
+  <section class="solo">
+    <form class="card" id="aiForm">
+      <h2>Log your AI use</h2>
+      <div class="chips">
+        <button type="button" class="chip" data-quick="quick">+1 quick chat</button>
+        <button type="button" class="chip" data-quick="long">+1 essay feedback</button>
+        <button type="button" class="chip" data-quick="image">+1 image</button>
+      </div>
+      <label>Tool
+        <select name="tool">
+          <option>ChatGPT</option><option>Claude</option><option>Gemini</option>
+          <option>Copilot</option><option>Grammarly</option><option>Other</option>
+        </select>
+      </label>
+      <label>What kind of task?
+        <select name="type" id="typeSelect"></select>
+      </label>
+      <label>How many?
+        <input name="count" type="number" min="1" max="999" value="1" required>
+      </label>
+      <label>What assignment was it for? <span class="opt">(optional)</span>
+        <input name="note" type="text" maxlength="140" placeholder="e.g., Homecoming story draft">
+      </label>
+      <label>Which class? <span class="opt">(optional)</span>
+        <input name="blame" type="text" maxlength="40" placeholder="e.g., Advanced Journalism, Block 3">
+      </label>
+      <button class="primary" type="submit">Log it 🧊</button>
+    </form>
+  </section>
+
+  <section class="card verdict" id="verdict" aria-live="polite"></section>
+
+  <section class="stats" id="stats"></section>
+
+
+  <h2 class="section-h">How does that compare?</h2>
+  <section class="two">
+    <form class="card" id="screenForm">
+      <h2>Add something to compare</h2>
+      <p class="hint">This is the part nobody puts in the headlines. Add what else you did today and watch it land on the chart.</p>
+      <label>Activity
+        <select name="activity" id="activitySelect"></select>
+      </label>
+      <label>Hours
+        <input name="hours" type="number" min="0.25" max="24" step="0.25" value="1" required>
+      </label>
+      <button class="primary" type="submit">Add it to the chart 📺</button>
+    </form>
+    <div class="card">
+      <h2>AI vs. everything else</h2>
+      <p class="hint">Energy used, in watt-hours (Wh). Longer bar = more energy.</p>
+      <div id="bars" class="bars"></div>
+    </div>
+  </section>
+
+  <section class="solo">
+    <div class="card">
+      <h2>What your AI use equals</h2>
+      <ul id="equiv" class="equiv"></ul>
+    </div>
+  </section>
+
+  <section class="card myth">
+    <div class="myth-head">
+      <h2>Headline check</h2>
+      <button type="button" id="nextMyth" class="ghost">Next →</button>
+    </div>
+    <p class="myth-claim" id="mythClaim"></p>
+    <p class="myth-fact" id="mythFact"></p>
+    <p class="myth-links" id="mythLinks"></p>
+  </section>
+
+  <section class="card">
+    <div class="myth-head">
+      <h2>Your log</h2>
+      <button type="button" id="resetAll" class="ghost danger">Start over</button>
+    </div>
+    <ul id="log" class="log"></ul>
+  </section>
+
+  <section class="card sources">
+    <h2>Show your work</h2>
+    <p class="hint">Every number here is an estimate, and good journalists say so. Researchers don't agree on exactly how much energy AI uses, so the app keeps three versions of each number. It uses the middle one unless you change it here.</p>
+    <label class="scenario">Run the numbers with the
+      <select id="scenario">
+        <option value="low">low estimate</option>
+        <option value="typical" selected>middle estimate</option>
+        <option value="high">high estimate</option>
+      </select>
+    </label>
+    <p class="hint" style="margin-top:.6rem">Teachers and editors: the values live in the <code>NUMBERS</code> block at the top of the JS. Fact-check them, update them, and cite your source.</p>
+    <div id="assumptions"></div>
+    <h3>Sources</h3>
+    <ul class="srcs">
+      <li>Google (2025), <em>Measuring the environmental impact of delivering AI at Google scale</em>: median Gemini text prompt ≈ 0.24 Wh, 0.26 mL water (cooling only), 0.03 g CO₂e.</li>
+      <li>IEA / George Kamiya (2020), <em>The carbon footprint of streaming video: fact-checking the headlines</em>: ≈ 0.077 kWh per hour of Netflix (2019).</li>
+      <li>Carbon Trust (2021), <em>Carbon impact of video streaming</em>: a 50-inch TV uses far more than a laptop or phone.</li>
+      <li>MIT Technology Review (2025), <em>We did the math on AI's energy footprint</em>: AI video generation is far more energy-hungry than text.</li>
+      <li>Luccioni et al. (2023), <em>Power Hungry Processing</em>: image generation costs more than text tasks.</li>
+      <li>Washington Post / UC Riverside (2024): a higher estimate for water use that includes power-plant water.</li>
+      <li>Hypebot guest analysis (2025): about 0.045 kWh per hour of music streaming, a benchmark that counts servers, networks and the listening device. Estimates vary a lot: a 2025 Greenly analysis of Spotify works out to far less.</li>
+      <li>PC Gamer (2021), <em>Cloud gaming will save you money but won't save the planet</em>: about 520 extra watts across the network and data center for cloud gaming. Lawrence Berkeley National Laboratory's Green Gaming project also found cloud gaming uses markedly more energy than playing locally.</li>
+      <li>Finder, WhistleOut and How-To Geek: most online games use about 40 to 300 MB of data an hour, compared with about 3 GB for an hour of HD Netflix.</li>
+      <li>Andy Masley (Oct. 11, 2025), <em>The AI water issue is fake</em> (Substack): about 2 mL of water per prompt counting power-plant water, about 0.3 mL counting only the data center; the average American's daily water footprint of 422 gallons; the water it takes to make everyday objects. This is an argument essay, not a neutral study, so weigh it against the sources above.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>Made for Tiger's Eye. No polar bears were harmed in the making of this tracker. Probably.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

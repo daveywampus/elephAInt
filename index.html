@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The ElephAInt in the Room</title>
-<meta name="claude:search" content="A doctoral comprehensive exam portfolio styled like a late-1990s home video game console, where four game cartridges labeled A to D each open a strand of the roadmap to candidacy. Visitors pick a cartridge to read a full essay laid out like a game instruction booklet, with an AI-use statement and references. Retro game, cartridge select screen, pixel elephant sprite, comps or strands portfolio.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="A doctoral portfolio and dissertation hub styled like a late-1990s bedroom game setup. The home page is a CRT TV with pixel-art channel icons: a home console opens four strand cartridges with full essays, a handheld opens course projects, and other icons open a build timeline, an RPG-style character sheet, a comic writing shelf and two pixel cats. Retro game, cartridge select, pixel sprites.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 /* VOICE: playful late-90s game night, but every essay stays easy to read.
-   IDEA: an original home game console on bedroom carpet; each strand is a cartridge, each strand page its instruction booklet.
-   PICTURE: a CRT screen with a walking pixel elephant beside a chunky console, four cartridges lined up below.
+   IDEA: an original home game setup on bedroom carpet; the TV is the menu, the console holds the strands, a handheld holds TEAC 960.
+   PICTURE: a CRT screen full of pixel channel icons, a walking pixel elephant, Player 1 and two pixel cats on the carpet beside it.
    COLOUR and TYPE: speckled oxblood carpet, charcoal plastic, cartridge greys, four button colours; Press Start 2P labels, VT323 screen, Atkinson Hyperlegible text.
-   LAYOUT: top bar, hero of screen plus console with the cartridge row, player card, how-it-works, footer; strand pages are a paper booklet on the carpet. */
+   LAYOUT: top bar, TV home, then one view at a time: console + cartridges, handheld + cartridges, booklet-style pages; footer. */
 :root{color-scheme:dark;--rug:#3b1e1c;--rug2:#4a2724;--plas:#2b2b2e;--plas2:#3c3c41;--grey:#9a9ca3;--paper:#f6f3ea;--ink:#1b1b1b;--txt:#f3ede4;--mut:#cdbfb2;--a:#e5432f;--b:#f2c12e;--c:#3b7be6;--d:#34a853;--scr:#0f1a14;--glow:#9cf5b5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--txt);font:18px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;background:var(--rug) radial-gradient(circle at 20% 30%,var(--rug2) 1px,transparent 1.6px) 0 0/11px 11px}
@@ -21,6 +22,12 @@ a{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outli
 .px{font-family:"Press Start 2P",monospace;font-size:13px;line-height:1.5}
 h1,h2,h3{text-wrap:balance;line-height:1.1;margin:0}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+svg.spr{display:block;width:100%;height:auto}
+img.me{display:block;width:100%;height:auto;image-rendering:pixelated}
+img.peek{position:absolute}
+.emote,img.me.emote{float:right;width:clamp(90px,12vw,150px);margin:0 0 10px 16px}
+.peek{position:absolute;right:clamp(16px,6%,60px);bottom:-4px;width:clamp(84px,10vw,112px);z-index:3;pointer-events:none}
+.sitby{position:absolute;width:clamp(70px,9vw,100px);pointer-events:none;z-index:3}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -35,28 +42,94 @@ nav.scroll{display:flex;gap:6px}
 nav a{flex:none;text-decoration:none;font:13px/1 "Press Start 2P",monospace;padding:14px 12px;border-radius:6px;background:var(--plas2);color:var(--txt);border-bottom:3px solid #111}
 nav a[aria-current=page]{background:var(--txt);color:var(--ink)}
 #bar{position:fixed;top:0;left:0;height:5px;width:0;background:var(--b);z-index:9}
+#stat{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;opacity:0;image-rendering:pixelated}
+#stat.on{opacity:.55}
 </style>
 <div id="bar"></div>
+<canvas id="stat" width="160" height="120" aria-hidden="true"></canvas>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#home"><span class="px">The ElephAInt in the Room</span><span>Comps portfolio · David M. Stevens · UNL EdD (CPED)</span></a>
-  <nav class="scroll" aria-label="Pages"><a href="#home">Home</a><a href="#strand-a">A</a><a href="#strand-b">B</a><a href="#strand-c">C</a><a href="#strand-d">D</a></nav>
+  <a class="logo" href="#home"><span class="px">The ElephAInt in the Room</span><span>Comps portfolio and dissertation hub · David M. Stevens · UNL EdD (CPED)</span></a>
+  <nav class="scroll" aria-label="Pages"><a href="#home">TV</a><a href="#strands">Strands</a><a href="#strand-a">A</a><a href="#strand-b">B</a><a href="#strand-c">C</a><a href="#strand-d">D</a><a href="#teac-960">TEAC 960</a><a href="#about">About</a></nav>
 </div></header>
 
-<main id="home" class="view">
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:end;padding:clamp(24px,4vw,48px) 0 0}
 .tv{background:#1a1a1c;border-radius:22px;padding:clamp(14px,2vw,22px);box-shadow:0 14px 0 #0d0d0e,0 22px 30px rgba(0,0,0,.45)}
-.screen{position:relative;background:var(--scr);border-radius:28px/22px;aspect-ratio:4/3;overflow:hidden;padding:clamp(16px,3vw,30px);display:flex;flex-direction:column;gap:8px;font:clamp(20px,2.6vw,28px)/1.15 VT323,monospace;color:var(--glow);text-shadow:0 0 6px rgba(156,245,181,.55)}
+.screen{position:relative;background:var(--scr);border-radius:28px/22px;aspect-ratio:4/3;overflow:hidden;padding:clamp(16px,3vw,30px) clamp(16px,3vw,30px) 64px;display:flex;flex-direction:column;gap:8px;font:clamp(20px,2.6vw,28px)/1.15 VT323,monospace;color:var(--glow);text-shadow:0 0 6px rgba(156,245,181,.55);container-type:inline-size}
 .screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
 .screen .big{font-size:clamp(28px,4.2vw,48px);line-height:1;color:#eafff0}
 .screen .dim{opacity:.8}
 .blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 .screen.flick{animation:flick .45s steps(3)}@keyframes flick{0%{filter:brightness(3)}50%{filter:brightness(.2)}100%{filter:none}}
-#ele{position:absolute;bottom:10%;left:0;width:72px;height:54px;animation:stroll 14s linear infinite}
-#ele svg{width:100%;height:100%}
+.ele{position:absolute;bottom:10px;left:0;width:60px;height:45px;animation:stroll 14s linear infinite;z-index:1}
 @keyframes stroll{from{transform:translateX(-80px)}to{transform:translateX(calc(100cqw + 80px))}}
-.screen{container-type:inline-size}
 .legs{animation:step .4s steps(1) infinite}@keyframes step{50%{transform:translateY(-1px)}}
+.floor{position:relative;height:clamp(80px,9vw,110px);margin:-20px 0 30px}
+.home{position:relative;z-index:2}
+.den{position:absolute;left:clamp(-16px,-1.5vw,-6px);bottom:-34px;z-index:4;width:clamp(180px,19vw,250px);display:block;text-decoration:none;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
+.den img{display:block;width:100%;image-rendering:pixelated}
+.den .lab{position:absolute;left:24.4%;top:2.5%;width:28.2%;height:17.5%;display:flex;align-items:center;justify-content:center;text-align:center;font:clamp(7px,.62vw,9px)/1.15 "Press Start 2P",monospace;color:#fff;text-shadow:1px 1px 0 #000;animation:cartglow 1.6s ease-in-out infinite}
+@keyframes cartglow{50%{color:#f2c12e;text-shadow:0 0 6px #f2c12e,1px 1px 0 #000}}
+.den:hover,.den:focus-visible{transform:translateY(-4px)}
+.den:focus-visible{outline:3px solid var(--b);outline-offset:4px}
+.cord{position:absolute;left:0;bottom:calc(clamp(180px,19vw,250px) * .3 - 34px);width:70px;height:170px;z-index:1;pointer-events:none;overflow:visible}
+@media(max-width:860px){.cord{display:none}}
+.dencarts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:18px;margin:24px 0 clamp(36px,5vw,60px)}
+.dencarts .gc .lb{min-height:170px}
+.dencarts .gc img{width:56px;image-rendering:pixelated;display:block;margin:8px 0 6px}
+.dencarts .gc span.d{display:block;font-size:15px;color:#4a4744;line-height:1.35}
+
+img.walker{position:absolute;bottom:0;left:0;width:auto;height:100%}
+img.walker.cat{height:58%}
+.home{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(18px,3vw,40px);align-items:end;padding:clamp(24px,4vw,48px) 0 clamp(36px,5vw,64px)}
+.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vw,14px);margin-top:auto;position:relative;z-index:2}
+.ico{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:8px;padding:10px 6px;text-decoration:none;color:var(--glow);border:2px solid rgba(156,245,181,.18);border-radius:10px;background:rgba(156,245,181,.05);font:clamp(18px,2.1vw,24px)/1 VT323,monospace;text-align:center;min-height:44px}
+.ico i{display:block;width:clamp(42px,6vw,76px);transition:transform .2s}
+.ico:hover,.ico:focus-visible{border-color:var(--glow);background:rgba(156,245,181,.12);outline:none}
+.ico:hover i,.ico:focus-visible i{transform:translateY(-4px)}
+.ico.wide i{width:clamp(70px,10vw,124px)}
+.p1home h1{font-size:clamp(28px,3.4vw,40px);margin:10px 0 12px}
+.p1home p{margin:0 0 12px;color:var(--mut)}
+.party{display:grid;grid-template-columns:9fr 8fr 8fr;gap:10px;align-items:end;margin-bottom:18px;max-width:340px}
+.party>div{filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+@media(max-width:860px){.home{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.home .screen{aspect-ratio:auto}.icons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="view" data-v="home">
+<div class="wrap">
+  <section class="home" aria-label="TV menu">
+    <div class="tv"><div class="screen" id="tvh">
+      <span class="dim">THE ELEPHAINT IN THE ROOM</span>
+      <span class="big">Choose a channel</span>
+      <nav class="icons" aria-label="Channels">
+        <a class="ico wide" href="#strands"><i data-spr="console"></i>Comps strands</a>
+        <a class="ico" href="#teac-960"><i data-spr="pocket"></i>TEAC 960 portfolio</a>
+        <a class="ico wide" href="#making-of"><i data-spr="vhs"></i>Behind the scenes</a>
+        <a class="ico" href="#about"><i data-spr="d20"></i>About David</a>
+        <a class="ico" href="#writing"><i data-spr="comic"></i>Writing &amp; media</a>
+        <a class="ico" href="#greenhouse"><i data-spr="plant"></i>The Greenhouse</a>
+        <a class="ico wide" href="#transform"><i data-spr="eletf"></i>10(D) 8(Re)</a>
+        <a class="ico wide" href="#cats"><i data-spr="cats"></i>Miyu &amp; Watts</a>
+      </nav>
+      <div class="ele" aria-hidden="true"></div>
+    </div></div>
+    <div class="p1home">
+      <div class="party"><button type="button" id="meBtn" aria-label="Poke Player 1" style="all:unset;cursor:pointer;display:block"><img class="me" id="me" src="img/d2-front-idle.png" alt="Pixel David standing, in a blue jacket and khakis"></button><button type="button" id="wBtn" aria-label="Poke Watts" style="all:unset;cursor:pointer;display:block"><img class="me" id="wme" src="img/wx-idle.png" alt="Watts, an orange tabby in a blue bowtie, dozing"></button><button type="button" id="mBtn" aria-label="Poke Miyu" style="all:unset;cursor:pointer;display:block"><img class="me" id="mme" src="img/mx-idle.png" alt="Miyu, a fluffy seal-and-white cat with blue eyes and a diamond necklace"></button></div>
+      <p class="px" style="color:var(--b);margin:0">Player 1 has entered</p>
+      <h1>David M. Stevens</h1>
+      <p>High school journalism adviser and EdD student at the University of Nebraska–Lincoln. My research asks how student journalists can use AI ethically and honestly.</p>
+      <p>Pick a channel on the TV. The console holds my comprehensive exam strands. The handheld holds what I built in TEAC 960, and the plant holds my AI log. The dragon on the floor guards the readings that mattered, and the old console plays tiny games.</p>
+      <p style="font-size:15px">Psst: try clicking me, Watts or Miyu.</p>
+    </div>
+  </section>
+  <div class="floor"><svg class="cord" viewBox="0 0 70 170" aria-hidden="true"><path d="M8 170 C 4 120, 60 110, 46 40 S 30 0, 34 -40" fill="none" stroke="#141416" stroke-width="5" stroke-linecap="round"/></svg><a class="den" href="#arcade" aria-label="The ElephAInt Game Den: five tiny games"><img src="img/prop-console.png" alt=""><span class="lab" aria-hidden="true">CLICK<br>ME</span></a><a class="libgroup" href="#library" aria-label="The Scrolls of Articles: readings that mattered"><span class="dwrap"><span class="sign" aria-hidden="true">The Scrolls of Articles</span><img class="drg" src="img/dragon.png" alt=""></span><img class="bks" src="img/books.png" alt=""></a><img class="me walker" aria-hidden="true" id="walker" src="img/d2-right-idle.png" alt=""><img class="me walker cat" aria-hidden="true" id="wcat" src="img/wx-walking.png" alt=""><img class="me walker cat" aria-hidden="true" id="mcat" src="img/mx-walking.png" alt=""></div>
+</div>
+</main>
+
+<main class="view" data-v="strands" hidden style="position:relative;overflow-x:clip">
+<img class="prop" src="img/prop-dice.png" alt="" aria-hidden="true" style="right:calc(min(9vw,150px) - 230px);top:820px;width:230px;transform:rotate(-6deg)">
+<img class="prop" src="img/prop-succulent.png" alt="" aria-hidden="true" style="left:calc(min(5vw,90px) - 150px);top:470px;width:150px">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:end;padding:clamp(24px,4vw,48px) 0 0}
 .con{position:relative}
 .con svg{width:100%;height:auto;display:block}
 .con .slot{transition:fill .2s}.con.hot .slot{fill:var(--glow)}
@@ -66,12 +139,12 @@ nav a[aria-current=page]{background:var(--txt);color:var(--ink)}
 .cart:hover,.cart:focus-visible{transform:translateY(-8px)}
 .cart.go{transform:translateY(-60px);opacity:0;transition:transform .45s,opacity .45s}
 .lab{background:var(--paper);border-radius:4px;overflow:hidden;flex:1;display:flex;flex-direction:column}
-.lab .band{background:var(--k);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 10px}
+.lab .band{background:var(--k);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px}
 .lab .band b{font:22px "Press Start 2P",monospace;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
 .lab .band span{font:13px "Press Start 2P",monospace}
 .lab h2{font-size:16px;padding:10px 10px 4px;line-height:1.25}
 .lab p{margin:0;padding:0 10px 10px;font-size:14px;color:#4a4744}
-.sticker{position:absolute;top:30px;right:-8px;transform:rotate(8deg);background:var(--b);color:var(--ink);font:13px "Press Start 2P",monospace;padding:8px;border-radius:4px;box-shadow:2px 3px 0 rgba(0,0,0,.4)}
+.sticker{position:absolute;top:-8px;right:-8px;transform:rotate(8deg);background:var(--b);color:var(--ink);font:13px "Press Start 2P",monospace;padding:8px;border-radius:4px;box-shadow:2px 3px 0 rgba(0,0,0,.4);z-index:1}
 .hint{text-align:center;color:var(--mut);margin:-20px 0 0;padding-bottom:30px;font-size:15px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.con{max-width:420px;margin:0 auto}.carts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -81,8 +154,8 @@ nav a[aria-current=page]{background:var(--txt);color:var(--ink)}
       <span class="dim">THE ELEPHAINT IN THE ROOM</span>
       <span class="big" id="s1">Four strands. One problem of practice.</span>
       <span id="s2">AI policy and practice in scholastic journalism, from room B129 to candidacy.</span>
-      <span id="s3" style="margin-top:auto">SELECT A STRAND <span class="blink">▸</span></span>
-      <div id="ele" aria-hidden="true"></div>
+      <span id="s3" style="margin-top:auto;position:relative;z-index:2">SELECT A STRAND <span class="blink">▸</span></span>
+      <div class="ele" aria-hidden="true"></div>
     </div></div>
     <div class="con" id="con" aria-hidden="true">
       <svg viewBox="0 0 420 250">
@@ -95,7 +168,7 @@ nav a[aria-current=page]{background:var(--txt);color:var(--ink)}
         <rect x="324" y="98" width="34" height="18" rx="5" fill="#19191b"/><rect x="340" y="101" width="14" height="12" rx="3" fill="var(--grey)"/>
         <circle cx="210" cy="112" r="5" fill="var(--a)"/>
         <g fill="#19191b"><rect x="78" y="170" width="46" height="30" rx="6"/><rect x="146" y="170" width="46" height="30" rx="6"/><rect x="228" y="170" width="46" height="30" rx="6"/><rect x="296" y="170" width="46" height="30" rx="6"/></g>
-        <g fill="var(--plas2)"><rect x="90" y="182" width="22" height="6" rx="2"/><rect x="158" y="182" width="22" height="6" rx="2"/><rect x="240" y="182" width="22" height="6" rx="2"/><rect x="308" y="182" width="22" height="6" rx="2"/></g>
+        <rect x="90" y="182" width="22" height="6" rx="2" fill="var(--a)"/><rect x="158" y="182" width="22" height="6" rx="2" fill="var(--b)"/><rect x="240" y="182" width="22" height="6" rx="2" fill="var(--c)"/><rect x="308" y="182" width="22" height="6" rx="2" fill="var(--d)"/>
         <path d="M60 228 H360" stroke="#111" stroke-width="3"/>
       </svg>
     </div>
@@ -126,6 +199,7 @@ nav a[aria-current=page]{background:var(--txt);color:var(--ink)}
 <div class="band2"><div class="wrap">
   <section class="p1">
     <div>
+      <div style="display:flex;align-items:end;gap:14px;margin-bottom:14px"><img class="me" src="img/d2-thinking.png" alt="Pixel David thinking, with a question mark" style="width:clamp(100px,11vw,140px)"><img class="me" src="img/mx-monocle.png" alt="Miyu wearing a monocle" style="width:clamp(64px,7vw,88px)"></div>
       <p class="kick px">Player 1</p>
       <h2>David M. Stevens</h2>
       <ul class="stats">
@@ -153,7 +227,7 @@ nav a[aria-current=page]{background:var(--txt);color:var(--ink)}
 </div></div>
 </main>
 
-<main id="strand" class="view" hidden>
+<main class="view" data-v="strand" hidden>
 <style>
 .ts{padding:clamp(26px,4vw,50px) 0 0}
 .ts .px{color:var(--k)}
@@ -185,28 +259,664 @@ details.note div{font-size:16px}
 </main>
 
 <style>
+.phead{padding:clamp(26px,4vw,50px) 0 clamp(16px,2vw,24px)}
+.phead::after,.ts::after{content:"";display:block;clear:both}
+.phead h1{font-size:clamp(32px,4.4vw,50px);margin:12px 0 0;max-width:22ch}
+.phead .lede{font-size:20px;color:var(--mut);max-width:60ch;margin:12px 0 0}
+.gbwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,52px);align-items:start;padding-bottom:clamp(30px,4vw,56px)}
+.gb{max-width:380px;width:100%;margin:0 auto;background:linear-gradient(160deg,rgba(158,112,226,.95),rgba(100,60,170,.97));border-radius:20px 20px 64px 20px;padding:22px 22px 28px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.2),inset 0 -40px 60px rgba(40,10,80,.35),0 12px 0 #3a2266,0 22px 30px rgba(0,0,0,.45)}
+.gb.lift{animation:lift .6s cubic-bezier(.2,.8,.3,1)}@keyframes lift{from{transform:scale(.8) translateY(40px);opacity:.4}}
+.bez{background:#3a3640;border-radius:10px 10px 34px 10px;padding:16px 18px 20px}
+.bez .pw{display:flex;align-items:center;gap:8px;font:13px "Press Start 2P",monospace;color:#b7aecb;margin-bottom:10px}
+.bez .pw i{width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:0 0 8px var(--a)}
+.lcd{background:#cfe0b0;color:#1f2b16;border-radius:4px;min-height:250px;padding:14px;font:21px/1.15 VT323,monospace;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 0 0 3px #a9bf86}
+.lcd .px{font-size:13px;color:#3d5a2a}
+.lcd h2{font:15px/1.5 "Press Start 2P",monospace}
+.lcd .go{margin-top:auto;font:13px/1.5 "Press Start 2P",monospace}
+.brand{font:13px "Press Start 2P",monospace;color:#efe6ff;margin:12px 0 0;font-style:italic;letter-spacing:0}
+.ctl{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.dpad{position:relative;width:84px;height:84px}
+.dpad::before,.dpad::after{content:"";position:absolute;background:#2b2b2e;border-radius:4px;box-shadow:0 3px 0 #141416}
+.dpad::before{left:28px;top:0;width:28px;height:84px}.dpad::after{top:28px;left:0;width:84px;height:28px}
+.ab{display:flex;gap:12px;transform:rotate(-20deg)}
+.ab button{width:48px;height:48px;border-radius:50%;background:#b83a5e;border:0;box-shadow:0 4px 0 #6d1f36;color:#fff;font:13px "Press Start 2P",monospace;cursor:pointer}
+.ab button:active{transform:translateY(3px);box-shadow:0 1px 0 #6d1f36}
+.ss{display:flex;gap:16px;justify-content:center;margin-top:18px}.ss span{width:44px;height:10px;border-radius:6px;background:#4a3f5c;transform:rotate(-25deg)}
+.gcarts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:18px}
+.gc{--k:var(--a);font:inherit;text-align:left;cursor:pointer;background:linear-gradient(#b4b6bd,#999ba2);border:0;border-radius:6px 18px 6px 6px;padding:12px 10px 14px;box-shadow:0 6px 0 #5f6168;color:var(--ink);transition:transform .2s;display:flex}
+.gc .lb{flex:1;background:var(--paper);border-top:10px solid var(--k);padding:10px;border-radius:3px;min-height:120px}
+.gc small{display:block;font:13px "Press Start 2P",monospace;color:#5d5850}
+.gc b{display:block;font-size:17px;margin-top:8px;line-height:1.25}
+.gc:hover,.gc:focus-visible{transform:translateY(-5px)}
+.gc[aria-pressed=true]{transform:translateY(-8px);box-shadow:0 6px 0 #5f6168,0 0 0 4px var(--b)}
+.save{background:var(--plas);border:3px solid var(--b);border-radius:8px;padding:clamp(18px,3vw,28px);margin-bottom:clamp(30px,4vw,56px)}
+.save ul{margin:10px 0 0;padding-left:1.2em}.save li{margin:.35em 0}
+.quote{font:clamp(26px,3vw,34px)/1.1 VT323,monospace;color:var(--b);border-left:6px solid var(--b);padding-left:16px;margin:18px 0 0;max-width:34ch}
+@media(min-width:901px){.gbcol{position:sticky;top:20px}}
+@media(max-width:900px){.gbwrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="view" data-v="teac-960" hidden style="position:relative;overflow-x:clip">
+<img class="prop" src="img/prop-latte.png" alt="" aria-hidden="true" style="left:calc(min(3vw,60px) - 40px);top:800px;width:96px">
+<img class="prop" src="img/prop-pothos.png" alt="" aria-hidden="true" style="right:calc(min(6vw,100px) - 230px);top:-6px;width:230px">
+<div class="wrap">
+  <section class="phead">
+    <img class="me emote" src="img/wx-laptop.png" alt="Watts typing on his own laptop" style="width:clamp(80px,10vw,120px);margin-top:40px"><img class="me emote" src="img/d2-laptop.png" alt="Pixel David working on a laptop" style="width:clamp(120px,16vw,200px)"><p class="px" style="color:var(--b)">Fall 2026 · University of Nebraska–Lincoln · Dr. Justin Olmanson</p>
+    <h1>TEAC 960: From Chatbots to Agents</h1>
+    <p class="lede">A doctoral seminar on agentic AI. These are the tools and games I built for my student journalists. Pick a cartridge, then press A to play it.</p>
+    <p class="quote">The person who uses the tool is the person who designed it.</p>
+  </section>
+  <div class="gbwrap">
+    <div class="gbcol" style="position:relative"><img class="me sitby" src="img/mx-side-idle.png" alt="Miyu sitting by the handheld" style="right:-30px;bottom:-12px;width:clamp(70px,8vw,96px);transform:scaleX(-1)">
+      <div class="gb" id="gb">
+        <div class="bez">
+          <div class="pw"><i></i>POWER</div>
+          <div class="lcd" id="lcd" aria-live="polite"></div>
+        </div>
+        <p class="brand">ElephAInt Pocket COLOR</p>
+        <div class="ctl"><div class="dpad" aria-hidden="true"></div><div class="ab"><button type="button" id="bB" aria-label="B: eject cartridge">B</button><button type="button" id="bA" aria-label="A: play this cartridge">A</button></div></div>
+        <div class="ss" aria-hidden="true"><span></span><span></span></div>
+      </div>
+    </div>
+    <section aria-label="TEAC 960 cartridges"><div class="gcarts" id="gcarts"></div></section>
+  </div>
+  <div style="position:relative;margin-top:30px;height:0"><img class="me peek" src="img/wx-sleeping.png" alt="Watts asleep on the save point" style="bottom:-6px;width:clamp(110px,13vw,150px)"></div>
+  <section class="save" style="margin-top:0">
+    <p class="px" style="color:var(--b);margin:0">Save point: what I’m taking from this course</p>
+    <p style="margin:10px 0 0">My full AI log lives in <a href="#greenhouse">the Greenhouse</a>, where every entry is a plant with leaves and roots. The framework behind how I built all of this is on <a href="#transform">the 10(D) 8(Re) channel</a>.</p>
+    <ul>
+      <li>Teachers hold the “why” that ed tech often misses. Agents let them build small tools of their own.</li>
+      <li>Building with AI still takes understanding. A tool you can’t explain is hard to maintain.</li>
+      <li>Disclosure isn’t only a rule. Done well, it helps students own their work.</li>
+    </ul>
+  </section>
+</div>
+</main>
+
+<style>
+.tl{list-style:none;margin:0;padding:0 0 0 24px;border-left:6px solid var(--b);max-width:860px}
+.tl li{position:relative;margin:0 0 16px}
+.tl li::before{content:"";position:absolute;left:-37px;top:16px;width:20px;height:20px;background:var(--glow);border:4px solid var(--rug);border-radius:50%}
+.tl li.next::before{background:var(--c)}
+.tl details{background:var(--plas);border:2px solid #111;border-radius:8px}
+.tl details[open]{border-color:var(--glow)}
+.tl summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:14px 18px;min-height:48px}
+.tl summary::-webkit-details-marker{display:none}
+.tl summary .px{color:var(--b);white-space:nowrap}
+.tl summary b{font:28px/1.05 VT323,monospace;font-weight:400}
+.tl details>div{padding:0 18px 16px}
+.tl details p{margin:0 0 10px;max-width:66ch}
+.who{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:18px 0 clamp(30px,4vw,56px)}
+.who>div{background:var(--plas2);border-radius:8px;padding:18px;border-top:6px solid var(--k)}
+.who ul{margin:8px 0 0;padding-left:1.1em}.who p{margin:8px 0 0}
+
+.saga{list-style:none;margin:0;padding:0 0 0 24px;border-left:6px solid var(--a);max-width:980px}
+.saga>li{position:relative;margin:0 0 22px;background:var(--plas);border:2px solid #111;border-radius:8px;padding:16px 18px}
+.saga>li::before{content:"";position:absolute;left:-39px;top:20px;width:20px;height:20px;background:var(--b);border:4px solid var(--rug);border-radius:50%}
+.saga .px{color:var(--b);margin:0}
+.saga h3{font:28px/1.05 VT323,monospace;font-weight:400;margin:4px 0 8px}
+.saga p{margin:0 0 10px;max-width:70ch}
+.saga blockquote{margin:0 0 10px;padding:6px 0 6px 14px;border-left:4px solid var(--b);color:var(--txt);font-style:italic;max-width:70ch}
+.saga .shot{display:block;max-width:100%;height:auto;image-rendering:pixelated;background:var(--rug2);border-radius:6px;padding:14px;margin:6px 0 4px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:6px 0 6px}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;border:5px solid #f6f3ea;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.photos img:nth-child(odd){transform:rotate(-2deg)}.photos img:nth-child(even){transform:rotate(2deg)}
+.refs{background:#1b1b1d;border:2px dashed var(--mut);border-radius:8px;padding:14px 18px;margin:8px 0 24px;max-width:980px;font-size:16px}
+.refs ul{margin:6px 0 0;padding-left:1.2em}
+.quests{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;max-width:1000px;margin:16px 0 10px}
+.quest{background:var(--plas);border:2px solid #111;border-radius:8px;padding:14px;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:start}
+.quest .th{width:72px;height:72px;display:grid;place-items:center;background:var(--rug2);border-radius:6px}
+.quest .th img,.quest .th i{max-width:62px;max-height:62px;width:62px;image-rendering:pixelated;display:block}
+.quest h3{font:24px/1.05 VT323,monospace;font-weight:400;margin:0 0 4px}
+.quest .by{font-size:14px;color:var(--mut);margin:0 0 6px}
+.qs{display:inline-block;font:11px "Press Start 2P",monospace;padding:5px 7px;border-radius:3px;color:#111;background:#9a9ca3}
+.qs.sketch{background:#f2c12e}.qs.wip{background:#f08a2a}.qs.done{background:var(--d);color:#fff}
+.quest .log{grid-column:1/-1;font-size:15px;margin:6px 0 0;color:var(--txt);white-space:pre-wrap}
+.quest .tend{grid-column:1/-1;margin-top:8px;padding:10px;border:2px dashed var(--b);border-radius:6px;display:grid;gap:8px}
+.quest .tend select,.quest .tend textarea{font:15px "Atkinson Hyperlegible",sans-serif;padding:7px;border-radius:4px;border:2px solid #9a9ca3;background:#fff;color:var(--ink);width:100%}
+.qbar{max-width:1000px;display:flex;align-items:center;gap:12px;margin:10px 0 0}
+.qbar .bar2{flex:1;height:16px;background:#151517;border:2px solid #111;border-radius:3px;overflow:hidden}
+.qbar .bar2 i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--d) 0 10px,transparent 10px 12px);transition:width .4s}
+.vhs{display:inline-flex;align-items:center;gap:14px;background:#1b1b1d;padding:10px 16px 10px 10px;border-radius:6px;box-shadow:0 6px 0 #0c0c0d}
+.vhs i{display:block;width:64px}
+</style>
+<main class="view" data-v="making-of" hidden style="position:relative;overflow-x:clip">
+<img class="prop" src="img/prop-flydragon.png" alt="" aria-hidden="true" style="right:6%;top:24px;width:min(30vw,300px);z-index:-1;opacity:.45;filter:none">
+<div class="wrap">
+  <section class="phead">
+    <img class="me emote" src="img/d2-camera.png" alt="Pixel David taking a photo"><div class="vhs"><i data-spr="vhs"></i><span class="px" style="color:var(--b)">Behind the scenes · Tape 1</span></div>
+    <h1>How this site got built</h1>
+    <p class="lede">Rewind to the start. Open any entry to see what happened and who did what.</p>
+  </section>
+  <ol class="tl">
+    <li><details><summary><span class="px">Dec 3</span><b>Gathering the footage</b></summary><div><p>I shared my TEAC 960 syllabus and my Strands A–D document with Claude so the site would start from my real work, not filler.</p></div></details></li>
+    <li><details><summary><span class="px">Dec 3</span><b>Cutting the dream sequence</b></summary><div><p>The first draft had a dreamy, floaty look. It read as generic AI art, so I rejected it and went with a late-90s video store and kid’s bedroom instead.</p></div></details></li>
+    <li><details><summary><span class="px">Dec 3</span><b>Channel surfing</b></summary><div><p>Version one was a CRT you flip between channels, modeled on the woodgrain RCA set I grew up with. Strands were VHS tapes, projects were game cartridges, writing was a comic page and About was a D&amp;D character sheet.</p></div></details></li>
+    <li><details><summary><span class="px">Early Dec</span><b>The comps console</b></summary><div><p>For my comprehensive exam, I built a separate strands-only site: a home console on bedroom carpet, with Strands A–D as cartridges that open full essays laid out like game instruction booklets. Each strand carries its own AI-use statement.</p></div></details></li>
+    <li><details><summary><span class="px">Dec 9</span><b>Two sites, one TV</b></summary><div><p>I liked the console look better, so I merged the two. The TV became the home screen. The console holds the strands, a handheld holds TEAC 960, and the best parts of version one (this timeline, the character sheet, the comic shelf) moved in.</p><p>Claude’s first pixel versions of me and the cats were too blocky, so I went back and forth with ChatGPT for sprite sets I liked better: walk cycles in four directions and a set of emotes for me, Watts and Miyu. The whole story is on Tape 2 below.</p></div></details></li>
+    <li><details><summary><span class="px">Dec 9</span><b>Late-night cartridges</b></summary><div><p>I moved my two CodePen builds into the site and gave them the retro look. The Polar Bear Ledger became Ice Ice Maybe, and Tiger Tale Tracker became a tone meter with a pixel tiger. Then I asked for two games for my students: Fact or Glitch? for AI misinformation and Roll for Integrity for AI ethics.</p></div></details></li>
+    <li><details><summary><span class="px">Dec 9</span><b>The Greenhouse</b></summary><div><p>A Canvas reading on academic debt made me think of plants in a pot. My AI log became a shelf of glass jars: the leaves are what AI helped me make, and the roots are what I actually understand.</p></div></details></li>
+    <li><details><summary><span class="px">Dec 10</span><b>The ElephAInt transforms</b></summary><div><p>I added a channel for the 10(D) 8(Re) framework and walked Ice Ice Maybe through all 18 stages, answering each one in my own words.</p></div></details></li>
+    <li><details><summary><span class="px">Dec 10</span><b>The dragon’s library</b></summary><div><p>A dragon now guards the Scrolls of Articles, my readings that mattered, with Watts and Miyu sketched in as a D&amp;D party. Then I filled the rooms with plants, geodes, dice and a Catzilla so the site feels lived in.</p></div></details></li>
+    <li class="next"><details><summary><span class="px">Next</span><b>Coming attractions</b></summary><div><ul><li>Google plans to turn Gems into skills in June 2027, so the Gem links will change</li><li>Post the full 10(D) 8(Re) paper once I have permission</li><li>Finish Strand D</li><li>Move the site to GitHub Pages so it stays public</li></ul></div></details></li>
+  </ol>
+
+  <div class="vhs" style="margin-top:clamp(30px,4vw,50px)"><i data-spr="vhs"></i><span class="px" style="color:var(--b)">Behind the scenes · Tape 2</span></div>
+  <h2 style="font-size:clamp(26px,3vw,34px);margin:14px 0 8px">The sprite saga</h2>
+  <p class="lede" style="margin:0 0 20px">How Pixel David, Watts and Miyu got their looks, one round of feedback at a time. The quotes are what I typed to Claude that night.</p>
+  <ol class="saga">
+    <li><p class="px">Dec 9 · Round 1</p><h3>The reference reel</h3>
+      <p>I started with real photos of me and the cats so the sprites would look like us, not like generic pixel people.</p>
+      <div class="photos"><img src="img/evo/photo-both.jpg" alt="Photo of Miyu and Watts curled up together"><img src="img/evo/photo-watts.jpg" alt="Photo of Watts, an orange tabby, looking at the camera"><img src="img/evo/photo-miyu.jpg" alt="Photo of Miyu, a fluffy seal-and-white cat, lying on laundry"><img src="img/evo/photo-david.jpg" alt="Photo of David with Watts on his shoulder"></div>
+      <blockquote>“I am wanting the cats to look more like this... he has a bowtie collar... light blue plaid. Do the same kinda style for Miyu... sharper edges because she has wispy fur... and her collar is a diamond.”</blockquote></li>
+    <li><p class="px">Dec 9 · Rounds 2–4</p><h3>Too blocky, then too 8-bit</h3>
+      <p>Claude’s first pixel versions missed. My glasses didn’t connect, my beard had gray spots and the cats looked like blocks. I tried asking for 8-bit, which was worse, then pointed Claude to Stardew Valley’s character art. These early rounds weren’t saved, so the quotes will have to do.</p>
+      <blockquote>“Please do not include gray spots on my beard. Also my glasses were incomplete.”</blockquote>
+      <blockquote>“See how my glasses are not connected? Fix that... get rid of the two white pixels at the end of Miyu’s rear. Can you make my character cuter too?”</blockquote>
+      <blockquote>“Oh dear, I make an ugly 8-bit character.... Try this style.”</blockquote></li>
+    <li><p class="px">Dec 9 · Round 5</p><h3>Cap, green shirt, red Chucks</h3>
+      <p>Claude’s Stardew-inspired version, after I asked for a costume change.</p>
+      <img class="shot" src="img/evo/claude-cap.png" alt="Claude’s pixel David in a blue cap, green shirt and red sneakers, next to pixel Watts and Miyu">
+      <blockquote>“Put a cap on me? Change my shirt color to green... for shoes, make them red Chucks.” Then: “For the hat... make it blue or green or some pattern... I mean like baseball hat.”</blockquote></li>
+    <li><p class="px">Dec 9 · Round 6</p><h3>Finer, less blocky</h3>
+      <p>I sent Pokémon overworld sprites as a reference for more detail at a small size. Claude’s next pass got bigger and smoother, but it still didn’t feel like us.</p>
+      <img class="shot" src="img/evo/claude-fine.png" alt="Claude’s larger, smoother pixel David, Watts and Miyu">
+      <blockquote>“I think I want the cats and myself to be more fine-tuned.... and not as blocky.... I also want different cat sprites around the website.”</blockquote></li>
+    <li><p class="px">Dec 9 · Round 7</p><h3>The ChatGPT sets</h3>
+      <p>I didn’t draw these. I found examples of the style I wanted and went back and forth with ChatGPT until it made sprite sets that felt like us: walk cycles in four directions for me, Watts and Miyu. I brought them back here, and Claude cleaned up the files and animated them.</p>
+      <img class="shot" src="img/evo/david-first.png" alt="David’s first sprite set: pixel David in a blue cap and olive jacket, a sleeping Watts with a navy bowtie and a fluffy Miyu with a diamond necklace">
+      <blockquote>“I have other sprite files....”</blockquote></li>
+    <li><p class="px">Dec 9 · Final cut</p><h3>The cast you see now</h3>
+      <p>Another round with ChatGPT: no cap, a blue jacket and khakis for me, chunkier cats, and full emote sets for all three of us.</p>
+      <img class="shot" src="img/evo/david-final.png" alt="The final sprites: David in a blue jacket and khakis, Watts in his navy bowtie and Miyu with her diamond collar">
+      <img class="shot" src="img/evo/emotes.png" alt="A few emotes: David laughing, Watts in sunglasses, Miyu as a queen, Watts belly-up, Miyu with tea, David with coffee">
+      <blockquote>“Actually, let’s only use the new sets of me and the cats. I like those more.”</blockquote></li>
+  </ol>
+  <div class="refs"><p class="px" style="color:var(--mut);margin:0">Other examples I pointed Claude to</p><p style="margin:6px 0 0">These aren’t shown here because they’re other artists’ work:</p><ul><li>Stardew Valley character sprites and portraits</li><li>Pokémon overworld trainer sprites</li><li>A sheet of pixel cats that I marked up in red to show which styles I liked and didn’t</li><li>A pixel-art figurine and a few stock pixel characters</li></ul></div>
+
+  <div class="vhs" style="margin-top:clamp(30px,4vw,50px)"><i data-spr="vhs"></i><span class="px" style="color:var(--b)">Behind the scenes · Tape 3</span></div>
+  <h2 style="font-size:clamp(26px,3vw,34px);margin:14px 0 8px">Side quests: remaking the art by hand</h2>
+  <p class="lede" style="margin:0 0 8px">I didn’t draw the art on this site. AI did, with me choosing and directing. Since I combined this project with my comps work for Dr. Reeves, I’m going to remake every piece myself and add my own twists as I enter my comps exam era.</p>
+  <p style="max-width:70ch;margin:0 0 4px">This list brings me back to the site so I:</p>
+  <ol style="max-width:70ch;margin:0 0 8px">
+    <li>Stay close to my research and my AI playground</li>
+    <li>Have more ownership of my work</li>
+    <li>Document how I make each illustration, including how I use Claude as a back-and-forth tutor</li>
+  </ol>
+  <div class="qbar"><span class="px" id="qcount" style="color:var(--b)">0 of 0 remade</span><span class="bar2"><i id="qbar" style="width:0%"></i></span></div>
+  <div class="quests" id="quests"></div>
+  <div style="display:flex;align-items:end;gap:16px;margin:20px 0 0 4px"><img class="me" src="img/wx-box.png" alt="Watts peeking out of a cardboard box" style="width:clamp(80px,10vw,120px)"><img class="me" src="img/d2-coffee.png" alt="Pixel David drinking coffee" style="width:clamp(100px,12vw,140px)"><img class="me" src="img/mx-tea.png" alt="Miyu sipping tea" style="width:clamp(70px,8vw,100px)"></div>
+  <h2 style="font-size:clamp(26px,3vw,34px);margin-top:20px">How Claude and I worked together</h2>
+  <div class="who">
+    <div style="--k:var(--b)"><p class="px" style="color:var(--b);margin:0">My part</p><ul><li>The concept and the retro direction</li><li>Every source: syllabus, strands, tool descriptions</li><li>Picking the look of the sprites and directing every round of changes</li><li>Rejecting what didn’t feel like me</li><li>The final say on every word</li></ul></div>
+    <div style="--k:var(--glow)"><p class="px" style="color:var(--glow);margin:0">Claude’s part</p><ul><li>All of the HTML, CSS and JavaScript</li><li>First drafts of page text from my documents</li><li>Cleaning up the sprite files and animating them, like the walk across the carpet</li><li>Drawing the props, icons, games and room décor</li></ul></div>
+    <div style="--k:var(--c)"><p class="px" style="color:#8fb4f5;margin:0">Why it’s here</p><p>My research is about honest AI disclosure. A site about that should disclose how it was made.</p></div>
+  </div>
+</div>
+</main>
+
+<style>
+.polaroid{position:relative;width:min(240px,70%);margin:26px auto 6px;background:#fff;padding:10px 10px 12px;box-shadow:0 8px 0 rgba(0,0,0,.25);transform:rotate(-3deg)}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.polaroid figcaption{font:20px/1.1 VT323,monospace;color:#3a2a20;text-align:center;margin-top:8px}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(4deg);background:rgba(242,193,46,.55)}
+.sheet{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,36px);max-width:1000px;margin:0 auto clamp(30px,4vw,56px)}
+.sheet h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+.fld{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;border-bottom:1px solid #00000026;padding:8px 0}
+.fld span:first-child{font:13px/1.8 "Press Start 2P",monospace;color:#7a2e1e}
+.box{border:2px solid var(--ink);border-radius:4px;padding:16px;margin-top:18px}
+.box ul{margin:6px 0 0;padding-left:1.1em}
+.portrait{max-width:170px;margin:0 auto 14px;filter:drop-shadow(0 6px 0 #00000030)}
+@media(max-width:760px){.sheet{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="view" data-v="about" hidden style="position:relative;overflow-x:clip">
+<img class="prop" src="img/prop-binoculars.png" alt="" aria-hidden="true" style="left:calc(min(7vw,120px) - 140px);top:520px;width:150px;transform:rotate(-12deg)">
+<img class="prop" src="img/prop-crystals.png" alt="" aria-hidden="true" style="right:calc(min(8vw,140px) - 170px);top:300px;width:180px">
+<div class="wrap">
+  <section class="phead"><p class="px" style="color:var(--b)">Character sheet</p><h1>About David</h1></section>
+  <article class="book sheet" style="max-width:1000px">
+    <div>
+      <h2>Player 1</h2>
+      <div class="fld"><span>Name</span><span>David M. Stevens</span></div>
+      <div class="fld"><span>Class</span><span>High school journalism adviser</span></div>
+      <div class="fld"><span>Level</span><span>14 (years teaching high school)</span></div>
+      <div class="fld"><span>Home base</span><span>Fremont High School, Nebraska · room B129</span></div>
+      <div class="fld"><span>Guilds</span><span>NHSPA board, JEA</span></div>
+      <div class="fld"><span>Quest</span><span>EdD (CPED), University of Nebraska–Lincoln</span></div>
+      <div class="fld"><span>Companions</span><span style="display:flex;align-items:center;gap:10px"><span style="width:64px;display:block" data-spr="cats"></span><a href="#cats">Miyu and Watts</a></span></div>
+      <div class="box"><p style="margin:0">I teach Intro to Journalism and Advanced Journalism, advise the student news site <a href="https://tigerseyenews.org" target="_blank" rel="noopener">Tiger’s Eye News</a> and work with the yearbook staff. I hold an MJE and study how student journalists can use AI ethically and honestly.</p></div>
+      <figure class="polaroid"><img src="img/evo/photo-david.jpg" alt="Photo of David with Watts on his shoulder"><figcaption>Player 1, real-life skin<br>(Watts insisted on joining)</figcaption></figure>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:center;align-items:end;gap:10px;margin-bottom:14px"><img class="me" src="img/wx-sunglasses.png" alt="Watts in sunglasses" style="width:80px"><img class="me portrait" src="img/d2-front-idle.png" alt="Pixel David standing, in a blue jacket and khakis" style="margin:0"><img class="me" src="img/mx-queen.png" alt="Miyu in a crown and royal cape" style="width:80px"></div>
+      <div class="box" style="margin-top:0">
+        <img class="me emote" src="img/d2-dice.png" alt="Pixel David rolling dice" style="width:120px"><h2>Inventory</h2>
+        <ul>
+          <li>Geodes and a rock collection</li>
+          <li>Pothos and monstera</li>
+          <li>Binoculars, for new birding</li>
+          <li>A shelf of fantasy novels and comics</li>
+          <li>Dice, for running D&amp;D</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</div>
+</main>
+
+<style>
+.comic{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px;margin:0 auto clamp(30px,4vw,56px)}
+.frame{position:relative;background:var(--paper) radial-gradient(#0000001f 1.2px,transparent 1.4px) 0 0/9px 9px;color:var(--ink);border:5px solid #111;padding:26px 18px 20px;min-height:210px}
+.frame h2{font:clamp(30px,3vw,38px)/1 VT323,monospace}
+.bubble{display:inline-block;background:#fff;border:3px solid #111;border-radius:18px;padding:8px 12px;margin-top:12px;font-weight:700}
+.burst{position:absolute;top:-14px;right:10px;background:var(--b);border:3px solid #111;font:13px "Press Start 2P",monospace;padding:6px 8px;transform:rotate(-5deg)}
+@media(max-width:700px){.comic{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="view" data-v="writing" hidden style="position:relative;overflow-x:clip">
+<img class="prop" src="img/prop-comics.png" alt="" aria-hidden="true" style="right:calc(min(9vw,150px) - 180px);bottom:60px;width:190px;transform:rotate(4deg)">
+<img class="prop" src="img/prop-paper.png" alt="" aria-hidden="true" style="left:calc(min(9vw,150px) - 190px);bottom:40px;width:210px">
+<div class="wrap">
+  <section class="phead" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+    <img class="me" src="img/d2-happy.png" alt="Pixel David grinning" style="width:clamp(100px,12vw,140px)"><img class="me" src="img/wx-yarn.png" alt="Watts batting a ball of red yarn" style="width:clamp(80px,9vw,110px)">
+    <div><p class="px" style="color:var(--b);margin:0">Issue #1 · coming soon</p><h1 style="margin-top:8px">Writing &amp; media</h1></div>
+  </section>
+  <p class="lede" style="font-size:20px;color:var(--mut);max-width:60ch;margin:0 0 26px">A future home for opinion writing, blog posts and podcast episodes about AI, journalism and teaching.</p>
+  <div style="position:relative;max-width:1000px;margin:120px auto 0;height:0"><img class="me peek" src="img/mx-sparkling.png" alt="Miyu sparkling on top of the comic panels" style="right:auto;left:clamp(16px,6%,60px);bottom:-6px;width:clamp(80px,9vw,104px)"></div>
+  <div class="comic">
+    <div class="frame"><span class="burst">Soon</span><h2>Opinion</h2><span class="bubble">Columns on AI in schools and the student press.</span></div>
+    <div class="frame"><span class="burst">Soon</span><h2>Blog</h2><span class="bubble">Notes from the newsroom and the doctorate.</span></div>
+    <div class="frame"><span class="burst">Soon</span><h2>Podcast</h2><span class="bubble">Conversations about teaching with and around AI.</span></div>
+  </div>
+</div>
+</main>
+
+<style>
+.catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);max-width:900px;margin:0 auto clamp(30px,4vw,56px)}
+.catc{background:var(--plas);border:3px solid #111;border-radius:10px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:12px}
+.catc .s{width:min(70%,240px);margin:0 auto;filter:drop-shadow(0 8px 0 #00000055)}
+.catc h2{font:clamp(32px,3.4vw,42px)/1 VT323,monospace;color:var(--b)}
+.catc p{margin:0;color:var(--mut)}
+.catc .px{color:var(--glow)}
+.sheetx{max-width:900px;margin:0 auto clamp(30px,4vw,56px);background:var(--plas);border:3px solid #111;border-radius:10px;padding:clamp(18px,3vw,28px)}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px}
+.stickers figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px;background:#1f1f22;border-radius:8px;padding:10px 6px}
+.stickers img{max-height:84px;width:auto;max-width:100%}
+.stickers figcaption{font:13px/1.3 "Press Start 2P",monospace;color:var(--mut);text-align:center}
+.poses img{max-height:96px;width:auto;max-width:100%;margin:0 auto}
+.poses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin-top:auto;padding-top:10px;border-top:2px dashed #4a4a50}
+@media(max-width:600px){.catgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="view" data-v="cats" hidden style="position:relative;overflow-x:clip">
+<img class="prop" src="img/prop-catzilla.png" alt="" aria-hidden="true" style="left:calc(min(11vw,190px) - 230px);top:300px;width:230px;transform:rotate(-8deg)">
+<div class="wrap">
+  <section class="phead"><img class="me emote" src="img/d2-cats.png" alt="Pixel David petting Watts while Miyu sits beside him" style="width:clamp(150px,20vw,260px)"><p class="px" style="color:var(--b)">Players 2 and 3</p><h1>Miyu &amp; Watts</h1><p class="lede">The two cats who supervised every page of this site, mostly from my shoulder or the laundry.</p></section>
+  <div class="catgrid">
+    <article class="catc"><img class="me s" src="img/wx-idle.png" alt="Watts sitting in his blue bowtie"><h2>Watts</h2><p class="px">Class: Shoulder sleeper</p><p>Orange tabby with a white chest and a navy bowtie. Professional loaf.</p></article>
+    <article class="catc"><img class="me s" src="img/mx-regal.png" alt="Miyu sitting regally in her diamond collar"><h2>Miyu</h2><p class="px">Class: Fluff mage</p><p>Seal-and-white fluff with blue eyes and a diamond on her collar. Naps anywhere soft, including the clean laundry.</p></article>
+  </div>
+  <section class="sheetx"><p class="px" style="color:var(--b);margin:0 0 6px">Watts sticker sheet</p><h2 style="font:clamp(28px,3vw,36px)/1 VT323,monospace;margin-bottom:18px">Sixteen moods of one orange cat</h2><div class="stickers"><figure><img class="me" src="img/wx-idle.png" alt="Watts: sitting"><figcaption>Sitting</figcaption></figure><figure><img class="me" src="img/wx-side-idle.png" alt="Watts: side sit"><figcaption>Side sit</figcaption></figure><figure><img class="me" src="img/wx-walking.png" alt="Watts: walking"><figcaption>Walking</figcaption></figure><figure><img class="me" src="img/wx-running.png" alt="Watts: running"><figcaption>Running</figcaption></figure><figure><img class="me" src="img/wx-stretching.png" alt="Watts: stretching"><figcaption>Stretching</figcaption></figure><figure><img class="me" src="img/wx-sleeping.png" alt="Watts: sleeping"><figcaption>Sleeping</figcaption></figure><figure><img class="me" src="img/wx-sleeping-on-books.png" alt="Watts: book nap"><figcaption>Book nap</figcaption></figure><figure><img class="me" src="img/wx-belly-up.png" alt="Watts: belly up"><figcaption>Belly up</figcaption></figure><figure><img class="me" src="img/wx-box.png" alt="Watts: in a box"><figcaption>In a box</figcaption></figure><figure><img class="me" src="img/wx-bucket.png" alt="Watts: bucket hat"><figcaption>Bucket hat</figcaption></figure><figure><img class="me" src="img/wx-fish.png" alt="Watts: fish"><figcaption>Fish</figcaption></figure><figure><img class="me" src="img/wx-sunglasses.png" alt="Watts: too cool"><figcaption>Too cool</figcaption></figure><figure><img class="me" src="img/wx-surprised.png" alt="Watts: surprised"><figcaption>Surprised</figcaption></figure><figure><img class="me" src="img/wx-yarn.png" alt="Watts: yarn"><figcaption>Yarn</figcaption></figure><figure><img class="me" src="img/wx-tangled.png" alt="Watts: tangled"><figcaption>Tangled</figcaption></figure><figure><img class="me" src="img/wx-laptop.png" alt="Watts: working"><figcaption>Working</figcaption></figure></div></section>
+  <section class="sheetx"><p class="px" style="color:var(--b);margin:0 0 6px">Miyu sticker sheet</p><h2 style="font:clamp(28px,3vw,36px)/1 VT323,monospace;margin-bottom:18px">Sixteen moods of one fluffy queen</h2><div class="stickers"><figure><img class="me" src="img/mx-idle.png" alt="Miyu: sitting"><figcaption>Sitting</figcaption></figure><figure><img class="me" src="img/mx-side-idle.png" alt="Miyu: side sit"><figcaption>Side sit</figcaption></figure><figure><img class="me" src="img/mx-walking.png" alt="Miyu: walking"><figcaption>Walking</figcaption></figure><figure><img class="me" src="img/mx-running.png" alt="Miyu: running"><figcaption>Running</figcaption></figure><figure><img class="me" src="img/mx-grooming.png" alt="Miyu: grooming"><figcaption>Grooming</figcaption></figure><figure><img class="me" src="img/mx-sleeping.png" alt="Miyu: sleeping"><figcaption>Sleeping</figcaption></figure><figure><img class="me" src="img/mx-books.png" alt="Miyu: bookish"><figcaption>Bookish</figcaption></figure><figure><img class="me" src="img/mx-reading.png" alt="Miyu: reading"><figcaption>Reading</figcaption></figure><figure><img class="me" src="img/mx-tea.png" alt="Miyu: tea time"><figcaption>Tea time</figcaption></figure><figure><img class="me" src="img/mx-monocle.png" alt="Miyu: monocle"><figcaption>Monocle</figcaption></figure><figure><img class="me" src="img/mx-sparkling.png" alt="Miyu: sparkling"><figcaption>Sparkling</figcaption></figure><figure><img class="me" src="img/mx-regal.png" alt="Miyu: regal"><figcaption>Regal</figcaption></figure><figure><img class="me" src="img/mx-queen.png" alt="Miyu: queen"><figcaption>Queen</figcaption></figure><figure><img class="me" src="img/mx-royal-cushion.png" alt="Miyu: royal cushion"><figcaption>Royal cushion</figcaption></figure><figure><img class="me" src="img/mx-pedestal.png" alt="Miyu: on a pedestal"><figcaption>On a pedestal</figcaption></figure><figure><img class="me" src="img/mx-butterfly.png" alt="Miyu: butterfly"><figcaption>Butterfly</figcaption></figure></div></section>
+</div>
+</main>
+
+<style>
+.player{position:fixed;inset:0;z-index:30;background:rgba(10,6,6,.82);display:flex;flex-direction:column;padding:clamp(8px,2vw,20px);gap:10px}
+.player[hidden]{display:none}
+.player .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--txt)}
+.player .bar button{font:13px "Press Start 2P",monospace;background:var(--b);color:var(--ink);border:0;border-radius:6px;padding:12px 14px;min-height:44px;cursor:pointer}
+.player iframe{flex:1;width:100%;border:6px solid #3a2266;border-radius:14px;background:#d9f0f4}
+.playbtn{all:unset;cursor:pointer;margin-top:auto;font:13px/1.5 "Press Start 2P",monospace;text-decoration:underline}
+</style>
+<div class="player" id="player" hidden role="dialog" aria-label="Playing a cartridge"><div class="bar"><span class="px" id="playerT">Now playing</span><button type="button" id="closeP">◂ Back to the handheld</button></div><iframe id="pframe" title="Cartridge app"></iframe></div>
+
+<style>
 footer{background:#111;color:var(--mut);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-top:18px;padding-bottom:26px}
 </style>
-<footer><div class="wrap"><span>The ElephAInt in the Room · comps portfolio of David M. Stevens</span><span>Original art and console design. Every strand includes its own AI-use statement.</span></div></footer>
+<style>
+.ghhead{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end}
+.ghstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:22px 0 10px}
+.ghstats div{background:var(--plas);border-radius:8px;padding:14px 16px;border-top:6px solid var(--k)}
+.ghstats b{display:block;font:clamp(34px,4vw,46px)/1 VT323,monospace;color:var(--txt)}
+.ghstats span{font-size:16px;color:var(--mut)}
+.shelfwrap{position:relative;margin:clamp(40px,5vw,70px) 0 0}
+.shelf{display:flex;flex-wrap:wrap;align-items:start;row-gap:22px;padding-right:clamp(60px,7vw,90px)}
+.potb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;width:clamp(100px,11.5vw,136px);transition:transform .2s}
+.potb .jar{display:flex;align-items:end;justify-content:center;height:clamp(150px,17vw,200px);padding:0 9px;border-bottom:16px solid #7a4a2a;box-shadow:0 8px 0 #4d2d18}
+.potb svg{width:clamp(80px,9.5vw,116px)}
+.potb .pl{font:15px/1.2 VT323,monospace;color:var(--mut);text-align:center;padding:14px 4px 0}
+.potb:hover svg,.potb:focus-visible svg{transform:translateY(-6px)}
+.potb svg{transition:transform .2s}
+.potb:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.potb[aria-pressed=true] svg{transform:translateY(-10px);filter:drop-shadow(0 0 8px rgba(242,193,46,.7))}
+.potb[aria-pressed=true] .pl{color:var(--b)}
+.potlab{display:flex;flex-wrap:wrap;gap:6px clamp(6px,1.4vw,18px);padding:12px clamp(10px,2vw,24px) 0}
+.potlab span{width:clamp(86px,10vw,118px);font:15px/1.2 VT323,monospace;color:var(--mut);text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:26px 0 0;padding:0;list-style:none;font-size:16px;color:var(--mut)}
+.legend b{color:var(--txt)}
+.entry{background:var(--paper);color:var(--ink);border-radius:8px;padding:clamp(20px,3.5vw,40px);margin:clamp(26px,4vw,44px) 0;border-top:10px solid var(--d);max-width:900px}
+.entry h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
+.entry .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;color:#5d5850;margin-bottom:8px}
+.entry .px{color:#2e7a32}
+.entry h3{font:13px/1.5 "Press Start 2P",monospace;margin:24px 0 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.entry h3 small{font:12px/1 "Press Start 2P",monospace;padding:5px 7px;border-radius:3px;color:#fff}
+.tag-l{background:#2e7a32}.tag-r{background:#7a4a2a}
+.entry p{margin:0 0 10px;max-width:68ch}
+.debt{background:#fbe6c8;border-left:6px solid #b5561c;padding:12px 16px;margin:18px 0 0;border-radius:4px}
+.debt.paid{background:#dff0d6;border-color:#2e7a32}
+.tend{margin-top:22px;padding:16px;border:2px dashed #b5561c;border-radius:6px;display:grid;gap:10px}
+.tend label{font-weight:700;display:grid;gap:4px}
+.tend select,.tend textarea,.tend input,.newp input,.newp textarea,.newp select{font:16px "Atkinson Hyperlegible",sans-serif;padding:8px;border:2px solid #9a9ca3;border-radius:4px;background:#fff;color:var(--ink);width:100%}
+.ghbtn{font:13px/1.4 "Press Start 2P",monospace;background:var(--d);color:#fff;border:0;border-radius:4px;padding:12px 14px;cursor:pointer;box-shadow:0 4px 0 #1f6a34;justify-self:start}
+.ghbtn:disabled{opacity:.5;cursor:default}
+.newp{background:var(--plas);border:3px solid var(--d);border-radius:8px;padding:clamp(16px,3vw,26px);margin-bottom:clamp(30px,4vw,56px);max-width:900px}
+.newp summary{cursor:pointer;font:13px/1.5 "Press Start 2P",monospace;color:var(--glow);min-height:44px;display:flex;align-items:center}
+.newp form{display:grid;gap:12px;margin-top:14px}
+.newp label{display:grid;gap:4px;font-weight:700}
+.newp .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.ghnote{font-size:15px;color:var(--mut)}
+</style>
+<main class="view" data-v="greenhouse" hidden style="position:relative;overflow-x:clip">
+<img class="prop" src="img/prop-wateringcan.png" alt="" aria-hidden="true" style="left:calc(min(10vw,170px) - 220px);top:640px;width:220px;transform:scaleX(-1)">
+<div class="wrap">
+  <section class="phead">
+    <img class="me emote" src="img/d2-thinking.png" alt="Pixel David thinking" style="width:clamp(110px,14vw,170px)">
+    <p class="px" style="color:var(--d)">TEAC 960 · AI log · the Greenhouse</p>
+    <h1>Leaves and roots</h1>
+    <p class="lede">Every entry in my TEAC 960 AI log is a plant. The leaves are what AI helped me make. The roots are what I understand and can do myself. The jars are glass so you can see both.</p>
+    <p class="lede" style="font-size:18px">Academic debt is what happens when the leaves grow faster than the roots. A cutting in water can still grow roots, so each jar lists the debt I’m still paying off.</p>
+  </section>
+  <div class="ghstats" id="ghstats"></div>
+  <div class="shelfwrap">
+    <img class="me sitby" src="img/mx-side-idle.png" alt="Miyu sitting at the end of the shelf" style="right:0;top:calc(clamp(150px,17vw,200px) - 70px);width:clamp(64px,7vw,86px);transform:scaleX(-1)">
+    <div class="shelf" id="shelf" role="group" aria-label="AI log plants, oldest first"></div>
+  </div>
+  <div class="tend" id="seedbox" hidden style="background:var(--plas);border-color:var(--b);margin-top:24px;max-width:900px"><b>Only you see this.</b><span>Your greenhouse storage is empty. Plant the AI log entries shown on this shelf so you can tend them and add new ones.</span><button type="button" class="ghbtn" id="seedgo">Plant my log</button><span class="ghnote" id="seedmsg" role="status"></span></div>
+  <ul class="legend" id="legend"></ul>
+  <article class="entry" id="entry" aria-live="polite"></article>
+  <div style="position:relative;height:0"><img class="me peek" src="img/wx-sleeping.png" alt="Watts asleep by the potting bench" style="bottom:-6px;width:clamp(100px,12vw,140px)"></div>
+  <details class="newp" id="newp" hidden>
+    <summary>+ Plant a new log entry</summary>
+    <form id="newf">
+      <div class="two">
+        <label>Date<input type="date" name="date" required></label>
+        <label>AI tool<input name="tool" required placeholder="Claude, ChatGPT, Gemini…"></label>
+        <label>Minutes with AI<input type="number" name="actual" min="0"></label>
+        <label>Minutes without AI (estimate)<input type="number" name="without" min="0"></label>
+      </div>
+      <label>Title<input name="title" required></label>
+      <label>The task<textarea name="task" rows="3"></textarea></label>
+      <label>The time<textarea name="time" rows="2"></textarea></label>
+      <label>The mode<textarea name="mode" rows="2"></textarea></label>
+      <label>The process<textarea name="process" rows="5"></textarea></label>
+      <label>The wait<textarea name="wait" rows="2"></textarea></label>
+      <label>The result<textarea name="result" rows="3"></textarea></label>
+      <label>The boundaries<textarea name="boundaries" rows="3"></textarea></label>
+      <label>The reflection<textarea name="reflection" rows="5"></textarea></label>
+      <label>AI’s take<textarea name="take" rows="4"></textarea></label>
+      <div class="two">
+        <label>Roots<select name="roots" id="newroots"></select></label>
+        <label>Debt I’m still carrying<textarea name="debt" rows="2"></textarea></label>
+      </div>
+      <button class="ghbtn" type="submit">Plant it</button>
+      <span class="ghnote" id="newmsg" role="status"></span>
+    </form>
+  </details>
+</div>
+</main>
+
+<style>
+.tfhero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center}
+.toy{position:relative;aspect-ratio:34/26;width:100%;max-width:420px;margin:0 auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.35))}
+.toy img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.toy .rb{clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);transition:clip-path .5s steps(6)}
+.toybar{height:14px;background:var(--plas);border-radius:3px;margin-top:22px;overflow:hidden;max-width:420px;margin-inline:auto}
+.toybar i{display:block;height:100%;width:var(--p,0%);background:repeating-linear-gradient(90deg,var(--b) 0 10px,#d9a520 10px 12px);transition:width .5s steps(6)}
+.toycap{text-align:center;font:clamp(20px,2.2vw,24px)/1.2 VT323,monospace;color:var(--glow);margin:8px 0 0}
+.cred{background:var(--plas);border-left:6px solid var(--b);border-radius:6px;padding:16px 20px;margin:22px 0 0;max-width:760px}
+.cred p{margin:0 0 8px}.cred p:last-child{margin:0}
+.mode{margin:clamp(34px,5vw,60px) 0 0}
+.mode>h2{font-size:clamp(26px,3.2vw,36px);margin:8px 0 10px}
+.mode .lede{font-size:19px;color:var(--mut);max-width:66ch;margin:0 0 18px}
+.arcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.arc{background:var(--paper);color:var(--ink);border-radius:8px;padding:18px 20px;border-top:8px solid var(--k)}
+.arc h3{font-size:21px;margin:0 0 6px}
+.arc ol{margin:8px 0 0;padding-left:1.4em}.arc li{margin:.3em 0}.arc li b{font-weight:700}
+.warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.warn li{background:var(--plas2);border-radius:6px;padding:12px 14px;font-size:16px}
+.warn b{display:block;font:13px/1.5 "Press Start 2P",monospace;color:var(--a);margin-bottom:4px}
+.save1{background:#1b1b1d;border:3px solid var(--glow);border-radius:8px;padding:clamp(18px,3vw,28px);margin:22px 0 0;max-width:860px;box-shadow:0 8px 0 #0c0c0d}
+.save1 .px{color:var(--glow);margin:0 0 4px}
+.save1 blockquote{margin:12px 0 0;padding:0 0 0 16px;border-left:4px solid #3c3c41;color:var(--txt)}
+.save1 blockquote p{margin:0 0 10px;max-width:66ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.st{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 8px;border-radius:6px;font:13px "Press Start 2P",monospace;background:var(--plas2);color:var(--txt);border-bottom:4px solid var(--k);box-sizing:border-box}
+.st.next{opacity:.55;border-bottom-style:dashed}
+.st:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.st[aria-pressed=true]{background:var(--txt);color:var(--ink)}
+.tfrobot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(18px,3vw,40px);align-items:end}
+.tfrobot .toy{max-width:300px}.tfrobot .toybar{max-width:300px}
+.panes{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.5vw,28px);align-items:stretch;margin:20px 0 clamp(36px,5vw,60px)}
+.lcdp{background:var(--scr);border:10px solid #1a1a1c;border-radius:18px;padding:clamp(18px,2.5vw,26px);color:var(--glow);font:clamp(21px,2.2vw,25px)/1.2 VT323,monospace;text-shadow:0 0 6px rgba(156,245,181,.45);box-shadow:0 10px 0 #0d0d0e;display:flex;flex-direction:column;gap:10px}
+.lcdp .px{font-size:12px;color:var(--glow);opacity:.8;margin:0}
+.lcdp h3{font:clamp(17px,1.8vw,20px)/1.4 "Press Start 2P",monospace;color:#eafff0;margin:0}
+.lcdp p{margin:0}
+.lcdp .navs{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.lcdp .navs button{font:12px "Press Start 2P",monospace;padding:12px;border-radius:4px;border:2px solid var(--glow);background:transparent;color:var(--glow);cursor:pointer;min-height:44px}
+.draftnote{font-size:14px;color:#7a6f63;border-top:1px dashed #c9bfb2;padding-top:8px;margin-top:14px}
+.owner{margin-top:18px;padding:14px;border:2px dashed #7c4fc4;border-radius:6px;display:grid;gap:10px}
+.owner ul{margin:0;padding-left:1.2em}.owner li{margin:.3em 0}
+.owner textarea{font:16px "Atkinson Hyperlegible",sans-serif;padding:10px;border:2px solid #9a9ca3;border-radius:4px;width:100%;min-height:150px;color:var(--ink);background:#fff}
+.card{background:var(--paper);color:var(--ink);border-radius:8px;padding:clamp(18px,3vw,30px);border-top:10px solid var(--k);min-height:280px}
+.card .px{color:#5d5850}
+.card h3{font-size:clamp(24px,3vw,32px);margin:6px 0 4px}
+.card .badge{display:inline-block;font:12px "Press Start 2P",monospace;padding:6px 8px;border-radius:3px;color:#fff;margin:4px 0 10px}
+.b-done{background:#2e7a32}.b-part{background:#b5561c}.b-next{background:#5d5850}
+.card h4{font:13px/1.5 "Press Start 2P",monospace;margin:18px 0 6px}
+.card p{margin:0 0 10px;max-width:66ch}
+.card .navs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.card .navs button{font:13px "Press Start 2P",monospace;padding:12px 14px;border-radius:4px;border:0;background:var(--plas);color:var(--txt);cursor:pointer;min-height:44px}
+.tally{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;font-size:16px;color:var(--mut)}
+.tally b{color:var(--txt);font:28px/1 VT323,monospace}
+@media(max-width:820px){.tfhero,.tfrobot,.panes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="view" data-v="transform" hidden style="position:relative;overflow-x:clip">
+<img class="prop" src="img/prop-cards.png" alt="" aria-hidden="true" style="right:calc(min(9vw,160px) - 230px);top:640px;width:230px;transform:rotate(8deg)">
+<div class="wrap">
+  <section class="phead tfhero">
+    <div>
+      <p class="px" style="color:var(--b)">Channel 10(D) 8(Re) · Transform &amp; Build</p>
+      <h1>The ElephAInt transforms</h1>
+      <p class="lede">Dr. Justin Olmanson developed this framework for teachers who build their own learning technology with AI. I wrote him a reflection about developing a learning tool with the help of AI and magically got summoned into the paper. This page shows the framework, then shows me using it to build this site and the tools on it.</p>
+      <div class="cred">
+        <p><b>Olmanson, J., Mwayaona, J. S., Seim, S. E. B., &amp; Stevens, D. (2026).</b> Learning technology design and prototyping in the age of agentic AI: The 10(D) 8(Re) framework. <i>Proceedings of EdMedia + Innovate Learning 2026</i>, Edinburgh, UK, May 25–29 (pp. 485–498). AACE.</p>
+        <p><span class="px" style="color:var(--b);font-size:12px">Full paper</span> <span style="color:var(--mut)">Link coming soon. I’m checking permissions before posting it.</span></p>
+        <p style="font-size:16px;color:var(--mut)">How I got on it: in April 2026, Dr. Olmanson asked our database and web development class to reflect on the process. After reading mine, he invited me to be a co-author and added part of my reflection to the paper.</p>
+      </div>
+    </div>
+    <div>
+      <div class="toy" id="toyHero"><img src="img/tf-elephant.png" alt=""><img class="rb" src="img/tf-robot.png" alt=""></div>
+      <p class="toycap">Animal mode → Robot mode</p>
+    </div>
+  </section>
+
+  <section class="mode" aria-labelledby="animalH">
+    <p class="px" style="color:var(--glow)">Animal mode</p>
+    <h2 id="animalH">The framework, in plain language</h2>
+    <p class="lede">AI makes it possible for teachers to build real learning tools without being programmers. The new danger is moving too fast: you can vibe-code something that looks finished before anyone asks whether it teaches anything, or whether the person who built it understands it. 10(D) 8(Re) slows the start down and speeds the learning up. It has 18 stages in three arcs, and each stage brings in the technical skill you need right then, not before.</p>
+    <div class="arcs">
+      <div class="arc" style="--k:var(--c)"><h3>1. Frame the problem</h3><p>Start with the classroom problem, not the tool.</p><ol><li><b>Detect</b> something worth solving</li><li><b>Deconstruct</b> it through experience, research, theory and existing tools</li><li><b>Define</b> it in one sentence</li></ol></div>
+      <div class="arc" style="--k:var(--d)"><h3>2. Build the first prototype</h3><p>Plan the learning, then the data, then the screens, then the code.</p><ol start="4"><li><b>Describe</b> (A) what learners do and (B) what the system stores and tracks</li><li><b>Design</b> the interface and how the parts connect</li><li><b>Develop</b> a working build</li><li><b>Dog Food</b>: use it yourself and log the friction</li><li><b>Deposit</b> it in version control with notes</li><li><b>Deliver</b> it to testers</li><li><b>Discover</b> and rank what’s broken</li></ol></div>
+      <div class="arc" style="--k:#7c4fc4"><h3>3. Redesign on purpose</h3><p>Revise because of what users taught you, then decide when to stop.</p><ol start="11"><li><b>Re-define</b></li><li><b>Re-describe</b></li><li><b>Re-design</b></li><li><b>Re-factor</b></li><li><b>Re-deploy</b></li><li><b>Re-disseminate</b></li><li><b>Re-derive</b></li><li><b>Repeat</b> (or stop)</li></ol></div>
+    </div>
+    <p class="px" style="color:var(--a);margin:28px 0 0">Bosses the framework is built to beat</p>
+    <ul class="warn">
+      <li><b>Feature pile-up</b>Adding things because AI makes it easy, not because learners need them.</li>
+      <li><b>Half-understood code</b>Code that runs, but that the builder can’t explain or fix.</li>
+      <li><b>Tool-first thinking</b>Picking the app before defining the problem.</li>
+      <li><b>Fake finished</b>A prototype that looks done before it makes sense as teaching.</li>
+    </ul>
+  </section>
+
+  <section class="mode" aria-labelledby="saveH">
+    <p class="px" style="color:var(--glow)">Save file · April 16, 2026</p>
+    <h2 id="saveH">Where my thinking started</h2>
+    <p class="lede">An excerpt from the reflection I sent Dr. Olmanson, the one that got me onto the paper. I was building Tiger Tale Tracker at the time.</p>
+    <div class="save1"><p class="px">LOAD GAME? ▸ YES</p><blockquote>
+      <p>Suddenly I started thinking about all the things or functions and tools I can add to my project. I would go to AI, tell it what I wanted to do, and it would spit out code. Granted, a lot of it didn’t work and, as we can see during demo, that it “worked” but it wasn’t that good at it.</p>
+      <p>When we got to 10(D)8(Re), the 3Ds clicked in my brain. I’ve lost focus on what my original intention was for my project. Right now it is a messy app that is trying to do too much.</p>
+      <p>I grew up in a weird time period of Transformers. Instead of the regular vehicle Transformers, I had the Beast Wars Transformers, and I have been mentally equating my project with a totally transformed Transformer instead of the starting form. […] It’s like taking that fully transformed Transformer and trying to figure out how to get back to that original animal shape. Sure it’s possible, but it just seems more difficult going backwards instead of forward. I have all these pieces of code, but I don’t know what they do or why I have them.</p>
+      <p>For the last couple of weeks in class, I am going to go back to the drawing board. I will define and sketch up my idea before I start asking AI for code. That way I can learn to code and understand the actual pieces before building a final project (like taking the animal form and transforming it to the final form).</p>
+    </blockquote></div>
+  </section>
+
+  <section class="mode" aria-labelledby="robotH">
+    <div class="tfrobot"><div>
+    <p class="px" style="color:var(--glow)">Robot mode</p>
+    <h2 id="robotH">My build, stage by stage</h2>
+    <p class="lede">I followed one tool, Ice Ice Maybe, through all 18 stages, from a CodePen experiment to a student app on this site. Step through them and watch the ElephAInt transform. The left screen is the framework. The right page is what I did, in my own words. Dim stages are next levels I haven’t reached yet.</p>
+    </div><div class="toywrap">
+        <div class="toy" id="toyStep"><img src="img/tf-elephant.png" alt=""><img class="rb" src="img/tf-robot.png" alt=""></div>
+        <div class="toybar"><i id="tfbar"></i></div>
+        <p class="toycap" id="tfcap"></p>
+        <ul class="tally" id="tftally"></ul>
+    </div></div>
+    <div class="steps" id="tfsteps" role="group" aria-label="Framework stages"></div>
+    <div class="panes">
+      <section class="lcdp" id="tflcd" aria-live="polite" aria-label="What the framework says"></section>
+      <section class="card" id="tfcard" aria-live="polite" aria-label="What I did"></section>
+    </div>
+  </section>
+</div>
+</main>
+
+<style>
+.libgroup{position:absolute;right:8%;bottom:-32px;z-index:3;display:flex;align-items:end;gap:2px;text-decoration:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.3))}
+.libgroup .dwrap{position:relative;display:block}
+.libgroup .drg{display:block;width:clamp(62px,7vw,90px);image-rendering:pixelated;transition:transform .2s}
+.libgroup .bks{display:block;width:clamp(78px,8.5vw,110px);image-rendering:pixelated}
+.libgroup .sign{position:absolute;left:-30px;bottom:calc(100% - 4px);width:max-content;max-width:170px;background:#8a5a32;border:3px solid #4e2d14;border-radius:3px;padding:7px 9px;font:11px/1.45 "Press Start 2P",monospace;color:#f6e7c4;text-align:center;box-shadow:inset 0 -3px 0 #6b4224;transform:rotate(-3deg)}
+.libgroup:hover .drg,.libgroup:focus-visible .drg{transform:translateY(-6px) rotate(-3deg)}
+.libgroup:focus-visible{outline:3px solid var(--b);outline-offset:4px}
+@media(max-width:600px){.libgroup{right:2%}.libgroup .sign{font-size:10px;max-width:130px;left:-20px}}
+.prop{position:absolute;pointer-events:none;image-rendering:pixelated;z-index:5;filter:drop-shadow(0 10px 0 rgba(0,0,0,.3))}
+.prop.monstera{width:380px;left:calc(min(8vw,190px) - 380px);top:340px}
+.rocks{position:absolute;right:-92px;bottom:-22px;width:150px;height:110px;z-index:5;pointer-events:none}
+.rocks .geo{position:absolute;right:0;bottom:0;width:130px;image-rendering:pixelated;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
+.rocks .die{position:absolute;left:0;bottom:4px;width:58px;transform:rotate(-14deg);filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+@media(max-width:820px){.rocks{right:-70px;bottom:-30px;transform:scale(.8)}}
+.tomewrap{position:relative;max-width:1080px;margin:clamp(20px,3vw,36px) auto clamp(40px,5vw,70px);padding-right:clamp(44px,6vw,70px)}
+.tome{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#5a2a1c;border-radius:14px;padding:clamp(10px,1.5vw,16px);box-shadow:0 14px 0 #2e140c,0 24px 34px rgba(0,0,0,.5);perspective:1600px}
+.pg{background:linear-gradient(90deg,#efe2c4,#f8eed7 12%,#f8eed7 88%,#e9dabb);color:#2b1d1a;padding:clamp(20px,3vw,40px);min-height:520px;font-size:17px;line-height:1.55}
+.pg.l{border-radius:6px 0 0 6px;box-shadow:inset -14px 0 18px -12px rgba(60,30,10,.45)}
+.pg.r{border-radius:0 6px 6px 0;box-shadow:inset 14px 0 18px -12px rgba(60,30,10,.45);transform-origin:left center}
+.pg.r.turn{animation:turn .55s ease-out}@keyframes turn{from{transform:rotateY(-80deg);filter:brightness(.7)}}
+.pg h2{font:700 clamp(22px,2.4vw,28px)/1.2 "Atkinson Hyperlegible",sans-serif;margin:6px 0 8px}
+.pg .px{font-size:12px;color:#7a2a26;margin:0}
+.pg p{margin:0 0 12px}
+.pg h3{font:12px/1.5 "Press Start 2P",monospace;color:#5a2a1c;margin:18px 0 6px}
+.pg .cite{font-size:15px;color:#5d4a3a}
+.pg .tag{display:inline-block;font:11px "Press Start 2P",monospace;padding:5px 7px;border-radius:3px;color:#fff;margin:2px 6px 8px 0}
+.pg .stat{font:clamp(30px,3.4vw,40px)/1 VT323,monospace;color:#7a2a26}
+.pg .fine{font-size:14px;color:#7a6a58;border-top:1px dashed #c9b893;padding-top:8px;margin-top:18px}
+.pg .toc{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.pg .toc button{all:unset;cursor:pointer;display:block;padding:10px 12px;border-left:8px solid var(--k);background:rgba(90,42,28,.07);border-radius:3px;width:100%;box-sizing:border-box;min-height:44px}
+.pg .toc button:hover,.pg .toc button:focus-visible{background:rgba(90,42,28,.16);outline:2px solid #7a2a26}
+.pg .toc small{display:block;font:11px "Press Start 2P",monospace;color:#7a2a26;margin-bottom:4px}
+.pg.l{display:flex;flex-direction:column}
+.sketch{margin:auto 0 0;padding-top:22px;display:flex;align-items:end;gap:14px}
+.sketch img{width:clamp(96px,10vw,130px);image-rendering:pixelated;filter:sepia(.55) saturate(.7);mix-blend-mode:multiply;opacity:.92;flex:none}
+.sketch figcaption{font:clamp(18px,1.8vw,21px)/1.15 VT323,monospace;color:#5a2a1c;border-left:2px dashed #c9b893;padding-left:12px;margin-bottom:10px}
+.sketch figcaption b{display:block;font:11px/1.5 "Press Start 2P",monospace;margin-bottom:4px}
+.party{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.ribbons{position:absolute;top:28px;right:0;display:flex;flex-direction:column;gap:8px;z-index:3}
+.rib{all:unset;cursor:pointer;width:clamp(44px,6vw,70px);min-height:50px;box-sizing:border-box;padding:6px 8px 6px 14px;background:var(--k);color:#fff;font:11px/1.3 "Press Start 2P",monospace;border-radius:0 6px 6px 0;box-shadow:3px 3px 0 rgba(0,0,0,.35);display:flex;align-items:center;transition:transform .15s}
+.rib:hover,.rib:focus-visible{transform:translateX(5px)}
+.rib:focus-visible{outline:3px solid var(--b)}
+.rib[aria-pressed=true]{transform:translateX(9px);box-shadow:3px 3px 0 rgba(0,0,0,.35),0 0 0 3px var(--b)}
+.owner2{margin-top:16px;padding:12px;border:2px dashed #7a2a26;border-radius:6px;display:grid;gap:8px;font-size:16px}
+.owner2 ul{margin:0;padding-left:1.2em}
+.owner2 textarea{font:16px "Atkinson Hyperlegible",sans-serif;padding:10px;border:2px solid #9a8a70;border-radius:4px;width:100%;min-height:130px;background:#fffaf0;color:#2b1d1a}
+@media(max-width:820px){.tome{grid-template-columns:1fr}.pg{min-height:0}.pg.l,.pg.r{border-radius:6px}.pg.l{margin-bottom:8px}.tomewrap{padding-right:0;padding-top:64px}.ribbons{top:0;left:0;right:0;flex-direction:row;flex-wrap:wrap}.rib{width:auto;border-radius:6px 6px 0 0;padding:8px 10px}.rib:hover,.rib:focus-visible{transform:translateY(-3px)}.rib[aria-pressed=true]{transform:translateY(-6px)}}
+</style>
+<main class="view" data-v="library" hidden style="position:relative;overflow-x:clip">
+<img class="prop monstera" src="img/prop-monstera.png" alt="" aria-hidden="true">
+<div class="wrap">
+  <section class="phead">
+    <img class="me emote" src="img/d2-reading.png" alt="Pixel David reading a red book" style="width:clamp(110px,13vw,160px)">
+    <p class="px" style="color:var(--b)">TEAC 960 · The spellbook</p>
+    <h1>Readings that mattered</h1>
+    <p class="lede">We read a paper or two every week. These are the ones that changed how I think about AI, building tools and my student journalists. Pull a ribbon to flip to a reading.</p>
+  </section>
+  <div class="tomewrap">
+    <div class="ribbons" id="ribbons" role="group" aria-label="Readings"></div>
+    <div class="rocks" aria-hidden="true"><img class="geo" src="img/prop-geode.png" alt=""><i class="die" data-spr="d20"></i></div>
+    <div class="tome">
+      <section class="pg l" id="pgL" aria-live="polite"></section>
+      <section class="pg r" id="pgR" aria-live="polite"></section>
+    </div>
+  </div>
+</div>
+</main>
+
+<main class="view" data-v="arcade" hidden style="position:relative;overflow-x:clip">
+<img class="prop" src="img/prop-dice.png" alt="" aria-hidden="true" style="right:calc(min(7vw,130px) - 220px);top:560px;width:220px;transform:rotate(10deg)">
+<div class="wrap">
+  <section class="phead">
+    <img class="me emote" src="img/d2-dice.png" alt="Pixel David holding dice" style="width:clamp(100px,12vw,150px)">
+    <p class="px" style="color:var(--b)">The ElephAInt Game Den · press start</p>
+    <h1>Five tiny games</h1>
+    <p class="lede">Old-school, low-memory and just for fun, starring Watts the Wizard, Miyu the Paladin and me. Each one runs with the keyboard or the on-screen buttons. Pick a cartridge to play.</p>
+  </section>
+  <section class="dencarts" id="dencarts" aria-label="Game cartridges"></section>
+  <p style="color:var(--mut);font-size:15px;max-width:70ch">Claude coded these games from my ideas, using the site’s sprites. High scores are saved only in your own browser.</p>
+</div>
+</main>
+
+<footer><div class="wrap"><span style="display:flex;align-items:center;gap:10px"><span style="width:54px;display:block" data-spr="cats"></span>The ElephAInt in the Room · comps portfolio and dissertation hub of David M. Stevens</span><span>Pixel art made with ChatGPT and Claude, and I’m remaking it by hand. Every strand includes its own AI-use statement.</span></div></footer>
 
 <script>
 {
+const $=s=>document.querySelector(s),U=k=>k.toUpperCase();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---------- pixel sprites ----------
+const SP={
+ console:[["....SSSSSSSS....","..PPSssssssSPP..",".PPPPPPPPPPPPPP.","PPPPPPPPPPPPPPPP","QQQQQQQRQQQQQQQQ","QQQQQQQQQQQQQQQQ","QaaQbbQQQQccQddQ","QQQQQQQQQQQQQQQQ",".QQQQQQQQQQQQQQ."],{S:'#19191b',s:'#050505',P:'#5b5b63',Q:'#44444b',R:'#e5432f',a:'#e5432f',b:'#f2c12e',c:'#3b7be6',d:'#34a853'}],
+ pocket:[["VVVVVVVVVVVV","VwwwwwwwwwwV","VwggggggggwV","VwggggggggwV","VwggggggggwV","VwggggggggwV","VwwwwwwwwwwV","VVVVVVVVVVVV","VVkVVVVVVrVV","VkkkVVVVrVVV","VVkVVVVVVVVV","VVVVVVVVVVVV","VVVVcVVcVVVV",".VVVVVVVVVV."],{V:'#9b6fe0',w:'#3a3640',g:'#cfe0b0',k:'#2b2b2e',r:'#b83a5e',c:'#4a3f5c'}],
+ vhs:[["KKKKKKKKKKKKKKKK","KYYYYYYYYYYYYYYK","KLLLLLLLLLLLLLLK","KLLLLLLLLLLLLLLK","KKKKKKKKKKKKKKKK","KKwwwKKKKKKwwwKK","KKwhwKKKKKKwhwKK","KKwwwKKKKKKwwwKK","KKKKKKKKKKKKKKKK"],{K:'#34343a',Y:'#f2c12e',L:'#f6f3ea',w:'#5e6368',h:'#d8d8d8'}],
+ d20:[["......PPP......","....PPPPPPP....","..PPPPPLPPPPP..","PPPPPPLLLPPPPPP","PPPPPLLLLLPPPPP","PPPPLLLLLLLPPPP","PPPLLLLLLLLLPPP","PPLLLLLLLLLLLPP","PDDDDDDDDDDDDDP","PPDDDDDDDDDDDPP","..PPDDDDDDDPP..","....PPDDDPP....","......PPP......"],{P:'#8a5fd6',L:'#d6bdf7',D:'#5a3596'}],
+ plant:[["......l.....","..l..lLl..l.",".lLl.LLL.lLl",".LLLlLTLlLLL","..LLLLTLLLL.","....LLTLL...","......T.....",".KKKKKKKKKK.",".kkkkkkkkkk.","..PPPPPPPP..","..PPPPPPPP..","...PPPPPP...","...PPPPPP..."],{l:'#9be07c',L:'#34a853',T:'#2e7a32',K:'#e07a4a',k:'#9a4a2a',P:'#c8643c'}],
+ comic:[["KKKKKKKKKKKK","KRRRRRRRRRRK","KRwwRwwRwwRK","KRRRRRRRRRRK","KBBBBBBBBBBK","KBBBYYYBBBBK","KBBYYYYYBBBK","KBBBYYYBBBBK","KBBBBBBBBBBK","KGGGGGGGGGGK","KGGGGGGGGGGK","KKKKKKKKKKKK"],{K:'#111',R:'#e5432f',w:'#fff',B:'#6fb4f0',Y:'#f2c12e',G:'#34a853'}],
+ watts:[[".......A.................A........","......ABA...............ABA.......","......ABBAA...........AABBA.......","......ABBBBA.........ABBBBA.......","......ABCBBBAAAAAAAAABBBCBA.......","......ABCCBBBBBBBBBBBBBCCBA.......","......ABCCBBBDBBDBBDBBBCCBA.......",".....ABBBBBBBDBBDBBDBBBBBBBA......",".....ABBBBBBBDBBDBBDBBBBBBBA......",".....ABBBBBBBBBBBBBBBBBBBBBA......","....ABBBBBEFFBBBBBBBEFFBBBBBA.....","....ABBBBBFFFBBBBBBBFFFBBBBBA.....","...ABDDBBBFFFBBBBBBBFFFBBBDDBA....","...ABBBBBBFFFBBBBBBBFFFBBBBBBA....",".AAABBBBBBBBBBGGGGGBBBBBBBBBBAA...","...ABBBBBBBBGGGHHGGGGBBBBBBBBA....","...ABBBIIBBGGGGHHGGGGGBIIBBBBA....",".AA.ABBBBBGGGJGJJGJGGGGBBBBBAAA...","....ABBBBBGGGGJGGJGGGGGBBBBBAAA...",".....ABBBBGGGGGGGGGGGGGBBBBABBBA..","......ABBBBGGGGGGGGGGGBBBBAABBBA..",".......ABBBKGGGGGGGGGKBBBBA.ABBBA.",".......ABBBKLKGMMMGKLKBBBBBAABBDA.",".......ABBBKKKLMMMLKKKGBBBBA.ADBBA","......ABBBBKLKGMMMGKLKGBBBBBAABBBA","......ABBBBKGGGGGGGGGKGGBBBBAABBBA","......ABBBBGGGGGGGGGGGGGBBBBAABDBA","......ABBBBGGGGGGGGGGGGGBBBBAADBA.","......ABBBBGGGGGGGGGGGGGBBBBABBBA.",".......ABBBGGGGGGGGGGGGGBBBAABBBA.",".......ABBBGGGGGGGGGGGGGBBBABBBBA.","........ABGGGGGGGGGGGGGGGBBBBBBA..","........AGGGGGGGGGGGGGGGGGBBBAA...","........AGGGAGGGGGGGGGAGGGBAA.....",".........AGGGGGGGGGGGGGGGAA.......","..........AGGGBBBBBBBGGGA........."],{"A":"#140806","B":"#f0903c","C":"#f2a3a0","D":"#b5561c","E":"#ffffff","F":"#2a1a10","G":"#fbf3e6","H":"#e8808a","I":"#f4a0a0","J":"#3a1e14","K":"#a9d1f0","L":"#5f8fbf","M":"#3d6a99"}],
+ miyu:[[".......A.................A........","......ABA...............ABA.......","......ABBAA...........AABBA.......","......ABBBBA.........ABBBBA.......","......ABCBBBAAAAAAAAABBBCBA.......","......ABCCBBBDDDDDDDBBBCCBA.......","......ABCCDDDDDDEDDDDDDCCBA.......",".....ABBDDDDDDDDEDDDDDDDDBBA......",".....ABDDDDDDBBEEEBBDDDDDDBA......",".....ADDDDBBBBBEEEBBBBBDDDDA......","....ADDDDBFGGBEEEEEBFGGBDDDDA.....","....ADDDBBGHGBEEEEEBGHGBBDDDA.....","...ADDDBBBGHGEEEEEEEGHGBBBDDDA....","...ADDDBBBGHGEEEEEEEGHGBBBDDDA....",".AAADDDBBBBBEEEEEEEEEBBBBBDDDAA...","...ADDDDBBBBEEEIIEEEEBBBBDDDDA....","...ADDDJJBBEEEEIIEEEEEBJJDDDDA....",".AA.ADDDDDBEEKEKKEKEEEBDDDDDAAA...","....ADDDDDEEEEKEEKEEEEEDDDDDAABA..",".....ADDDDEEEEEEEEEEEEEDDDDBBBBA..","......ADDDDEEEEEEEEEEEDDDDABBBBBA.",".......ADDDDEEEEEEEEEDDDDDAABBBBA.",".......ADDLLLLLLLLLLLLLDDDDABBBBBA",".......ADDDDEDDDMDDDEEEDDDDAABBBBA","......ADDDDDEEEMFMEEEEEDDDDDABBBBA","......ADDDDEEEMFMMMEEEEEDDDDABBBBA","......ADDDDEEEEMMMEEEEEEDDDDABBBBA","......ADDDDEEEEEMEEEEEEEDDDDABBBA.","......ADDDDEEEEEEEEEEEEEDDDDBBBBA.",".......ADDDEEEEEEEEEEEEEDDDABBBBA.",".......ADDDEEEEEEEEEEEEEDDDBBBBBA.","........ADEEEEEEEEEEEEEEEDBBBBBA..","........AEEEEEEEEEEEEEEEEEBBBBBA..","........AEEEAEEEEEEEEEAEEEBBBAA...",".........AEEEEEEEEEEEEEEEBBAA.....","..........AEEEDDDDDDDEEEBAA......."],{"A":"#140806","B":"#5a3a2a","C":"#e8a0a0","D":"#ecdcc2","E":"#fbf8f2","F":"#ffffff","G":"#3a7fd0","H":"#1a1a2a","I":"#e8808a","J":"#f4a0a0","K":"#3a1e14","L":"#c8d0d8","M":"#9fdcff"}],
+ david:[["......oooooooo......","....ooCCCCCCCCoo....","...oCcCCCCCCCCCCo...","..oCccCCCCCCCCCCCo..","..oCcCCCCCCCCCCCCo..","..oggggggggggggggo..",".ooGGGGGGGGGGGGGGoo.",".oHHSSSSSSSSSSSSHHo.",".oHSSSSSSSSSSSSSSHo.",".oHLLLLLSSSSLLLLLHo.",".oSLweSLLLLLLSweLSo.",".oSLweSLSSSSLSweLSo.",".oSLLLLLSSSSLLLLLSo.",".osSSSSSSSSSSSSSSso.",".oBSSSSSSSSSSSSSSBo.",".oBBBBBBBBBBBBBBBBo.",".obBBBBBmmmmBBBBBbo.","..obBBBBBBBBBBBBbo..","...obBBBBBBBBBBbo...","..ooyobBBBBBBboyoo..","..oyyYYYYTTYYYYyyo..",".oyYvYYYYTTYYYYvYyo.",".oyYYYYYYTTYYYYYYyo.",".oSoYYYYYTTYYYYYoSo.",".oSoyYYYYTTYYYYyoSo.","..oopPPPPPPPPPPpoo..","...opPPPPooPPPPpo...","...opPPPPooPPPPpo...","...oRRRRo..oRRRRo...","...orRRRo..oRRRro...","...oWWWWo..oWWWWo...","....oooo....oooo...."],{"o":"#2a1e18","C":"#3a78d8","c":"#86b4f4","g":"#4cb04c","G":"#2e7a32","H":"#6a4226","S":"#f8d0a8","s":"#f0a890","L":"#2f68e0","e":"#202020","w":"#ffffff","B":"#5a3a24","b":"#3e2614","m":"#c86a5a","Y":"#50b050","y":"#348a3c","v":"#7cd070","T":"#f8f8f0","P":"#405888","p":"#2c3e66","R":"#e03a30","W":"#f8f8f0"}],
+ wattsPeek:[["..................................",".......A.................A........","......ABA...............ABA.......","......ABBAA...........AABBA.......","......ABBBBA.........ABBBBA.......","......ABCBBBAAAAAAAAABBBCBA.......","......ABCCBBBBBBBBBBBBBCCBA.......","......ABCCBBBDBBDBBDBBBCCBA.......",".....ABBBBBBBDBBDBBDBBBBBBBA......",".....ABBBBBBBDBBDBBDBBBBBBBA......",".....ABBBBBBBBBBBBBBBBBBBBBA......","....ABBBBBBBBBBBBBBBBBBBBBBBA.....","....ABBBBBEEBBBBBBBBEEBBBBBBA.....","...ABDDBBEBBEBBBBBBEBBEBBBDDBAA...",".AAFFFBBBBBBBBBBBBBBBBBBBBBBFFFAA.","AFCFCFCFBBBBBBFFFFFBBBBBBBFCFCFCFA","FFFFFFFFFBBBFFFGGFFFFBBBBFFFFFFFFF","FFFCCCFFFBBFFFFGGFFFFFBHHFFFCCCFFF","FFFCCCFFFBFFFIFIIFIFFFFBBFFFCCCFFF","FFFFFFFFFBFFFFIFFIFFFFFBBFFFFFFFFF","AFFFFFFFAAAAAAAAAAAAAAAAAAFFFFFFFA","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],{"A":"#140806","B":"#f0903c","C":"#f2a3a0","D":"#b5561c","E":"#2a1a10","F":"#fbf3e6","G":"#e8808a","H":"#f4a0a0","I":"#3a1e14"}],
+ miyuPeek:[["..................................",".......A.................A........","......ABA...............ABA.......","......ABBAA...........AABBA.......","......ABBBBA.........ABBBBA.......","......ABCBBBAAAAAAAAABBBCBA.......","......ABCCBBBDDDDDDDBBBCCBA.......","......ABCCDDDDDDEDDDDDDCCBA.......",".....ABBDDDDDDDDEDDDDDDDDBBA......",".....ABDDDDDDBBEEEBBDDDDDDBA......",".....ADDDDBBBBBEEEBBBBBDDDDA......","....ADDDDBFGGBEEEEEBFGGBDDDDA.....","....ADDDBBGHGBEEEEEBGHGBBDDDA.....","...ADDDBBBGHGEEEEEEEGHGBBBDDDAA...",".AAEEEDBBBGHGEEEEEEEGHGBBBDDEEEAA.","AEIEIEIEBBBBEEEEEEEEEBBBBBEIEIEIEA","EEEEEEEEEBBBEEEJJEEEEBBBBEEEEEEEEE","EEEIIIEEEBBEEEEJJEEEEEBKKEEEIIIEEE","EEEIIIEEEDBEELELLELEEEBDDEEEIIIEEE","EEEEEEEEEDEEEELEELEEEEEDDEEEEEEEEE","AEEEEEEEAAAAAAAAAAAAAAAAAAEEEEEEEA","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],{"A":"#140806","B":"#5a3a2a","C":"#e8a0a0","D":"#ecdcc2","E":"#fbf8f2","F":"#ffffff","G":"#3a7fd0","H":"#1a1a2a","I":"#f2a3a0","J":"#e8808a","K":"#f4a0a0","L":"#3a1e14"}],
+ wattsHead:[["..................................",".......A.................A........","......ABA...............ABA.......","......ABBAA...........AABBA.......","......ABBBBA.........ABBBBA.......","......ABCBBBAAAAAAAAABBBCBA.......","......ABCCBBBBBBBBBBBBBCCBA.......","......ABCCBBBDBBDBBDBBBCCBA.......",".....ABBBBBBBDBBDBBDBBBBBBBA......",".....ABBBBBBBDBBDBBDBBBBBBBA......",".....ABBBBBBBBBBBBBBBBBBBBBA......","....ABBBBBEFFBBBBBBBEFFBBBBBA.....","....ABBBBBFFFBBBBBBBFFFBBBBBA.....","...ABDDBBBFFFBBBBBBBFFFBBBDDBA....","...ABBBBBBFFFBBBBBBBFFFBBBBBBA....",".AAABBBBBBBBBBGGGGGBBBBBBBBBBAA...","...ABBBBBBBBGGGHHGGGGBBBBBBBBA....","...ABBBIIBBGGGGHHGGGGGBIIBBBBA....",".AA.ABBBBBGGGJGJJGJGGGGBBBBBAAA...","....ABBBBBGGGGJGGJGGGGGBBBBBA.....",".....ABBBBGGGGGGGGGGGGGBBBBA......","......ABBBBGGGGGGGGGGGBBBBA.......",".......ABBBBGGGGGGGGGBBBBA........","........AABBBBGGGGGBBBBAA.........","..........AAABBBBBBBAAA...........",".............AAAAAAA.............."],{"A":"#140806","B":"#f0903c","C":"#f2a3a0","D":"#b5561c","E":"#ffffff","F":"#2a1a10","G":"#fbf3e6","H":"#e8808a","I":"#f4a0a0","J":"#3a1e14"}],
+ miyuHead:[["..................................",".......A.................A........","......ABA...............ABA.......","......ABBAA...........AABBA.......","......ABBBBA.........ABBBBA.......","......ABCBBBAAAAAAAAABBBCBA.......","......ABCCBBBDDDDDDDBBBCCBA.......","......ABCCDDDDDDEDDDDDDCCBA.......",".....ABBDDDDDDDDEDDDDDDDDBBA......",".....ABDDDDDDBBEEEBBDDDDDDBA......",".....ADDDDBBBBBEEEBBBBBDDDDA......","....ADDDDBFGGBEEEEEBFGGBDDDDA.....","....ADDDBBGHGBEEEEEBGHGBBDDDA.....","...ADDDBBBGHGEEEEEEEGHGBBBDDDA....","...ADDDBBBGHGEEEEEEEGHGBBBDDDA....",".AAADDDBBBBBEEEEEEEEEBBBBBDDDAA...","...ADDDDBBBBEEEIIEEEEBBBBDDDDA....","...ADDDJJBBEEEEIIEEEEEBJJDDDDA....",".AA.ADDDDDBEEKEKKEKEEEBDDDDDAAA...","....ADDDDDEEEEKEEKEEEEEDDDDDA.....",".....ADDDDEEEEEEEEEEEEEDDDDA......","......ADDDDEEEEEEEEEEEDDDDA.......",".......ADDDDEEEEEEEEEDDDDA........","........AADDDDEEEEEDDDDAA.........","..........AAADDDDDDDAAA...........",".............AAAAAAA.............."],{"A":"#140806","B":"#5a3a2a","C":"#e8a0a0","D":"#ecdcc2","E":"#fbf8f2","F":"#ffffff","G":"#3a7fd0","H":"#1a1a2a","I":"#e8808a","J":"#f4a0a0","K":"#3a1e14"}],
+ wattsSide:[["..........A.................A.......",".........ABA...............ABA......",".........ABBAA...........AABBA......",".........ABBBBA.........ABBBBA......",".........ABCBBBAAAAAAAAABBBCBA......",".........ABCCBBBBBBBBBBBBBCCBA......",".........ABCCBBBDBBDBBDBBBCCBA......","........ABBBBBBBDBBDBBDBBBBBBBA.....","........ABBBBBBBDBBDBBDBBBBBBBA.....","........ABBBBBBBBBBBBBBBBBBBBBA.....",".......ABBBBBEFFBBBBBBBEFFBBBBBA....",".......ABBBBBFFFBBBBBBBFFFBBBBBA....","......ABDDBBBFFFBBBBBBBFFFBBBDDBA...","......ABBBBBBFFFBBBBBBBFFFBBBBBBA...","....AAABBBBBBBBBBGGGGGBBBBBBBBBBAA..","......ABBBBBBBBGGGHHGGGGBBBBBBBBA...","......ABBBIIBBGGGGHHGGGGGBIIBBBBA...","....AA.ABBBBBGGGJGJJGJGGGGBBBBBAAA..",".......ABBBBBGGGGJGGJGGGGGBBBBBA....","........ABBBBGGGGGGGGGGGGGBBBBA.....",".......ADDBBBBGGGGGGGGGGGBBBBA......","......ABBBDBBBKGGGGGGGGGKBBBBBA.....","......ABBBBBBBKLKGMMMGKLKBBBBBA.....",".....ABBBBBBBBKKKLMMMLKKKGBBBBBA....","AAAA.ABBDDBBBBKLKGMMMGKLKGBBBBBA....","BBBBAABBBBDDDBKGGGGGGGGGKGGBBBBA....","BBDBAABBBBBBBBGGGGGGGGGGGGGBBBBA....","BBBBAABBBBBBBBGGGGGGGGGGGGGBBBBA....","ABBBAABBDDBBBBGGGGGGGGGGGGGBBBBA....","ABBDBAABBBDDDBGGGGGGGGGGGGGBBBA.....","ABBBBBBBBBBBBBBGGGGGGGGGGGGGGBA.....","ABBBBBBBBBBBBBBGGGGGGGGGGGGGGGA.....",".ABBBBDBBBBBBBBBGGGGGGGGGGGGGGGA....","..AAAABBBBBBBBBBBGGGGGGGGGGGGGGA....","......AAABAABBBBBBGGGGGBBGGGGGA.....",".........A..AAABBBBGGGAAAAGGGA......"],{"A":"#140806","B":"#f0903c","C":"#f2a3a0","D":"#b5561c","E":"#ffffff","F":"#2a1a10","G":"#fbf3e6","H":"#e8808a","I":"#f4a0a0","J":"#3a1e14","K":"#a9d1f0","L":"#5f8fbf","M":"#3d6a99"}],
+ miyuSide:[["..........A.................A.......",".........ABA...............ABA......",".........ABBAA...........AABBA......",".........ABBBBA.........ABBBBA......",".........ABCBBBAAAAAAAAABBBCBA......",".........ABCCBBBDDDDDDDBBBCCBA......",".........ABCCDDDDDDEDDDDDDCCBA......","........ABBDDDDDDDDEDDDDDDDDBBA.....","........ABDDDDDDBBEEEBBDDDDDDBA.....","........ADDDDBBBBBEEEBBBBBDDDDA.....",".......ADDDDBFGGBEEEEEBFGGBDDDDA....",".......ADDDBBGHGBEEEEEBGHGBBDDDA....","......ADDDBBBGHGEEEEEEEGHGBBBDDDA...","......ADDDBBBGHGEEEEEEEGHGBBBDDDA...","....AAADDDBBBBBEEEEEEEEEBBBBBDDDAA..","......ADDDDBBBBEEEIIEEEEBBBBDDDDA...","......ADDDJJBBEEEEIIEEEEEBJJDDDDA...","....AA.ADDDDDBEEKEKKEKEEEBDDDDDAAA..",".......ADDDDDEEEEKEEKEEEEEDDDDDA....","........ADDDDEEEEEEEEEEEEEDDDDA.....",".......ADDDDDDEEEEEEEEEEEDDDDA......","......ADDDDDDDDEEEEEEEEEDDDDDDA.....","......ADDDDDDLLLLLLLLLLLLLDDDDA.....",".....ADDDDDDDDDEDDDMDDDEEEDDDDDA....","AAAA.ADDDDDDDDDEEEMFMEEEEEDDDDDA....","BBBBAADDDDDDDDEEEMFMMMEEEEEDDDDA....","BBBBAADDDDDDDDEEEEMMMEEEEEEDDDDA....","BBBBAADDDDDDDDEEEEEMEEEEEEEDDDDA....","ABBBAADDDDDDDDEEEEEEEEEEEEEDDDDA....","ABBBBAADDDDDDDEEEEEEEEEEEEEDDDA.....","ABBBBBBDDDDDDDDEEEEEEEEEEEEEEDA.....","ABBBBBBBDDDDDDDEEEEEEEEEEEEEEEA.....",".ABBBBBBBDDDDDDDEEEEEEEEEEEEEEEA....","..AAAABBBBDDDDDDDEEEEEEEEEEEEEEA....","......AAABAADDDDDDEEEEEDDEEEEEA.....",".........A..AAADDDDEEEAAAAEEEA......"],{"A":"#140806","B":"#5a3a2a","C":"#e8a0a0","D":"#ecdcc2","E":"#fbf8f2","F":"#ffffff","G":"#3a7fd0","H":"#1a1a2a","I":"#e8808a","J":"#f4a0a0","K":"#3a1e14","L":"#c8d0d8","M":"#9fdcff"}]
+};
+const spr=([rows,pal])=>{let r='';rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let n=1;while(row[x+n]===c)n++;if(pal[c])r+=`<rect x="${x}" y="${y}" width="${n+.02}" height="1.02" fill="${pal[c]}"/>`;x+=n}});return `<svg class="spr" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
+const pair=()=>`<span style="display:flex;gap:6%;align-items:end"><img class="me" src="img/wx-idle.png" alt=""><img class="me" src="img/mx-idle.png" alt=""></span>`;
+const fillSpr=root=>root.querySelectorAll('[data-spr]').forEach(el=>{if(el.firstChild)return;const n=el.dataset.spr;if(n==='cats')el.innerHTML=pair();else if(n==='eletf')el.innerHTML='<img class="me" src="img/tf-half.png" alt="">';else if(SP[n])el.innerHTML=spr(SP[n])});
+fillSpr(document);
+// walking elephant
+const E=["....EEEE........","..EEEEEEXXXX....","..EEEEEEXXXXXX..",".XEEEEEEXXXXXXX.","XXEEEEEEXXXXXOXX","XXXEEEEXXXXXXXXX","XXXXXXXXXXXXX.XX",".XXXXXXXXXXX..XX",".XXXXXXXXXXX..X.",".XX.XX..XX.XX.X.",".XX.XX..XX.XX...",".XX.XX..XX.XX..."];
+const fill={X:'#b9c4bd',E:'#8a978f',O:'#0f1a14'};
+let eb='',el='';
+E.forEach((r,y)=>[...r].forEach((c,x)=>{if(fill[c]){const t=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${fill[c]}"/>`;y>8?el+=t:eb+=t}}));
+document.querySelectorAll('.ele').forEach(d=>d.innerHTML=`<svg viewBox="0 0 16 12" shape-rendering="crispEdges" style="width:100%;height:100%">${eb}<g class="legs">${el}</g></svg>`);
+// ---------- channel static ----------
+const st=$('#stat'),sx=st.getContext('2d');let t0=0,raf=0;
+const noise=t=>{const im=sx.createImageData(160,120);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}sx.putImageData(im,0,0);if(t-t0<320)raf=requestAnimationFrame(noise);else st.classList.remove('on')};
+const flash=()=>{if(calm)return;cancelAnimationFrame(raf);st.classList.add('on');t0=performance.now();raf=requestAnimationFrame(noise)};
+// ---------- strands ----------
 const S=[
  {k:'a',col:'var(--a)',short:'Problem',cat:'Pedagogical and educative perspectives',title:'R2 Says the Chances for this Strand A Getting Flagged for AI Are 3,720 to 1',sub:'Addressing the Need for AI Policy in My District',course:'TEAC 949: Seminar in Education',prof:'Dr. Reeves',date:'September 23, 2026',dek:'My district has no coherent AI policy, and students and teachers are left guessing.'},
  {k:'b',col:'var(--b)',short:'Research',cat:'Theoretical and empirical perspectives',title:'The ElephAInt in the Room',sub:'Ethical AI Integration, Instructional Design, and the Case for Working Smarter, Not Harder in Scholastic Journalism Education',course:'TEAC 953: Literature Review',prof:'Dr. Husbye',date:'May 17, 2026',dek:'What the research says about AI in classrooms, and the gap it leaves for journalism.'},
  {k:'c',col:'var(--c)',short:'Inquiry',cat:'Inquiry strategy',title:'Bad Motivators, Flying Cars, and a Field Trip Down the AI Rabbit Hole',sub:'An Autoethnographic and Case Study Inquiry Strategy for Studying AI Policy and Practice in Scholastic Journalism',course:'TEAC 949: Seminar in Education',prof:'Dr. Reeves',date:'November 29, 2026',dek:'Autoethnography and case study, guided by rhizomatic learning and andragogy.'},
  {k:'d',col:'var(--d)',short:'Solution',cat:'Meaningful solutions',title:'Your Move, ElephAInt',sub:'Developing an AI Field Guide for Students, Educators, and Stakeholders',course:'TEAC 949: Seminar in Education',prof:'Dr. Reeves',date:'December 9, 2026',draft:1,dek:'The ElephAInt Field Guide: a policy, flow charts and prompts built with students.'}
 ];
-const $=s=>document.querySelector(s),U=k=>k.toUpperCase();
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// pixel elephant sprite
-const E=["....EEEE........","..EEEEEEXXXX....","..EEEEEEXXXXXX..",".XEEEEEEXXXXXXX.","XXEEEEEEXXXXXOXX","XXXEEEEXXXXXXXXX","XXXXXXXXXXXXX.XX",".XXXXXXXXXXX..XX",".XXXXXXXXXXX..X.",".XX.XX..XX.XX.X.",".XX.XX..XX.XX...",".XX.XX..XX.XX..."];
-const fill={X:'#b9c4bd',E:'#8a978f',O:'#0f1a14'};
-let body='',legs='';
-E.forEach((r,y)=>[...r].forEach((c,x)=>{if(fill[c]){const t=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${fill[c]}"/>`;y>8?legs+=t:body+=t}}));
-$('#ele').innerHTML=`<svg viewBox="0 0 16 12" shape-rendering="crispEdges">${body}<g class="legs">${legs}</g></svg>`;
-// cartridges
 $('#carts').innerHTML=S.map(s=>`<a class="cart" href="#strand-${s.k}" data-k="${s.k}" style="--k:${s.col}" aria-label="Strand ${U(s.k)}: ${s.title}">${s.draft?'<span class="sticker">BETA</span>':''}<span class="lab"><span class="band"><b>${U(s.k)}</b><span>${s.short}</span></span><h2>${s.title}</h2><p>${s.dek}</p></span></a>`).join('');
 const scr=$('#screen'),con=$('#con'),def=[$('#s1').textContent,$('#s2').textContent,$('#s3').innerHTML];
 function preview(k){
@@ -223,32 +933,318 @@ $('#carts').addEventListener('click',e=>{
   e.preventDefault();preview(c.dataset.k);c.classList.add('go');scr.classList.remove('flick');void scr.offsetWidth;scr.classList.add('flick');
   setTimeout(()=>{location.hash='strand-'+c.dataset.k;c.classList.remove('go')},480);
 });
-// strands
 let data=null;
 const getData=()=>data?Promise.resolve(data):fetch('strands.json').then(r=>r.json()).then(j=>data=j);
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function strand(k){
   const i=S.findIndex(s=>s.k===k),s=S[i],art=$('#art');
   art.style.setProperty('--k',s.col);
-  art.innerHTML=`<section class="ts"><p class="px">Strand ${U(k)} · ${s.cat}</p><h1>${s.title}</h1><p class="sub">${s.sub}</p><div class="by"><span>David M. Stevens</span><span>${s.course}</span><span>${s.prof}</span><span>${s.date}</span></div>${s.draft?'<span class="beta px">Beta build: still in progress</span>':''}<div class="menu scroll" id="menu"></div></section><article class="book" id="txt"><p class="load">Loading cartridge…</p></article>`;
+  art.innerHTML=`<section class="ts"><img class="me emote" src="img/d2-reading.png" alt="Pixel David reading a red book"><p class="px">Strand ${U(k)} · ${s.cat}</p><h1>${s.title}</h1><p class="sub">${s.sub}</p><div class="by"><span>David M. Stevens</span><span>${s.course}</span><span>${s.prof}</span><span>${s.date}</span></div>${s.draft?'<span class="beta px">Beta build: still in progress</span>':''}<div class="menu scroll" id="menu"></div></section><div style="position:relative;max-width:860px;margin:70px auto 0;height:0">${k==='a'||k==='c'?'<img class="me peek" src="img/mx-reading.png" alt="Miyu reading a red book" style="bottom:-6px;width:clamp(80px,9vw,104px)">':'<img class="me peek" src="img/wx-sleeping-on-books.png" alt="Watts asleep on a stack of books" style="bottom:-6px;width:clamp(90px,10vw,120px)">'}</div><article class="book" id="txt"><p class="load">Loading cartridge…</p></article>`;fillSpr(art);
   getData().then(d=>{
     const x=d[k],nx=S[i+1],pv=S[i-1];
-    $('#txt').innerHTML=`<details class="note"><summary>AI-use statement</summary><div>${x.stmt}</div></details>${x.ded?`<details class="note"><summary>DediCATion</summary><div>${x.ded}</div></details>`:''}<div class="body">${x.body}</div><nav class="cont" aria-label="More strands">${pv?`<a href="#strand-${pv.k}"><small>◂ Strand ${U(pv.k)}</small><span>${pv.short}</span></a>`:'<a href="#home"><small>◂ Title screen</small><span>All strands</span></a>'}${nx?`<a href="#strand-${nx.k}"><small>Continue? ▸</small><span>Strand ${U(nx.k)}: ${nx.short}</span></a>`:'<a href="#home"><small>Game over? ▸</small><span>Back to the title screen</span></a>'}</nav>`;
+    $('#txt').innerHTML=`<details class="note"><summary>AI-use statement</summary><div>${x.stmt}</div></details>${x.ded?`<details class="note"><summary>DediCATion</summary><div>${x.ded}</div></details>`:''}<div class="body">${x.body}</div><nav class="cont" aria-label="More strands">${pv?`<a href="#strand-${pv.k}"><small>◂ Strand ${U(pv.k)}</small><span>${pv.short}</span></a>`:'<a href="#strands"><small>◂ Title screen</small><span>All strands</span></a>'}${nx?`<a href="#strand-${nx.k}"><small>Continue? ▸</small><span>Strand ${U(nx.k)}: ${nx.short}</span></a>`:'<a href="#strands"><small>Game over? ▸</small><span>Back to the title screen</span></a>'}</nav>`;
     const hs=[...document.querySelectorAll('#txt .body h3')];
     hs.forEach(h=>{if(h.id!=='refs')h.id=k+'-'+slug(h.textContent)});
-    $('#menu').innerHTML=`<button type="button" class="start" data-t="txt">Press Start</button>`+hs.map(h=>`<button type="button" data-t="${h.id}">${h.textContent.replace(/:.*/,'')}</button>`).join('');
-  }).catch(()=>{$('#txt').innerHTML='<p class="load">This cartridge didn’t load. Refresh the page to try again.</p>'});
+    fillSpr($('#art'));$('#menu').innerHTML=`<button type="button" class="start" data-t="txt">Press Start</button>`+hs.map(h=>`<button type="button" data-t="${h.id}">${h.textContent.replace(/:.*/,'')}</button>`).join('');
+  }).catch(()=>{$('#txt').innerHTML='<img class="me" src="img/d2-surprised.png" alt="Pixel David looking surprised" style="width:120px;margin-bottom:10px"><p class="load">This cartridge didn’t load. Refresh the page to try again.</p>'});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#menu button');if(b)document.getElementById(b.dataset.t)?.scrollIntoView({behavior:calm?'auto':'smooth'})});
+// ---------- TEAC 960 handheld ----------
+// Add each live link inside u:'' (for example u:'https://codepen.io/...') and its cartridge becomes playable.
+const T=[
+ {k:'#e5432f',type:'Gem → Skill',t:'The Three-Sixty',d:'A fairness sparring partner that pushes student reporters to consider every perspective on a story before they publish.',u:'https://gemini.google.com/gem/1SV1nt7U0JReLUritYC3S0V2s3RLY2e06?usp=sharing'},
+ {k:'#f2c12e',type:'Gem → Skill',t:'The AI Ledger',d:'An AI-use reflection and disclosure tool. Helps students reflect on how they used AI and write an honest disclosure for readers.',u:'https://gemini.google.com/gem/1eV8kLvmmNhKnaDDMMO6hLDCZIWscOJwm?usp=sharing'},
+ {k:'#3b7be6',type:'Gem → Skill',t:'Tiger’s Eye Editor’s Desk',d:'A grammar, usage and mechanics self-check against AP and MLA style that lists each error and how to fix it.',u:'https://gemini.google.com/gem/1otLjhAFBV1QzviDrxj8JPPUFzDygNPgS?usp=sharing'},
+ {k:'#f27fb0',type:'Gem → Skill',t:'AI Tutor: Story Starter',d:'A brainstorming partner for staff members who have an assigned article but aren’t sure how to begin. It helps them narrow their angle, generate interview questions, map out sources and organize a reporting plan, but it won’t write the story, headline or quotes for them. It’s there to help them think, not to think for them.',u:'https://gemini.google.com/gem/1VJQv08Z1gNjtIeUfHrTQSDuG66GJ8Mp3?usp=sharing'},
+ {k:'#34a853',type:'App',t:'Ice Ice Maybe',d:'Is your AI use putting the polar bears on thin ice? Students log their AI use, get a report, then compare it with streaming, music and gaming. Every number is sourced.',u:'cub/index.html',local:1},
+ {k:'#e58a3a',type:'App',t:'Tiger Tale Tracker',d:'A reporter-voice checker for student articles, first built for an earlier course with Dr. Olmanson. It flags charged words, loaded verbs, opinion words and thin sourcing, and explains each flag. The Three-Sixty grew out of it.',u:'tiger/index.html',local:1},
+ {k:'#3b7be6',type:'Game',t:'Fact or Glitch?',d:'AI misinformation trivia. Twelve claims about AI, from detectors to water use. Call each one a fact or a glitch, then check the real source.',u:'games/trivia.html',local:1},
+ {k:'#7c4fc4',type:'Game',t:'Roll for Integrity',d:'AI ethics for student journalists. Nine newsroom encounters, from deadline panic to AI photos. Make a call and roll the D20.',u:'games/ethics.html',local:1},
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=-1;
+$('#gcarts').innerHTML=T.map((x,i)=>`<button type="button" class="gc" data-i="${i}" style="--k:${x.k}" aria-pressed="false"><span class="lb"><small>${esc(x.type)}</small><b>${esc(x.t)}</b></span></button>`).join('');
+function lcd(){
+  const x=T[cur];
+  $('#lcd').innerHTML=x?`<span class="px">${esc(x.type)} cartridge</span><h2>${esc(x.t)}</h2><span>${esc(x.d)}</span>${x.type.startsWith('Gem')?'<span style="font-size:17px;color:#3d5a2a">Google plans to turn Gems into skills starting June 2027, so this link may change.</span>':''}${x.local?'<button type="button" class="go playbtn" id="play">Press A to play ▸</button>':x.u?`<a class="go" id="play" href="${esc(x.u)}" target="_blank" rel="noopener">Press A to play ▸</a>`:'<span class="go">Link coming soon</span>'}`:`<span class="px">Insert cartridge</span><h2>TEAC 960</h2><span>Pick a cartridge to load it here. Press A to play it, B to eject it.</span><span class="go blink">▸ Ready</span>`;
+  document.querySelectorAll('.gc').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===cur)));
+}
+$('#gcarts').addEventListener('click',e=>{const b=e.target.closest('.gc');if(!b)return;cur=+b.dataset.i;lcd();if(innerWidth<901)$('#gb').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
+const openP=()=>{const x=T[cur];if(!x||!x.local)return;$('#playerT').textContent='Now playing: '+x.t;$('#closeP').textContent='◂ Back to the handheld';$('#pframe').src=x.u;$('#player').hidden=false;document.body.style.overflow='hidden';$('#closeP').focus()};
+const closeP=()=>{$('#player').hidden=true;$('#pframe').src='about:blank';document.body.style.overflow=''};
+$('#closeP').addEventListener('click',closeP);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#player').hidden)closeP()});
+document.addEventListener('click',e=>{if(e.target.closest('.playbtn'))openP()});
+$('#bA').addEventListener('click',()=>{const x=T[cur];if(x&&x.local)return openP();const p=$('#play');if(p)p.click()});
+$('#bB').addEventListener('click',()=>{cur=-1;lcd()});
+lcd();
+// ---------- Greenhouse (AI log) ----------
+const STG=[
+ {k:'seed',n:'Seed',d:'Logged, but not finished yet.'},
+ {k:'cutting',n:'Cutting',d:'AI made it, and my roots haven’t grown yet.'},
+ {k:'sprout',n:'Sprout',d:'I’m starting to understand how it works.'},
+ {k:'rooted',n:'Rooted',d:'My own judgment carried it.'},
+ {k:'established',n:'Established',d:'I own it. I could teach it.'}
+];
+const stg=k=>STG.find(s=>s.k===k)||STG[0];
+function plantSvg(stage,saved){
+  const W=22,H=36,G=[...Array(H)].map(()=>Array(W).fill('.')),set=(x,y,c)=>{if(x>=0&&x<W&&y>=0&&y<H)G[y][x]=c};
+  const top=18,bot=34,x0=3,x1=18,cx=10,wet=stage==='cutting';
+  const n=stage==='seed'?0:[0,100,150,250,400].filter(t=>(saved||0)>=t).length||1;
+  for(let y=top;y<=bot;y++)for(let x=x0;x<=x1;x++)set(x,y,(x===x0||x===x1||y===bot)?'G':'g');
+  for(let y=top+2;y<bot;y++)for(let x=x0+1;x<x1;x++)set(x,y,wet&&y<top+3?'g':wet?'W':'S');
+  if(!wet)for(let y=top+3;y<bot;y+=3)for(let x=x0+2+(y%2);x<x1;x+=4)set(x,y,'s');
+  for(let x=x0-1;x<=x1+1;x++){set(x,top-1,'K');set(x,top,'k')}
+  const depth={seed:0,cutting:0,sprout:4,rooted:9,established:14}[stage]||0;
+  for(let d=0;d<depth;d++)set(cx+(d%5===3?1:0),top+2+d,'R');
+  const br=stage==='established'?[[4,-1,4],[6,1,5],[9,-1,5],[11,1,4],[13,-1,3]]:stage==='rooted'?[[4,-1,3],[6,1,3],[8,-1,2]]:stage==='sprout'?[[3,1,1]]:[];
+  br.forEach(([y,dx,l])=>{for(let i=1;i<=l;i++)set(cx+dx*i,top+2+y+(i>>1),'R')});
+  if(wet){for(let y=top+1;y<top+7;y++)set(cx,y,'T');set(cx-1,top+7,'r');set(cx+1,top+7,'r')}
+  if(stage==='seed'){set(cx,top+4,'B');set(cx+1,top+4,'B');set(cx,top+1,'T');set(cx,top-2,'l');set(cx+1,top-3,'l')}
+  else{
+    const tip=top-2-n*3;
+    for(let y=top+1;y>=tip;y--)set(cx,y,'T');
+    for(let i=0;i<n;i++){const y=top-3-i*3,s=i%2?-1:1;set(cx+s,y,'L');set(cx+2*s,y,'L');set(cx+2*s,y-1,'L');set(cx+3*s,y-1,'l');set(cx+3*s,y,'L');set(cx+4*s,y-1,'L')}
+    set(cx-1,tip,'L');set(cx+1,tip,'L');set(cx,tip-1,'l');set(cx-2,tip-1,'L');set(cx+2,tip-1,'L')
+  }
+  return spr([G.map(r=>r.join('')),{G:'#cfeaf0',g:'rgba(207,234,240,.16)',S:'#5a3a24',s:'#3e2614',W:'#6fb4f0',K:'#c8643c',k:'#9a4a2a',R:'#f6e7c4',r:'#ffffff',T:'#2e7a32',L:'#34a853',l:'#9be07c',B:'#d9a05b'}]);
+}
+let P=[],live=false,owner=false,ghdb=null,sel=-1,empty=false,STATIC=[];
+const saved=e=>(e.without!=null&&e.actual!=null)?Math.max(0,e.without-e.actual):null;
+const paras=t=>t?String(t).split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join(''):'';
+const fmtD=d=>{if(!d)return 'No date yet';const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+function ghRender(){
+  const tot=P.reduce((a,e)=>a+(saved(e)||0),0),rooted=P.filter(e=>e.roots==='rooted'||e.roots==='established').length,debts=P.filter(e=>e.debt&&e.debt.trim()).length;
+  $('#ghstats').innerHTML=`<div style="--k:var(--d)"><b>${(tot/60).toFixed(1)} hrs</b><span>Leaves: time AI saved me, by my own estimates</span></div><div style="--k:#b5561c"><b>${rooted} of ${P.length}</b><span>Roots: plants that are rooted or established</span></div><div style="--k:var(--b)"><b>${debts}</b><span>Debts I’m still paying off</span></div>`;
+  $('#shelf').innerHTML=P.map((e,i)=>`<button type="button" class="potb" data-i="${i}" aria-pressed="${i===sel}" aria-label="${esc(e.title)}, ${esc(fmtD(e.date))}, ${stg(e.roots).n}"><span class="jar">${plantSvg(e.roots,saved(e))}</span><span class="pl" aria-hidden="true">${esc(fmtD(e.date).replace(/, \d{4}$/,''))}<br>${stg(e.roots).n}</span></button>`).join('');
+  $('#legend').innerHTML=STG.map(s=>`<li><b>${s.n}:</b> ${s.d}</li>`).join('');
+  ghEntry();
+  $('#newp').hidden=!(live&&owner);
+  $('#seedbox').hidden=!(owner&&empty);
+}
+function ghEntry(){
+  const e=P[sel],box=$('#entry');
+  if(!e){box.innerHTML=`<p class="px">Pick a plant</p><h2>Click any jar on the shelf</h2><p>Each one opens a full entry from my AI log: the task, the time, the mode, the process, the wait, the result, the boundaries, my reflection and the AI’s take.</p>`;return}
+  const s=saved(e),secs=[['The task','task'],['The time','time','l'],['The mode','mode'],['The process','process'],['The wait','wait'],['The result','result','l'],['The boundaries','boundaries','r'],['The reflection','reflection','r'],['AI’s take','take']];
+  box.innerHTML=`<p class="px">Entry ${sel+1} of ${P.length} · ${stg(e.roots).n}</p><h2>${esc(e.title)}</h2><div class="meta"><span>${esc(fmtD(e.date))}</span><span>${esc(e.tool||'')}</span>${s!=null?`<span>${e.actual} min with AI · ${e.without} without${e.est?' (midpoints of my estimates)':''} · about ${s} min saved</span>`:''}</div><p><i>${esc(stg(e.roots).d)}</i></p>`+
+   secs.map(([h,k,t])=>e[k]?`<h3>${h}${t?` <small class="tag-${t}">${t==='l'?'LEAVES':'ROOTS'}</small>`:''}</h3>${paras(e[k])}`:'').join('')+
+   `<div class="debt${e.debt&&e.debt.trim()?'':' paid'}"><b>${e.debt&&e.debt.trim()?'Debt I’m still carrying':'No open debt'}</b>${e.debt&&e.debt.trim()?paras(e.debt):''}</div>`+
+   (live&&owner?`<div class="tend"><b>Tend this plant (only you see this)</b><label>Roots<select id="tRoots">${STG.map(x=>`<option value="${x.k}"${x.k===e.roots?' selected':''}>${x.n}: ${x.d}</option>`).join('')}</select></label><label>Debt I’m still carrying (clear it when it’s paid off)<textarea id="tDebt" rows="3">${esc(e.debt||'')}</textarea></label><button type="button" class="ghbtn" id="tSave">Water it (save)</button><span class="ghnote" id="tMsg" role="status"></span></div>`:'');
+}
+$('#shelf').addEventListener('click',ev=>{const b=ev.target.closest('.potb');if(!b)return;sel=+b.dataset.i;ghRender();$('#entry').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})});
+document.addEventListener('click',async ev=>{
+  if(!ev.target.closest('#tSave'))return;
+  const e=P[sel],btn=$('#tSave'),msg=$('#tMsg'),nr=$('#tRoots').value,nd=$('#tDebt').value.trim();
+  if(nr===e.roots&&nd===(e.debt||'')){msg.textContent='Nothing changed.';return}
+  btn.disabled=true;msg.textContent='Saving…';
+  try{const o={...e,roots:nr,debt:nd};delete o.id;await ghdb.doc('plants/'+e.id).set(o);msg.textContent='Saved.'}catch(err){msg.textContent='That didn’t save. Try again.';btn.disabled=false}
+});
+$('#seedgo').addEventListener('click',async()=>{
+  const b=$('#seedgo'),m=$('#seedmsg');if(!ghdb||!STATIC.length)return;b.disabled=true;m.textContent='Planting…';
+  try{for(const e of STATIC){const o={...e};delete o.id;await ghdb.doc('plants/'+e.id).set(o)}m.textContent='Planted.'}catch(err){m.textContent='That didn’t save. Try again.';b.disabled=false}
+});
+$('#newroots').innerHTML=STG.map(x=>`<option value="${x.k}"${x.k==='sprout'?' selected':''}>${x.n}</option>`).join('');
+$('#newf').addEventListener('submit',async ev=>{
+  ev.preventDefault();const f=new FormData(ev.target),o={},msg=$('#newmsg');
+  for(const [k,v] of f)o[k]=String(v).trim();
+  o.actual=o.actual===''?null:+o.actual;o.without=o.without===''?null:+o.without;o.order=P.length+1;
+  const btn=ev.target.querySelector('button');btn.disabled=true;msg.textContent='Planting…';
+  try{await ghdb.doc('plants/e'+Date.now()).set(o);ev.target.reset();msg.textContent='Planted. It’s on the shelf.';$('#newp').open=false}catch(err){msg.textContent='That didn’t save. Try again.'}
+  btn.disabled=false;
+});
+fetch('greenhouse.json').then(r=>r.json()).then(j=>{STATIC=j;if(!live){P=j;ghRender()}}).catch(()=>{if(!live)$('#entry').innerHTML='<p>The greenhouse didn’t load. Refresh to try again.</p>'});
+ghRender();
+(async()=>{
+  try{
+    if(typeof claude==='undefined'||!claude.use)return;
+    const db=await claude.use('db');if(!db)return;ghdb=db;
+    const u=await claude.use('user');owner=(await u?.isOwner?.())??false;ghRender();
+    db.collection('plants').onSnapshot(snap=>{
+      if(!snap.docs.length){if(!snap.metadata?.fromCache){empty=true;ghRender()}return}
+      empty=false;
+      P=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')||(a.order||0)-(b.order||0));
+      live=!snap.metadata?.fromCache;if(sel>=P.length)sel=-1;ghRender();
+    },()=>{});
+  }catch(e){}
+})();
+// ---------- 10(D) 8(Re): Transform & Build ----------
+const ARC={1:'var(--c)',2:'var(--d)',3:'#7c4fc4'};
+const TF=[
+ {a:1,n:'Detect',p:'Notice a classroom problem or opportunity worth exploring.',s:'done',m:'My students’ AI use was invisible. Nobody could see what it cost, how they used it, or whether they disclosed it. Separately, reporters with an assigned story kept freezing at the start. Those two problems became The AI Ledger, Ice Ice Maybe and the AI Tutor. Tiger Tale Tracker started the same way, from frustration with rough drafts.'},
+ {a:1,n:'Deconstruct',p:'Study the problem through experience, research, theory and the tools that already exist.',s:'done',m:'For Ice Ice Maybe, I read Google’s 2025 energy study, the IEA reports and Andy Masley’s essay on AI water use before deciding what to show students. Every headline check in the app links to its source. For this site, I compared my earlier video-store TV site with my comps console site and kept the one that felt like mine.'},
+ {a:1,n:'Define',p:'Say what you’re solving in one sentence. The tool is not the object; the problem is.',s:'done',m:'Ice Ice Maybe: students log their own AI use and see its footprint next to the screen time they already have. This site: one place that holds my comps strands and my TEAC 960 work, in the look of my childhood bedroom.'},
+ {a:2,n:'Describe',p:'(A) What the learner does, step by step. (B) What the system stores, tracks and remembers.',s:'done',m:'A: a student logs a task, the class it was for and the tool, gets a report, then compares it with streaming, music and gaming. B: the Greenhouse stores one record per AI log entry, with a root stage and a debt, and only I can change them.'},
+ {a:2,n:'Design',p:'Sketch the interface and how the parts connect.',s:'done',m:'A TV whose channels are pages. Cartridges for projects. Glass jars for log entries so you can see roots. The sprites of me, Miyu and Watts came from rounds with ChatGPT after Claude’s versions looked too blocky.'},
+ {a:2,n:'Develop',p:'Build a first working version, and keep track of the code you only partly understand.',s:'done',m:'Tiger Tale Tracker and the Polar Bear Ledger started in CodePen with AI chat, which is exactly where the paper says a beginner might start. This site was built with Claude. The code I only partly understand is logged as debt in the Greenhouse.'},
+ {a:2,n:'Dog Food',p:'Use it yourself like a real user and log the friction.',s:'done',m:'Using the Polar Bear Ledger myself showed the problems: the estimate made no sense at first, the sample day confused people, and “What was it for?” meant nothing to students. On this site, a giant Miyu took over the TEAC 960 page until we fixed it.'},
+ {a:2,n:'Deposit',p:'Put it in version control with a README and notes so the work can continue.',s:'part',m:'The site is organized into folders for each app and game, with sources listed in each tool. Moving it to GitHub Pages with a README is on my Coming Attractions list.'},
+ {a:2,n:'Deliver',p:'Put it in front of testers who don’t know how it works.',s:'part',m:'The first real outside testers are Dr. Olmanson and my classmates, through the final portfolio link. My student journalists come next.'},
+ {a:2,n:'Discover',p:'Sort and rank what testers found: teaching, interface or technical problems.',s:'next',m:'Next level. Once students use the apps and games, I’ll sort what they find and decide what matters most.'},
+ {a:3,n:'Re-define',p:'Ask whether the original framing still holds after testing.',s:'done',m:'Tiger Tale Tracker was never really a bias checker. It checks tone and reporter voice, so it became the Tone Meter. The Polar Bear Ledger turned from my log into a tool students use to log their own AI use, and became Ice Ice Maybe. I also merged two separate sites into this one.'},
+ {a:3,n:'Re-describe',p:'Revise the interactions and data to match the new framing.',s:'done',m:'Ice Ice Maybe gained a “Which class?” field, moved screen-time comparisons until after the report, and added music and cloud gaming. The sample day and date ranges were cut.'},
+ {a:3,n:'Re-design',p:'Change the interface because of feedback, not just taste.',s:'done',m:'Both CodePen apps got the site’s retro look. Tiger Tale Tracker’s tiger emoji became a pixel tiger that reacts to the tone. Every flag now explains why it was flagged.'},
+ {a:3,n:'Re-factor',p:'Clean up and reorganize the code so it can keep growing.',s:'part',m:'Tiger Tale Tracker’s highlighter was rewritten so it scans the text once instead of re-reading its own markup. Claude did that rewrite, so understanding it myself is still on my debt list. That’s the half-understood-code boss.'},
+ {a:3,n:'Re-deploy',p:'Get the revised version live and working off your own machine.',s:'done',m:'Both apps moved out of CodePen and now run inside this site, alongside the two new games.'},
+ {a:3,n:'Re-disseminate',p:'Share the revised version with more users, with onboarding.',s:'next',m:'Next level. Share the apps and games with my journalism students and other NHSPA advisers, with short how-to-use notes.'},
+ {a:3,n:'Re-derive',p:'Compare what changed between rounds and what actually mattered.',s:'next',m:'Next level. Compare how students used the first and second versions.'},
+ {a:3,n:'Repeat',p:'Decide whether another round is worth it, or stop.',s:'next',m:'Next level, and the decision is partly made for me: Google plans to turn Gems into skills in June 2027, so my four Gems will need another round.'}
+];
+const BAD={done:['Cleared','b-done'],part:['In progress','b-part'],next:['Next level','b-next']};
+const TFQ={"Detect": ["What made you notice that students’ AI use (and your own) was invisible?", "Why did the energy and water cost feel like the right way in for student journalists?"], "Deconstruct": ["What did Google’s study, the IEA reports or Andy Masley’s essay show you that surprised you or changed your mind?", "What did your classroom tell you about how students actually use AI that the research didn’t?"], "Define": ["In one sentence, what problem does Ice Ice Maybe solve?", "What did you have to leave out to keep it to one sentence?"], "Describe": ["Walk through what a student does first, next and last in Ice Ice Maybe.", "What does the app need to remember about their AI use, and what should it not collect?"], "Design": ["Why polar bears, icebergs and a retro look? What should a student feel when the iceberg shrinks?", "Why put you, Miyu and Watts on the second iceberg?"], "Develop": ["It started as the Polar Bear Ledger in CodePen. Which parts of its code can you explain today, and which can’t you yet?", "How did building it with AI chat compare with rebuilding it with Claude?"], "Dog Food": ["What confused or annoyed you when you used the Polar Bear Ledger yourself?", "What did you cut because of it, like the sample day, the date ranges or “What was it for?”"], "Deposit": ["What would another adviser need to know to use or change Ice Ice Maybe without you?", "What would go in its README?"], "Deliver": ["Which students will test it first, and what do you most want to learn from them?", "What might confuse them that didn’t confuse you?"], "Discover": ["What would tell you Ice Ice Maybe isn’t working for students?", "How would you tell a teaching problem (they don’t care) from a design problem (they can’t find the button)?"], "Re-define": ["When did it shift from your own AI log to a tool students use to log theirs?", "Why did the old name stop fitting?"], "Re-describe": ["Why add “Which class?” and move the screen-time comparison until after the report?", "Why add music and cloud gaming?"], "Re-design": ["Which changes came from using it, and which came from taste, like the retro look?", "The paper says redesign should follow use, not just looks. Where did you follow that, and where didn’t you?"], "Re-factor": ["In April you wrote, “I have all these pieces of code, but I don’t know what they do.” Is that true of Ice Ice Maybe?", "What would it take for you to understand how the iceberg-shrinking math works?"], "Re-deploy": ["What changed when it moved from CodePen into this site?", "What did you check to make sure it still worked?"], "Re-disseminate": ["How would you introduce it so students can use it without you explaining everything?", "Who besides your students should try it? Other NHSPA advisers?"], "Re-derive": ["What would you compare between the Polar Bear Ledger and Ice Ice Maybe?", "How would you know a change actually mattered to students?"], "Repeat": ["Is Ice Ice Maybe done, or worth another round? What’s your stopping rule?", "Looking back at your April save file, did you go forward from the animal form this time, or backward from the robot?"]};
+const TFM={"Detect": "You wanted students to see their own AI use, and the class joke about polar bears became the hook for showing its cost.", "Deconstruct": "You read Google’s 2025 energy study, the IEA reports and Andy Masley’s essay, and every headline check in the app links to its source.", "Define": "Students log their own AI use and see its footprint next to the screen time they already have.", "Describe": "Log a task, the class and the tool → get a report → compare it with streaming, music and gaming. It saves entries in the browser only.", "Design": "Two icebergs: the cub’s shrinks with AI use, and the crew’s (you, Miyu, Watts) shrinks with screen time. You said “Ice Ice Maybe” was funny and wanted a thin-ice tagline.", "Develop": "It started as the Polar Bear Ledger in CodePen; you pasted its HTML, JS and CSS here and it was rebuilt with Claude.", "Dog Food": "You found the title wasn’t funny enough, didn’t need today/7 days/all time, the estimate didn’t make sense at first, and the sample day and “What was it for?” confused you.", "Deposit": "It lives in its own folder (cub/) on this site. GitHub Pages is on your Coming Attractions list.", "Deliver": "Dr. Olmanson and classmates see it through the portfolio link first; students come next.", "Discover": "Not yet: this happens after students use it.", "Re-define": "It shifted from your log to students logging their own AI use (“as if the students were logging their use”), and the Polar Bear Ledger became Ice Ice Maybe.", "Re-describe": "You added “Which class?”, moved screen time below the report, added music and cloud gaming, and added more tasks.", "Re-design": "You asked for the site’s retro look, pixel cub, the crew on an iceberg, and clickable sources for each headline check.", "Re-factor": "Claude restructured the code when it moved into the site; understanding it yourself is still open.", "Re-deploy": "It moved out of CodePen and now runs inside the site.", "Re-disseminate": "Not yet.", "Re-derive": "Not yet.", "Repeat": "Not yet."};
+let tfi=0,tfA={},tfOwner=false,tfDb=null;
+const tfOpen=i=>{tfi=i;const x=TF[i],c=ARC[x.a],ans=(tfA['s'+(i+1)]||'').trim();
+  document.querySelectorAll('#tfsteps .st').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+  $('#tflcd').innerHTML=`<p class="px">Stage ${i+1} of 18 · Arc ${x.a}</p><h3>${x.n}</h3><p>${x.p}</p><div class="navs">${i>0?'<button type="button" data-d="-1">◂ Back</button>':''}${i<17?'<button type="button" data-d="1">Next ▸</button>':''}</div>`;
+  $('#tfcard').style.setProperty('--k',c);
+  $('#tfcard').innerHTML=`<p class="px">What I did</p><h3>${x.n}</h3><span class="badge ${BAD[x.s][1]}">${BAD[x.s][0]}</span>`+
+   (ans?paras(ans):`<p style="color:#7a6f63"><i>My answer for this stage is coming soon.</i></p>`)+
+   (tfOwner?`<div class="owner"><b>Only you see this. Questions to answer:</b><ul>${(TFQ[x.n]||[]).map(q=>`<li>${q}</li>`).join('')}</ul><details><summary style="cursor:pointer">Memory jogger: what Claude noticed in your build log</summary><p class="draftnote" style="border:0">${TFM[x.n]||x.m}</p></details><label for="tfAns"><b>My answer</b> (this is what visitors see)</label><textarea id="tfAns">${esc(ans)}</textarea><button type="button" class="ghbtn" id="tfSave">Save answer</button><span class="ghnote" id="tfMsg" role="status" style="color:#5d5850"></span></div>`:'');
+  const p=Math.round((i+1)/18*100)+'%';$('#toyStep').style.setProperty('--p',p);$('#tfbar').parentElement.style.setProperty('--p',p);
+  $('#tfcap').textContent=i===17?'Fully transformed (for now)':`Transforming… ${p}`;
+};
+$('#tfsteps').innerHTML=TF.map((x,i)=>`<button type="button" class="st${x.s==='next'?' next':''}" style="--k:${ARC[x.a]}" data-i="${i}" aria-label="Stage ${i+1}: ${x.n}">${i+1}</button>`).join('');
+const cnt=k=>TF.filter(x=>x.s===k).length;
+$('#tftally').innerHTML=`<li><b>${cnt('done')}</b> stages cleared</li><li><b>${cnt('part')}</b> in progress</li><li><b>${cnt('next')}</b> next levels</li>`;
+$('#tfsteps').addEventListener('click',e=>{const b=e.target.closest('.st');if(b)tfOpen(+b.dataset.i)});
+$('#tflcd').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)tfOpen(Math.max(0,Math.min(17,tfi+ +b.dataset.d)))});
+$('#tfcard').addEventListener('click',async e=>{if(!e.target.closest('#tfSave'))return;const k='s'+(tfi+1),v=$('#tfAns').value.trim(),m=$('#tfMsg'),b=$('#tfSave');
+  if(v===(tfA[k]||'').trim()){m.textContent='Nothing changed.';return}b.disabled=true;m.textContent='Saving…';
+  try{await tfDb.doc('tf/'+k).set({text:v,stage:TF[tfi].n});m.textContent='Saved.'}catch(err){m.textContent='That didn’t save. Try again.';b.disabled=false}});
+let tfLive=false;fetch('data/tf.json').then(r=>r.json()).then(j=>{if(!tfLive){tfA=j;tfOpen(tfi)}}).catch(()=>{});
+(async()=>{try{if(typeof claude==='undefined'||!claude.use)return;const db=await claude.use('db');if(!db)return;tfDb=db;
+  const u=await claude.use('user');tfOwner=(await u?.isOwner?.())??false;tfOpen(tfi);
+  db.collection('tf').onSnapshot(snap=>{if(!snap.docs.length&&snap.metadata?.fromCache)return;const o={};snap.docs.forEach(d=>{o[d.id]=d.data().text||''});tfA=o;tfLive=true;
+    const ta=$('#tfAns');if(ta&&document.activeElement===ta)return;tfOpen(tfi)},()=>{});}catch(e){}})();
+tfOpen(0);
+// ---------- The spellbook (readings) ----------
+const LIB=[
+ {k:'seo',ch:['miyu','Miyu the Paladin','Oath of Ownership. Will not sign her name to a spell she didn’t cast.'],col:'#b5561c',short:'Seo',school:'Enchantment',title:'Whose Code Is It? How AI Autonomy Reshapes Ownership, Responsibility, and Disclosure in AI-Assisted Programming',who:'Seo, Deldari & Mentis',yr:'2026',where:'IUI ’26 (ACM)',peer:'Peer reviewed',sum:'Programmers worked with an AI coding assistant at three levels of help: minimal hints, big suggestions or complete code. The more the AI wrote, the less the code felt like theirs, and the more they credited the AI for it. But their willingness to explain how the code was made and to take responsibility for it stayed steady.',stat:'3',statl:'levels of AI help tested. Ownership dropped with every step up.',q:['Is the work yours when AI did part of it? Where does it stop being yours?','Should a student who directed AI get the byline?']},
+ {k:'balepur',ch:['watts','Watts the Wizard','Read the summary scroll. Skipped the dungeon. Feels weird about it.'],col:'#7a2a26',short:'Balepur',school:'Illusion',title:'(Im)paired Programming: Coding Agents Improve Productivity but Harm Understanding',who:'Balepur, Baumler, Chen, Choi, Rudinger & Boyd-Graber',yr:'2026',where:'arXiv preprint',peer:'Preprint, not yet peer reviewed',sum:'Fifty-four computer science students built a small web game, half with a coding agent that wrote the code and half with a chatbot that only gave syntax hints. The agent group finished faster with better code but understood their own code much worse, and they still preferred the agent.',stat:'2.5 vs 3.7',statl:'how much the code “feels like my own,” agent vs. chatbot (1–5 scale)',q:['Agent users understood their own work worse but preferred the agent anyway. Where do you see that in your newsroom, or in yourself?','The study’s “extension task” asked people to add to code without the agent. What would that look like for a student journalist?']},
+ {k:'kazemi',ch:['miyu','Miyu the Paladin','Asks you “why?” before she reveals anything.'],col:'#2e6b3a',short:'Kazemi&shy;tabaar',school:'Divination',title:'Exploring the Design Space of Cognitive Engagement Techniques with AI-Generated Code for Enhanced Learning',who:'Kazemitabaar, Huang, Suh, Henley & Grossman',yr:'2025',where:'IUI ’25 (ACM)',peer:'Peer reviewed',sum:'The researchers built seven ways to make students work with AI-written code before using it, and tested them with college programming students. The standout was “Lead-and-Reveal”: the AI asks what the next step should be and only shows that line after the student answers. Its biggest win was helping students know whether they really understood.',stat:'8',statl:'interface designs compared, from “just show the answer” to “earn each line”',q:['Which of your Gems could use Lead-and-Reveal, asking students before it reveals anything?','Where is the line between good friction and busywork for your students?']},
+ {k:'lucas',ch:['watts','Watts the Wizard','Casts Shield of Transparency. Then naps on it.'],col:'#2a4a8a',short:'Lucas',school:'Abjuration',title:'Leading with Intentionality: A PreK–12th Grade Public School District’s Initial Journey of Ethical Artificial Intelligence Integration',who:'Michael J. Lucas',yr:'2026',where:'Journal of Educational Leadership in Action',peer:'Practitioner reflection, no data collected',sum:'The superintendent of Westside Community Schools, a neighboring Omaha-area district, describes choosing to teach ethical AI use instead of banning it: a task force, five principles, tiered teacher training, community forums and a required student AI-disclosure statement built on transparency, responsibility and authenticity.',stat:'3',statl:'questions Westside asks students: How did AI help? What did you learn? Can you explain every part?',q:['What would you borrow from Westside for Fremont, and what would you leave?','How do their three disclosure questions compare with how Tiger’s Eye handles AI use?']},
+ {k:'feng',ch:['miyu','Miyu the Paladin','Senior party member. Reviews the junior wizard’s spell scrolls.'],col:'#5b3a8e',short:'Feng',school:'Transmutation',title:'From Junior to Senior: Allocating Agency and Navigating Professional Growth in Agentic AI-Mediated Software Engineering',who:'Feng, Yun & Wang',yr:'2026',where:'CHI ’26 (ACM)',peer:'Peer reviewed',sum:'Twenty professional software engineers, half junior and half senior, were interviewed and given tasks. Seniors steer AI with instincts they built before AI existed. Juniors get speed but often feel like frauds. The authors propose “Prompt & Code Reviews,” where mentors review a few key prompts alongside the work.',stat:'16 of 20',statl:'engineers said their companies actively push AI use',q:['Who are the “seniors” and “juniors” in your newsroom, and how could prompt reviews fit there?','One junior said, “It has my name on it, but I have no idea why it works.” How does that land for student bylines?']}
+];
+let li=-1,libA={},libOwner=false,libDb=null;
+$('#ribbons').innerHTML=`<button type="button" class="rib" style="--k:#3c3c41" data-i="-1" aria-label="Contents">TOC</button>`+LIB.map((x,i)=>`<button type="button" class="rib" style="--k:${x.col}" data-i="${i}" aria-label="${esc(x.short.replace('&shy;',''))} (${x.yr})">${i+1}</button>`).join('');
+const libOpen=(i,anim)=>{li=i;
+  document.querySelectorAll('#ribbons .rib').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+  const L=$('#pgL'),R=$('#pgR');
+  if(i<0){
+    L.innerHTML=`<p class="px">Contents</p><h2>The spellbook</h2><p>Five readings from TEAC 960, each filed under a school of magic for fun. Every reading gets a summary and my own answer to why it mattered.</p><ul class="toc">${LIB.map((x,j)=>`<li><button type="button" data-go="${j}" style="--k:${x.col}"><small>${j+1} · School of ${x.school}</small>${esc(x.who.split(',')[0].split(' &')[0])} (${x.yr})</button></li>`).join('')}</ul>`;
+    R.innerHTML=`<p class="px">How to read this book</p><h2>Pull a ribbon</h2><p>The colored ribbons on the edge of the book jump to each reading. The left page is what the reading says. The right page is why it mattered to me.</p><p>The 10(D) 8(Re) framework has its own <a href="#transform" style="color:#7a2a26">channel on the TV</a>.</p><div class="party"><figure class="sketch" style="margin:0;padding:0"><img src="img/sk-watts.png" alt="Sketch of Watts as a wizard with a pointed hat and staff"></figure><figure class="sketch" style="margin:0;padding:0"><img src="img/sk-miyu.png" alt="Sketch of Miyu as a paladin with a crown, shield and sword"></figure></div><p style="text-align:center;font:20px/1.2 VT323,monospace;color:#5a2a1c;margin-top:6px">The party: Watts the Wizard (chaotic napper) and Miyu the Paladin (lawful regal)</p><p class="fine">Reading summaries were written with Claude from my reading notes and checked against each paper. On the right pages, the quotes are my own words. The parts marked “with Claude” are where Claude and I took my ideas together.</p>`;
+  }else{
+    const x=LIB[i],ans=(libA[x.k]||'').trim();
+    L.innerHTML=`<p class="px">Reading ${i+1} · School of ${x.school}</p><h2>${x.title}</h2><p class="cite">${x.who} (${x.yr}). <i>${x.where}</i>.</p><span class="tag" style="background:${x.col}">${x.peer}</span><h3>The short version</h3><p>${x.sum}</p><h3>The number to remember</h3><p><span class="stat">${x.stat}</span><br>${x.statl}</p><figure class="sketch"><img src="img/sk-${x.ch[0]}.png" alt="Sketch of ${x.ch[1]}"><figcaption><b>${x.ch[1]}</b>${x.ch[2]}</figcaption></figure>`;
+    R.innerHTML=`<p class="px">Why it mattered to me</p><h2>${esc(x.who.split(',')[0].split(' &')[0])} (${x.yr})</h2>`+(ans?paras(ans):`<p style="color:#7a6a58"><i>My reflection on this one is coming soon.</i></p>`)+
+     (libOwner?`<div class="owner2"><b>Only you see this. Questions to answer:</b><ul>${x.q.map(q=>`<li>${q}</li>`).join('')}</ul><label for="libAns"><b>My answer</b> (this is what visitors see)</label><textarea id="libAns">${esc(ans)}</textarea><button type="button" class="ghbtn" id="libSave">Save answer</button><span id="libMsg" role="status" style="font-size:15px;color:#5d4a3a"></span></div>`:'');
+  }
+  if(anim&&!calm){R.classList.remove('turn');void R.offsetWidth;R.classList.add('turn')}
+};
+$('#ribbons').addEventListener('click',e=>{const b=e.target.closest('.rib');if(b)libOpen(+b.dataset.i,true)});
+$('#pgL').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)libOpen(+b.dataset.go,true)});
+$('#pgR').addEventListener('click',async e=>{if(!e.target.closest('#libSave'))return;const x=LIB[li],v=$('#libAns').value.trim(),m=$('#libMsg'),b=$('#libSave');
+  if(v===(libA[x.k]||'').trim()){m.textContent='Nothing changed.';return}b.disabled=true;m.textContent='Saving…';
+  try{await libDb.doc('lib/'+x.k).set({text:v});m.textContent='Saved.'}catch(err){m.textContent='That didn’t save. Try again.';b.disabled=false}});
+libOpen(-1);
+let libLive=false;fetch('data/lib.json').then(r=>r.json()).then(j=>{if(!libLive){libA=j;libOpen(li)}}).catch(()=>{});
+(async()=>{try{if(typeof claude==='undefined'||!claude.use)return;const db=await claude.use('db');if(!db)return;libDb=db;
+  const u=await claude.use('user');libOwner=(await u?.isOwner?.())??false;libOpen(li);
+  db.collection('lib').onSnapshot(snap=>{if(!snap.docs.length&&snap.metadata?.fromCache)return;const o={};snap.docs.forEach(d=>{o[d.id]=d.data().text||''});libA=o;libLive=true;const ta=$('#libAns');if(ta&&document.activeElement===ta)return;libOpen(li)},()=>{});}catch(e){}})();
+// ---------- Game Den ----------
+const DEN=[
+ {k:'#f08a2a',t:'Watts’ Hoard',img:'wx-fish',d:'Catch fish and gold. Dodge the cucumbers.',u:'games/hoard.html'},
+ {k:'#7c4fc4',t:'Miyu’s Dungeon Dash',img:'mx-running',d:'Jump the slimes and spikes. It keeps getting faster.',u:'games/dash.html'},
+ {k:'#e5432f',t:'Roll for Initiative',img:'d2-dice',d:'Stop the spinning D20. Five rolls, and natural 20s count double.',u:'games/initiative.html'},
+ {k:'#f2c12e',t:'Mimic or Chest?',img:'mx-monocle',d:'Follow the gold through the shuffle. The other chests bite.',u:'games/mimic.html'},
+ {k:'#34a853',t:'David’s Dungeon Crawl',img:'d2-front-idle',d:'Grab three scrolls and reach the door before the slime catches you.',u:'games/crawl.html'},
+];
+$('#dencarts').innerHTML=DEN.map((g,i)=>`<button type="button" class="gc" data-g="${i}" style="--k:${g.k}"><span class="lb"><small>Game ${i+1}</small><img src="img/${g.img}.png" alt=""><b>${esc(g.t)}</b><span class="d">${esc(g.d)}</span></span></button>`).join('');
+$('#dencarts').addEventListener('click',e=>{const b=e.target.closest('.gc');if(!b)return;const g=DEN[+b.dataset.g];$('#playerT').textContent='Now playing: '+g.t;$('#closeP').textContent='◂ Back to the Game Den';$('#pframe').src=g.u;$('#player').hidden=false;document.body.style.overflow='hidden';$('#closeP').focus()});
+// ---------- Remake quests ----------
+const QUESTS=[
+ {id:'david',t:'Pixel David',img:'img/d2-front-idle.png',by:'ChatGPT, directed by me'},
+ {id:'watts',t:'Watts',img:'img/wx-idle.png',by:'ChatGPT, directed by me'},
+ {id:'miyu',t:'Miyu',img:'img/mx-idle.png',by:'ChatGPT, directed by me'},
+ {id:'icons',t:'TV channel icons',spr:'console',by:'Claude'},
+ {id:'eletf',t:'The ElephAInt toy',img:'img/tf-half.png',by:'Claude'},
+ {id:'dragon',t:'The dragon and its spellbooks',img:'img/dragon.png',by:'Claude'},
+ {id:'console',t:'The Game Den console',img:'img/prop-console.png',by:'Claude'},
+ {id:'cub',t:'Ice Ice Maybe polar bear cub',img:'cub/bear.png',by:'Claude'},
+ {id:'tiger',t:'Tiger Tale Tracker tiger',img:'tiger/tiger-neutral.png',by:'Claude'},
+ {id:'party',t:'Watts the Wizard and Miyu the Paladin',img:'img/sk-watts.png',by:'Claude, from the ChatGPT sprites'},
+ {id:'props',t:'Room props: plants, geodes, dice',img:'img/prop-monstera.png',by:'Claude'},
+ {id:'catzilla',t:'Catzilla',img:'img/prop-catzilla.png',by:'Claude'},
+];
+const QST={todo:'Not started',sketch:'Sketching',wip:'In progress',done:'Remade'};
+let qA={},qOwner=false,qDb=null;
+function qRender(){
+  const done=QUESTS.filter(q=>(qA[q.id]||{}).status==='done').length;
+  $('#qcount').textContent=done+' of '+QUESTS.length+' remade';$('#qbar').style.width=(done/QUESTS.length*100)+'%';
+  $('#quests').innerHTML=QUESTS.map(q=>{const r=qA[q.id]||{},stt=r.status||'todo',log=(r.notes||'').trim();
+    return `<article class="quest" data-q="${q.id}"><span class="th">${q.spr?`<i data-spr="${q.spr}"></i>`:`<img src="${q.img}" alt="">`}</span><div><h3>${esc(q.t)}</h3><p class="by">Current version: ${esc(q.by)}</p><span class="qs ${stt}">${QST[stt]}</span></div>`+
+    (log?`<p class="log">${esc(log)}</p>`:'')+
+    (qOwner?`<div class="tend"><label>Status <select class="qsel">${Object.entries(QST).map(([k,v])=>`<option value="${k}"${k===stt?' selected':''}>${v}</option>`).join('')}</select></label><label>Process log: how I made it, and how Claude tutored me<textarea class="qnote" rows="3">${esc(r.notes||'')}</textarea></label><button type="button" class="ghbtn qsave">Save</button><span class="ghnote qmsg" role="status"></span></div>`:'')+`</article>`}).join('');
+  fillSpr($('#quests'));
+}
+$('#quests').addEventListener('click',async e=>{const b=e.target.closest('.qsave');if(!b)return;const card=b.closest('.quest'),id=card.dataset.q,m=card.querySelector('.qmsg');
+  const o={status:card.querySelector('.qsel').value,notes:card.querySelector('.qnote').value.trim()};
+  const r=qA[id]||{};if(o.status===(r.status||'todo')&&o.notes===(r.notes||'')){m.textContent='Nothing changed.';return}
+  b.disabled=true;m.textContent='Saving…';try{await qDb.doc('remakes/'+id).set(o);m.textContent='Saved.'}catch(err){m.textContent='That didn’t save. Try again.';b.disabled=false}});
+qRender();
+let qLive=false;fetch('data/remakes.json').then(r=>r.json()).then(j=>{if(!qLive){qA=j;qRender()}}).catch(()=>{});
+(async()=>{try{if(typeof claude==='undefined'||!claude.use)return;const db=await claude.use('db');if(!db)return;qDb=db;
+  const u=await claude.use('user');qOwner=(await u?.isOwner?.())??false;qRender();
+  db.collection('remakes').onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{o[d.id]=d.data()});qA=o;qLive=true;
+    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#quests .tend'))return;qRender()},()=>{});}catch(e){}})();
+// ---------- Player 1 sprites ----------
+const IMG=n=>'img/'+n+'.png';
+['d2-right-walk-1','d2-right-walk-2','d2-left-walk-1','d2-left-walk-2','d2-right-idle','d2-left-idle','d2-laughing','d2-love','d2-surprised','d2-happy','d2-worried','d2-coffee','d2-camera','wx-walking','wx-side-idle','mx-walking','mx-side-idle','wx-sunglasses','wx-fish','wx-bucket','wx-box','wx-surprised','wx-belly-up','wx-yarn','wx-tangled','wx-stretching','mx-queen','mx-monocle','mx-tea','mx-sparkling','mx-butterfly','mx-grooming','mx-royal-cushion','mx-pedestal','mx-sleeping'].forEach(n=>{const i=new Image();i.src=IMG(n)});
+const wc=$('#wcat'),wk=$('#walker'),fl=wk.parentElement,homeV=$('main[data-v="home"]');
+let wx=-1,wd=1,wf=0,pause=0;
+const mc=$('#mcat'),G=8;
+const place=(el,x)=>el.style.transform=`translateX(${x}px)`;
+if(!calm)setInterval(()=>{
+  if(homeV.hidden)return;
+  const side=Math.max(wc.clientWidth,mc.clientWidth)+G,lo=side,hi=fl.clientWidth-wk.clientWidth-side;
+  if(wx<0)wx=lo;
+  const dirn=wd>0?'right':'left';let bob=0;
+  if(pause>0){pause--;wk.src=IMG('d2-'+dirn+'-idle');wc.src=IMG('wx-side-idle');mc.src=IMG('mx-side-idle')}
+  else{
+    wf^=1;wx+=wd*9;bob=wf?-3:0;
+    if(wx>=hi){wx=hi;wd=-1;pause=8}else if(wx<=lo){wx=lo;wd=1;pause=8}
+    wk.src=IMG('d2-'+dirn+'-walk-'+(wf+1));wc.src=IMG('wx-walking');mc.src=IMG('mx-walking');
+  }
+  const fx=wd>0?'':' scaleX(-1)';
+  place(wk,wx);
+  const pc=(el,x,b)=>el.style.transform=`translate(${x}px,${b}px)${fx}`;
+  if(wd>0){pc(wc,wx-wc.clientWidth-G,bob);pc(mc,wx+wk.clientWidth+G,-bob)}else{pc(wc,wx+wk.clientWidth+G,bob);pc(mc,wx-mc.clientWidth-G,-bob)}
+},170);
+const moods=['d2-laughing','d2-love','d2-surprised','d2-happy','d2-worried','d2-coffee','d2-camera'];let mi=0,mt=0;
+const wm=['sunglasses','fish','bucket','box','surprised','belly-up','yarn','tangled','stretching'];let wi=0,wt=0;
+$('#wBtn').addEventListener('click',()=>{const m=$('#wme');m.src=IMG('wx-'+wm[wi++%wm.length]);clearTimeout(wt);wt=setTimeout(()=>m.src=IMG('wx-idle'),1800)});
+const mm=['queen','monocle','tea','sparkling','butterfly','grooming','royal-cushion','pedestal','sleeping'];let mj=0,mt2=0;
+$('#mBtn').addEventListener('click',()=>{const m=$('#mme');m.src=IMG('mx-'+mm[mj++%mm.length]);clearTimeout(mt2);mt2=setTimeout(()=>m.src=IMG('mx-idle'),1800)});
+$('#meBtn').addEventListener('click',()=>{const m=$('#me');m.src=IMG(moods[mi++%moods.length]);clearTimeout(mt);mt=setTimeout(()=>m.src=IMG('d2-front-idle'),1600)});
+// ---------- routing ----------
+const V=['home','strands','teac-960','greenhouse','transform','library','arcade','making-of','about','writing','cats'];
+const NAMES={strands:'Strands','teac-960':'TEAC 960',greenhouse:'Greenhouse',transform:'10(D) 8(Re)',library:'Readings',arcade:'Game Den','making-of':'Behind the scenes',about:'About',writing:'Writing & media',cats:'Miyu & Watts'};
+let first=true;
 function route(){
-  const h=location.hash.slice(1),m=h.match(/^strand-([abcd])$/);
-  $('#home').hidden=!!m;$('#strand').hidden=!m;
-  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(m?h:'home')));
-  if(m){strand(m[1]);document.title='Strand '+U(m[1])+' · The ElephAInt in the Room'}else{document.title='The ElephAInt in the Room';preview()}
+  const h=location.hash.slice(1),m=h.match(/^strand-([abcd])$/),v=m?'strand':(V.includes(h)?h:'home');
+  document.querySelectorAll('main.view').forEach(x=>x.hidden=x.dataset.v!==v);
+  const cur=m?h:v;
+  document.querySelectorAll('header nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+cur));
+  if(m){strand(m[1]);document.title='Strand '+U(m[1])+' · The ElephAInt in the Room'}
+  else document.title=(NAMES[v]?NAMES[v]+' · ':'')+'The ElephAInt in the Room';
+  if(v==='strands')preview();
+  if(v==='transform'&&!calm){const t=$('#toyHero');t.style.setProperty('--p','0%');setTimeout(()=>t.style.setProperty('--p','100%'),400)}else if(v==='transform')$('#toyHero').style.setProperty('--p','100%');
+  if(v==='teac-960'&&!calm){const g=$('#gb');g.classList.remove('lift');void g.offsetWidth;g.classList.add('lift')}
+  if(!first)flash();first=false;
   window.scrollTo(0,0);
 }
-const bar=$('#bar');
-addEventListener('scroll',()=>{const t=document.documentElement,p=$('#strand').hidden?0:t.scrollTop/Math.max(1,t.scrollHeight-t.clientHeight);bar.style.width=(p*100)+'%';bar.style.background=$('#art').style.getPropertyValue('--k')||'var(--b)'},{passive:true});
+const bar=$('#bar'),sv=$('main[data-v="strand"]');
+addEventListener('scroll',()=>{const t=document.documentElement,p=sv.hidden?0:t.scrollTop/Math.max(1,t.scrollHeight-t.clientHeight);bar.style.width=(p*100)+'%';bar.style.background=$('#art').style.getPropertyValue('--k')||'var(--b)'},{passive:true});
 addEventListener('hashchange',route);route();
 }
 </script>

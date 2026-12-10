@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fact or Glitch?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="retro.css">
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:18px}
+.top img{width:clamp(80px,14vw,120px)}
+.claim{font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:6px 0 4px;color:#eafff0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.choices .btn{text-align:center;font-size:clamp(14px,2vw,18px);padding:18px}
+.fact{background:var(--d);color:#fff}.glitch{background:var(--a);color:#fff}
+.verdict{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.verdict img{width:clamp(70px,12vw,104px)}
+.verdict h2{font:15px/1.5 "Press Start 2P",monospace;margin:0 0 8px}
+.verdict p{margin:0}
+.ok h2{color:#1f7a37}.no h2{color:#b3321f}
+.next{margin-top:16px;background:var(--glow)}
+.end{text-align:center}.end img{margin:0 auto 12px;width:clamp(110px,20vw,160px)}
+.big{font:clamp(48px,8vw,72px)/1 VT323,monospace}
+[hidden]{display:none!important}
+@media(max-width:520px){.choices{grid-template-columns:1fr}.verdict{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+  <div class="top"><div><p class="px" style="color:var(--b);margin:0 0 10px">AI misinformation trivia</p><h1>Fact or Glitch?</h1><p style="margin:10px 0 0;color:var(--mut)">Spot the AI myth before it spreads. Read each claim, decide if it holds up, then check the source.</p></div><img class="me" id="face" src="../img/d2-thinking.png" alt="Pixel Mr. Stevens thinking"></div>
+
+  <section id="play">
+    <div class="hud"><span class="px" id="qn">Claim 1 of 12</span><div class="bar"><i id="prog" style="width:0"></i></div><span class="px" id="sc">Score 0</span></div>
+    <div class="screen"><span class="px" style="color:var(--glow);font-size:13px">CLAIM</span><p class="claim" id="claim"></p></div>
+    <div class="choices" id="choices"><button class="btn fact" data-a="fact">✓ Fact</button><button class="btn glitch" data-a="glitch">✗ Glitch</button></div>
+    <div class="card verdict" id="verdict" hidden><img class="me" id="vimg" src="" alt=""><div><h2 id="vh"></h2><p id="vt"></p><a class="src" id="vsrc" target="_blank" rel="noopener"></a><div><button class="btn next" id="next">Next claim ▸</button></div></div></div>
+  </section>
+
+  <section id="end" class="card end" hidden>
+    <img class="me" id="eimg" src="" alt="">
+    <p class="px" style="margin:0">Final score</p>
+    <p class="big" id="final"></p>
+    <p id="rank" style="font-weight:700"></p>
+    <p>Misinformation spreads when nobody checks. You just did. Share one thing you learned with someone who believes the glitch.</p>
+    <button class="btn next" id="again">Play again ▸</button>
+  </section>
+</div>
+<script>
+{
+const Q=[
+ {c:"AI detectors can reliably tell whether a student used ChatGPT.",a:"glitch",t:"OpenAI shut down its own AI-text detector in July 2023 because of its low accuracy. In OpenAI's own tests it caught only 26% of AI-written text and wrongly flagged human writing 9% of the time.",s:"OpenAI",u:"https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/"},
+ {c:"AI detectors are more likely to flag writing by non-native English speakers as AI.",a:"fact",t:"A Stanford study ran 91 TOEFL essays by non-native English writers through seven detectors. More than half were wrongly labeled AI-generated, while essays by native speakers were judged almost perfectly.",s:"Liang et al., Stanford (2023)",u:"https://arxiv.org/abs/2304.02819"},
+ {c:"A few simple prompting tricks can help AI-written text slip past detectors.",a:"fact",t:"In the same Stanford study, asking ChatGPT to rewrite its text with more literary language made detection rates plummet to near zero. Detectors are easy to fool and easy to get wrong.",s:"Liang et al., Stanford (2023)",u:"https://arxiv.org/abs/2304.02819"},
+ {c:"If a chatbot gives you a source with a title, author and citation, that source must be real.",a:"glitch",t:"In 2023, two New York lawyers were fined $5,000 after filing a brief full of court cases ChatGPT had invented, complete with fake quotes and citations. Always find the source yourself.",s:"CNBC",u:"https://www.cnbc.com/2023/05/30/chatgpt-cited-bogus-cases-for-a-new-york-federal-court-filing.html"},
+ {c:"AI chatbots can state false information with total confidence.",a:"fact",t:"It's called hallucinating: an AI system simply invents false information and presents it like a fact. Confidence is not accuracy.",s:"NBC News",u:"https://www.nbcnews.com/tech/tech-news/chatgpt-cited-bogus-cases-new-york-federal-court-filing-rcna86843"},
+ {c:"Every ChatGPT prompt uses a whole bottle of water.",a:"glitch",t:"That headline came from a 2024 Washington Post and UC Riverside estimate for a 100-word GPT-4 email, counting power-plant water, and it varied a lot by state. Google later measured about 0.26 mL, roughly five drops, for a typical Gemini prompt. What gets counted changes the answer.",s:"Google (2025)",u:"https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference"},
+ {c:"A typical Gemini text prompt uses about as much energy as watching TV for less than nine seconds.",a:"fact",t:"Google measured its median Gemini Apps text prompt at about 0.24 watt-hours, which it compares to watching TV for under nine seconds. That's one company's measurement of its own product, so it's worth comparing with independent estimates.",s:"Google (2025)",u:"https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference"},
+ {c:"Making a short AI video uses about the same energy as asking a chatbot a question.",a:"glitch",t:"Not even close. MIT Technology Review found AI video generation is on another level: a few seconds of video can take far more energy than text prompts. Not all AI use is equal.",s:"MIT Technology Review (2025)",u:"https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/"},
+ {c:"Data centers' electricity use is projected to roughly double by 2030.",a:"fact",t:"The International Energy Agency projects data center electricity use will more than double to around 945 terawatt-hours by 2030, with AI the biggest driver. One prompt is tiny, but the total is a real story.",s:"IEA, Energy and AI",u:"https://www.iea.org/reports/energy-and-ai"},
+ {c:"Streaming 30 minutes of Netflix is like driving almost 4 miles.",a:"glitch",t:"That viral 2019 claim was way off. The IEA fact-checked it and found it overstated streaming's footprint many times over. Panic about new tech isn't new.",s:"IEA fact-check",u:"https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines"},
+ {c:"The Associated Press lets its reporters publish stories written by ChatGPT.",a:"glitch",t:"AP's 2023 standards say staff may experiment with AI tools with caution but don't use them to create publishable content. Anything an AI produces is treated as unvetted source material.",s:"Nieman Lab",u:"https://www.niemanlab.org/2023/08/not-a-replacement-of-journalists-in-any-way-ap-clarifies-standards-around-generative-ai/"},
+ {c:"An hour of online multiplayer gaming uses more data than an hour of HD Netflix.",a:"glitch",t:"Most online games use around 100 MB an hour. HD Netflix can use about 3 GB, roughly thirty times as much.",s:"How-To Geek",u:"https://www.howtogeek.com/664369/does-online-gaming-really-use-a-ton-of-bandwidth/"}
+];
+const $=s=>document.querySelector(s);
+let order=[],i=0,score=0;
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function start(){order=shuffle(Q.map((_,k)=>k));i=0;score=0;$('#end').hidden=true;$('#play').hidden=false;show()}
+function show(){
+  const q=Q[order[i]];
+  $('#qn').textContent=`Claim ${i+1} of ${Q.length}`;$('#sc').textContent=`Score ${score}`;
+  $('#prog').style.width=(i/Q.length*100)+'%';
+  $('#claim').textContent=q.c;$('#verdict').hidden=true;
+  document.querySelectorAll('#choices .btn').forEach(b=>b.disabled=false);
+  $('#face').src='../img/d2-thinking.png';$('#face').alt='Pixel Mr. Stevens thinking';
+}
+$('#choices').addEventListener('click',e=>{
+  const b=e.target.closest('.btn');if(!b||b.disabled)return;
+  const q=Q[order[i]],ok=b.dataset.a===q.a;if(ok)score++;
+  document.querySelectorAll('#choices .btn').forEach(x=>x.disabled=true);
+  const v=$('#verdict');v.className='card verdict '+(ok?'ok':'no');v.hidden=false;
+  $('#vh').textContent=(ok?'Nice catch! ':'Glitched! ')+'It\'s '+(q.a==='fact'?'a FACT.':'a GLITCH.');
+  $('#vt').textContent=q.t;$('#vsrc').href=q.u;$('#vsrc').textContent='Check the source: '+q.s+' ↗';
+  $('#vimg').src=ok?'../img/d2-happy.png':'../img/d2-surprised.png';$('#vimg').alt=ok?'Pixel Mr. Stevens cheering':'Pixel Mr. Stevens looking surprised';
+  $('#face').src=ok?'../img/d2-laughing.png':'../img/d2-worried.png';
+  $('#sc').textContent=`Score ${score}`;
+  $('#next').textContent=i===Q.length-1?'See my score ▸':'Next claim ▸';
+  $('#next').focus();
+});
+$('#next').addEventListener('click',()=>{i++;if(i<Q.length)show();else finish()});
+function finish(){
+  $('#play').hidden=true;$('#end').hidden=false;$('#prog').style.width='100%';
+  $('#final').textContent=`${score} / ${Q.length}`;
+  const r=score>=11?['Fact-checking legend','d2-love']:score>=8?['Sharp-eyed editor','d2-happy']:score>=5?['Rookie reporter','d2-thinking']:['Glitch magnet (for now)','d2-worried'];
+  $('#rank').textContent=r[0];$('#eimg').src='../img/'+r[1]+'.png';$('#eimg').alt='Pixel Mr. Stevens reacting to your score';
+}
+$('#again').addEventListener('click',start);
+start();
+}
+</script></body></html>

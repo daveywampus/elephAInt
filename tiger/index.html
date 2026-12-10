@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiger Tale Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Tiger Tale Tracker</h1>
+    <p>Is your reporter voice staying neutral? Type or paste your article. Quotes from your sources never count against you.</p>
+  </header>
+
+  <section class="mainLayout">
+    <div class="biasTracker">
+      <h2>Tone Meter</h2>
+
+      <div class="emojiRow verticalEmojiRow">
+        <div id="emoji" class="emoji neutral" title="Tone indicator"><img id="tigerImg" src="tiger-neutral.png" alt="Pixel tiger with a neutral face"></div>
+        <div class="status">
+          <div class="label">Your voice</div>
+          <div id="statusText" class="statusText">Neutral voice</div>
+        </div>
+      </div>
+
+      <div class="barSection">
+        <div class="barLabelsLeft">
+          <span>Positive</span>
+          <span>Neutral</span>
+          <span>Negative</span>
+        </div>
+
+        <div class="barWrap verticalBarWrap" role="meter" aria-valuemin="-50" aria-valuemax="50" aria-valuenow="0">
+          <div class="barBg verticalBarBg">
+            <div class="neutralLine"></div>
+            <div id="barKnob" class="barKnob verticalBarKnob"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats verticalStats">
+        <div class="pill"><span class="k">Tone score</span> <span id="scoreNum" class="v">0</span></div>
+        <div class="pill"><span class="k">Positive words</span> <span id="posHits" class="v">0</span></div>
+        <div class="pill"><span class="k">Negative words</span> <span id="negHits" class="v">0</span></div>
+      </div>
+
+      <div class="checklist">
+        <h2>Reporter-voice check</h2>
+        <div class="chk" id="chkVerbs"><span class="k">Loaded verbs</span><span class="v">0</span></div>
+        <div class="chk" id="chkOpinion"><span class="k">Opinion words</span><span class="v">0</span></div>
+        <div class="chk" id="chkInt"><span class="k">Intensifiers</span><span class="v">0</span></div>
+        <div class="chk" id="chkSources"><span class="k">Sources and attributions</span><span class="v">0</span></div>
+      </div>
+    </div>
+
+    <div class="pane articlePane">
+      <label for="inputText">Student Article</label>
+      <textarea id="inputText" placeholder="Start typing here..."></textarea>
+    </div>
+
+    <div class="pane feedbackPane">
+      <div class="feedbackTop">
+        <span class="feedbackTitle">Feedback</span>
+        <button id="clearBtn" class="btn" type="button">Clear</button>
+      </div>
+
+      <div class="tipsInline">
+        <ul id="tips" class="tips"></ul>
+      </div>
+
+      <div id="preview" class="preview" aria-live="polite"></div>
+
+      <div class="legend" aria-label="Highlight key">
+        <span class="hlPos">positive</span><span class="hlNeg">negative</span><span class="hlVerb">loaded verb</span><span class="hlOp">opinion</span><span class="hlInt">intensifier</span><span class="hlObj">evidence</span><span class="quotedText">“quote”</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <small>A word-matching tool for classroom feedback, not a truth machine. It can’t read context, so treat it as a second look, not a verdict.</small>
+  </footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

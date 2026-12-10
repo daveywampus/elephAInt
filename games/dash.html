@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Miyu’s Dungeon Dash · ElephAInt Game Den</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="retro.css"><link rel="stylesheet" href="den.css"></head><body><div class="wrap">
+<div class="top"><img class="me" src="../img/mx-running.png" alt="Miyu running"><div><p class="px" style="color:var(--b);margin:0">Game 2 · Miyu the Paladin</p><h1>Miyu’s Dungeon Dash</h1></div></div>
+<p class="how">Miyu is late for court. Jump over slimes and spikes. It gets faster the farther she runs. Press A, space, the up arrow or tap the screen to jump.</p>
+<div class="cab"><canvas id="c" width="320" height="200" aria-label="Miyu's Dungeon Dash game screen"></canvas></div>
+<div class="pad"><button class="a" data-k="A" aria-label="Jump">A · JUMP</button></div>
+</div><script src="den.js"></script><script>
+const {x,text}=D,M=D.img('../img/mx-running.png'),G=160;
+let st='title',y=G,vy=0,obs=[],dist=0,spd=3,t=0,best=D.best('den-dash',0),scroll=0;
+const reset=()=>{y=G;vy=0;obs=[];dist=0;spd=3;t=0;st='play'};
+D.loop(()=>{
+  scroll=(scroll+(st==='play'?spd:1))%32;
+  x.fillStyle='#16141c';x.fillRect(0,0,320,200);
+  for(let r=0;r<10;r++)for(let i=-32;i<352;i+=32){x.fillStyle=r%2?'#201c28':'#1c1924';x.fillRect(i-scroll+(r%2)*16,r*16,30,14)}
+  x.fillStyle='#3a2e44';x.fillRect(0,G+18,320,22);x.fillStyle='#4e3e5c';for(let i=-32;i<352;i+=32)x.fillRect(i-scroll,G+18,28,4);
+  if(st!=='play'){x.drawImage(M,140,G-24,42,42);text(st==='title'?'DUNGEON DASH':'BONK!',160,60,12,'#f2c12e','center');
+    if(st==='over')text('DIST '+Math.floor(dist)+'   BEST '+best,160,85,8,'#9cf5b5','center');
+    text('PRESS A TO START',160,110,8,'#fff','center');if(D.pressed('A'))reset();return}
+  t++;dist+=spd/6;spd=3+Math.min(dist,600)/120;
+  if((D.pressed('A')||D.pressed('U'))&&y>=G){vy=-7.4}
+  vy+=.42;y=Math.min(G,y+vy);if(y>=G)vy=0;
+  if(t%Math.max(44,90-Math.floor(dist/8))===0||(obs.length===0&&t>40)){obs.push({x:330,k:Math.random()<.6?'slime':'spike'})}
+  obs.forEach(o=>o.x-=spd);obs=obs.filter(o=>o.x>-30);
+  for(const o of obs){
+    if(o.k==='slime'){x.fillStyle='#34a853';x.fillRect(o.x,G+6,20,12);x.fillRect(o.x+3,G+2,14,4);x.fillStyle='#fff';x.fillRect(o.x+5,G+7,3,3);x.fillRect(o.x+12,G+7,3,3)}
+    else{x.fillStyle='#9a9ca3';for(let s=0;s<3;s++){x.beginPath();x.moveTo(o.x+s*8,G+18);x.lineTo(o.x+s*8+4,G+4);x.lineTo(o.x+s*8+8,G+18);x.fill()}}
+    if(o.x<52&&o.x+20>28&&y>G-12){st='over';best=D.best('den-dash',Math.floor(dist))}}
+  x.drawImage(M,22,y-22,40,40);
+  text('DIST '+Math.floor(dist),8,14);
+});
+</script></body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Roll for Initiative · ElephAInt Game Den</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="retro.css"><link rel="stylesheet" href="den.css"></head><body><div class="wrap">
+<div class="top"><img class="me" id="dv" src="../img/d2-dice.png" alt="Pixel David holding dice"><div><p class="px" style="color:var(--b);margin:0">Game 3 · David the Dungeon Master</p><h1>Roll for Initiative</h1></div></div>
+<p class="how">The D20 spins through every number. Press A to stop it. You get five rolls, and the spin gets faster each time. Natural 20s are worth double.</p>
+<div class="cab"><div class="screen" style="text-align:center;padding:26px 16px">
+  <div id="die" style="font:clamp(72px,16vw,130px)/1 VT323,monospace;color:#eafff0">20</div>
+  <div id="say" style="font:clamp(22px,3vw,28px)/1.2 VT323,monospace;min-height:2.4em;margin-top:8px">Press A to start rolling.</div>
+  <div id="log" style="font:20px/1.2 VT323,monospace;opacity:.85"></div>
+</div></div>
+<div class="pad"><button class="a" data-k="A" id="go">A · ROLL</button></div>
+</div><script src="den.js"></script><script>
+const die=document.getElementById('die'),say=document.getElementById('say'),log=document.getElementById('log'),dv=document.getElementById('dv');
+let st='idle',n=1,rolls=[],tick=0,best=D.best('den-init',0);
+const face=v=>dv.src='../img/d2-'+(v===20?'laughing':v===1?'surprised':v>=14?'happy':v<=6?'worried':'dice')+'.png';
+const rank=t=>t>=90?'Legendary Initiative':t>=70?'Quick as a Rogue':t>=50?'Ready Adventurer':t>=30?'Still Putting On Boots':'Asleep at the Table';
+D.loop(()=>{
+  if(st==='spin'){tick++;if(tick%Math.max(1,4-rolls.length)===0){n=n%20+1;die.textContent=String(n)}}
+  if(!D.pressed('A'))return;
+  if(st==='idle'||st==='done'){rolls=[];log.textContent='';st='spin';say.textContent='Spinning… press A to stop!';face(10);return}
+  if(st==='spin'){const v=n;die.textContent=v;rolls.push(v);face(v);
+    say.textContent=v===20?'NATURAL 20! Critical hit!':v===1?'Natural 1. The goblin laughs at you.':v>=14?'Nice roll!':v<=6?'Oof.':'Not bad.';
+    log.textContent='Rolls: '+rolls.join(' · ');
+    if(rolls.length>=5){const tot=rolls.reduce((a,v)=>a+(v===20?40:v),0);best=D.best('den-init',tot);st='done';
+      say.textContent='Total '+tot+': '+rank(tot)+'. Best '+best+'. Press A to play again.'}
+    else{st='show';setTimeout(()=>{if(st==='show'){st='spin';say.textContent+=' Roll '+(rolls.length+1)+' of 5: press A to stop!'}},1400)}}
+});
+</script></body></html>

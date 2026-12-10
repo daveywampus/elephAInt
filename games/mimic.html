@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mimic or Chest? · ElephAInt Game Den</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="retro.css"><link rel="stylesheet" href="den.css"></head><body><div class="wrap">
+<div class="top"><img class="me" src="../img/mx-monocle.png" alt="Miyu inspecting with a monocle"><div><p class="px" style="color:var(--b);margin:0">Game 4 · Miyu the Paladin</p><h1>Mimic or Chest?</h1></div></div>
+<p class="how">Miyu hides the gold in one chest. The chests shuffle, and the other two are mimics. Pick the real one. Click a chest or press 1, 2 or 3. Each round shuffles faster.</p>
+<div class="cab"><div class="screen" style="padding:24px 12px">
+  <div id="row" style="position:relative;height:120px"></div>
+  <div id="say" style="text-align:center;font:clamp(22px,3vw,28px)/1.2 VT323,monospace;min-height:2.4em;margin-top:10px">Press A to start.</div>
+</div></div>
+<div class="pad"><button data-k="L" aria-label="Pick chest 1">1</button><button data-k="D" aria-label="Pick chest 2">2</button><button data-k="R" aria-label="Pick chest 3">3</button><button class="a" data-k="A">A · START</button></div>
+</div><script src="den.js"></script><script>
+const row=document.getElementById('row'),say=document.getElementById('say');
+let pos=[0,1,2],gold=0,st='idle',round=0,best=D.best('den-mimic',0);
+const chest=(i)=>`<button type="button" class="ch" data-i="${i}" aria-label="Chest" style="position:absolute;top:10px;left:0;width:30%;height:96px;border:0;background:none;cursor:pointer;transition:left .25s"><svg viewBox="0 0 24 18" shape-rendering="crispEdges" style="width:100%;height:100%"><rect x="2" y="7" width="20" height="10" fill="#7a4a2a"/><rect x="2" y="3" width="20" height="5" fill="#9a5a32" class="lid"/><rect x="2" y="7" width="20" height="2" fill="#f2c12e"/><rect x="10" y="7" width="4" height="4" fill="#f2c12e"/><rect x="11" y="8" width="2" height="2" fill="#3a2010"/><g class="in" style="display:none"></g></svg></button>`;
+row.innerHTML=[0,1,2].map(chest).join('');
+const cs=[...row.querySelectorAll('.ch')];
+const place=()=>cs.forEach((c,i)=>c.style.left=(pos[i]*35)+'%');place();
+const reveal=(i,show)=>{const g=cs[i].querySelector('.in'),lid=cs[i].querySelector('.lid');
+  g.innerHTML=i===gold?'<rect x="7" y="1" width="10" height="4" fill="#f2c12e"/><rect x="9" y="0" width="3" height="2" fill="#fff2b0"/>':'<rect x="4" y="4" width="16" height="3" fill="#5a1e2a"/><rect x="6" y="4" width="2" height="2" fill="#fff"/><rect x="11" y="4" width="2" height="2" fill="#fff"/><rect x="16" y="4" width="2" height="2" fill="#fff"/><rect x="8" y="1" width="3" height="2" fill="#e5432f"/><rect x="14" y="1" width="3" height="2" fill="#e5432f"/>';
+  g.style.display=show?'':'none';lid.setAttribute('y',show?'0':'3')};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(){st='busy';round++;gold=Math.floor(Math.random()*3);
+  say.textContent='Round '+round+'. Watch the gold…';cs.forEach((c,i)=>reveal(i,i===gold));await sleep(1100);cs.forEach((c,i)=>reveal(i,false));
+  const swaps=3+round*2,ms=Math.max(140,420-round*45);cs.forEach(c=>c.style.transition='left '+(ms/1000)+'s');
+  for(let s=0;s<swaps;s++){const a=Math.floor(Math.random()*3);let b=(a+1+Math.floor(Math.random()*2))%3;[pos[a],pos[b]]=[pos[b],pos[a]];place();await sleep(ms+40)}
+  say.textContent='Which chest has the gold?';st='pick'}
+async function pick(slot){if(st!=='pick')return;st='busy';const i=pos.indexOf(slot);cs.forEach((c,j)=>reveal(j,true));
+  if(i===gold){say.textContent='Gold! Miyu approves. Press A for the next round.';st='next'}
+  else{best=D.best('den-mimic',round-1);say.textContent='CHOMP! A mimic. You survived '+(round-1)+' rounds. Best '+best+'. Press A to try again.';round=0;st='idle'}}
+row.addEventListener('click',e=>{const b=e.target.closest('.ch');if(b)pick(pos[+b.dataset.i])});
+addEventListener('keydown',e=>{if(['1','2','3'].includes(e.key))pick(+e.key-1)});
+D.loop(()=>{if(D.pressed('A')&&(st==='idle'||st==='next'))play();
+  if(D.pressed('L'))pick(0);if(D.pressed('D'))pick(1);if(D.pressed('R'))pick(2)});
+</script></body></html>
