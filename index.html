@@ -51,7 +51,7 @@
 .letter .ld{font:italic 15px Georgia,serif;color:#6b5440;margin:0}.letter h3{margin:4px 0 6px;font-size:22px;color:#7d1d1d}
 .letter .lk{display:inline-block;font-size:13px;padding:2px 10px;border:1.5px solid #7d1d1d;color:#7d1d1d;border-radius:20px;margin:0 6px 10px 0}
 .letter h4{margin:12px 0 2px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#7d1d1d}.letter p{margin:0;line-height:1.55}
-.letter .ledit{margin-top:14px}
+.letter .ledit{margin-top:14px}.letter .llink{margin-top:12px}.letter .llink a{color:#7d1d1d;font-weight:700}
 .slempty{background:#f3ead7;color:#6b5440;border-radius:6px;padding:20px 24px;font:italic 17px Georgia,serif;margin:0}
 #slform{margin-top:22px}#slform .tend{display:grid;gap:10px}#slform .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .ctitle{margin-top:14px;padding:12px 14px;border:2px dashed var(--b);border-radius:6px;text-align:left}.ctitle .px{margin:0 0 6px;color:var(--b);font-size:14px}.ctitle p:last-child{margin:0;font-style:italic;line-height:1.55}
@@ -1312,7 +1312,7 @@ function slRender(){
   $('#letters').innerHTML=L.length?L.map(l=>`<article class="letter" data-l="${esc(l.id)}"><span class="seal" aria-hidden="true">AI</span>
     <p class="ld">${esc(slDate(l.date||''))}</p><h3>${esc(l.title||'Untitled letter')}</h3>
     ${l.kind?`<span class="lk">${esc(l.kind)}</span>`:''}${l.tool?`<span class="lk">${esc(l.tool)}</span>`:''}
-    ${l.ai?`<h4>What AI did</h4><p>${esc(l.ai)}</p>`:''}${l.me?`<h4>What I did</h4><p>${esc(l.me)}</p>`:''}${l.take?`<h4>Would I do it again?</h4><p>${esc(l.take)}</p>`:''}
+    ${l.ai?`<h4>What AI did</h4><p>${esc(l.ai)}</p>`:''}${l.me?`<h4>What I did</h4><p>${esc(l.me)}</p>`:''}${l.take?`<h4>Would I do it again?</h4><p>${esc(l.take)}</p>`:''}${/^https?:\/\//i.test(l.link||'')?`<p class="llink"><a href="${esc(l.link)}" target="_blank" rel="noopener">See the full chat ↗</a></p>`:''}
     ${slOwner?`<button type="button" class="ghbtn ledit">Edit this letter</button>`:''}</article>`).join('')
    :`<p class="slempty">The first letter is still being written.</p>`;
   const f=$('#slform');f.hidden=!slOwner;if(!slOwner)return;
@@ -1323,19 +1323,21 @@ function slRender(){
    <label>What AI did<textarea id="slA" rows="3"></textarea></label>
    <label>What I did (what I asked for, changed, checked or threw out)<textarea id="slM" rows="3"></textarea></label>
    <label>Would I do it again?<textarea id="slR" rows="2"></textarea></label>
+   <label>Link to the chat (optional)<input id="slL" placeholder="https://chatgpt.com/share/…"></label>
    <div><button type="button" class="ghbtn" id="slSave">Seal this letter</button> <button type="button" class="ghbtn" id="slNew" hidden>Cancel edit</button> <span class="ghnote" id="slMsg" role="status"></span></div></div>`;
   slClear();
 }
-function slClear(){slEdit=null;{const t=new Date();$('#slD').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}['slT','slTi','slA','slM','slR'].forEach(i=>$('#'+i).value='');$('#slK').selectedIndex=0;$('#slSave').textContent='Seal this letter';$('#slNew').hidden=true}
+function slClear(){slEdit=null;{const t=new Date();$('#slD').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}['slT','slTi','slA','slM','slR','slL'].forEach(i=>$('#'+i).value='');$('#slK').selectedIndex=0;$('#slSave').textContent='Seal this letter';$('#slNew').hidden=true}
 $('#slform').addEventListener('click',async e=>{
   if(e.target.id==='slNew'){slClear();$('#slMsg').textContent='';return}
   if(e.target.id!=='slSave')return;const m=$('#slMsg'),b=e.target;
-  const o={date:$('#slD').value,kind:$('#slK').value,tool:$('#slT').value.trim(),title:$('#slTi').value.trim(),ai:$('#slA').value.trim(),me:$('#slM').value.trim(),take:$('#slR').value.trim()};
+  const o={date:$('#slD').value,kind:$('#slK').value,tool:$('#slT').value.trim(),title:$('#slTi').value.trim(),ai:$('#slA').value.trim(),me:$('#slM').value.trim(),take:$('#slR').value.trim(),link:$('#slL').value.trim()};
+  if(o.link&&!/^https?:\/\//i.test(o.link)){m.textContent='The link should start with https://';return}
   if(!o.title&&!o.ai&&!o.me){m.textContent='Add a title or some notes first.';return}
   const id=slEdit||('L'+Date.now());b.disabled=true;m.textContent='Saving…';
   try{await slDb.doc('letters/'+id).set(o);m.textContent=slEdit?'Letter updated.':'Letter sealed.';slClear()}catch(err){m.textContent='That didn’t save. Try again.'}b.disabled=false});
 $('#letters').addEventListener('click',e=>{const b=e.target.closest('.ledit');if(!b)return;const id=b.closest('.letter').dataset.l,l=slA[id];if(!l)return;
-  slEdit=id;$('#slD').value=l.date||'';$('#slK').value=l.kind||SLK[0];$('#slT').value=l.tool||'';$('#slTi').value=l.title||'';$('#slA').value=l.ai||'';$('#slM').value=l.me||'';$('#slR').value=l.take||'';
+  slEdit=id;$('#slD').value=l.date||'';$('#slK').value=l.kind||SLK[0];$('#slT').value=l.tool||'';$('#slTi').value=l.title||'';$('#slA').value=l.ai||'';$('#slM').value=l.me||'';$('#slR').value=l.take||'';$('#slL').value=l.link||'';
   $('#slSave').textContent='Update this letter';$('#slNew').hidden=false;$('#slform').scrollIntoView({behavior:'smooth',block:'center'})});
 slRender();
 fetch('data/letters.json').then(r=>r.json()).then(j=>{if(!slLive){slA=j;slRender()}}).catch(()=>{});
